@@ -43,8 +43,12 @@ export function byUrgency(a: Task, b: Task) {
     compare(b.status, a.status) ||
     compare(a.dueDate ?? '9999', b.dueDate ?? '9999') ||
     compare(a.dueTime ?? '99', b.dueTime ?? '99') ||
-    (a.priority ? priorityOrder[a.priority] : 4) - (b.priority ? priorityOrder[b.priority] : 4)
+    byPriority(a, b)
   )
+}
+
+export function byPriority(a: Task, b: Task) {
+  return (a.priority ? priorityOrder[a.priority] : 4) - (b.priority ? priorityOrder[b.priority] : 4)
 }
 
 function compare(a: string, b: string) {

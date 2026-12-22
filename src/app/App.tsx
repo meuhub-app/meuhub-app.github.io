@@ -7,13 +7,15 @@ import { modules } from './modules.ts'
 import { MorePage } from './MorePage.tsx'
 import { SettingsPage } from './SettingsPage.tsx'
 
+// Aparece por um instante, enquanto o código do módulo carrega.
+const opening = <p className="p-8 text-muted">Abrindo...</p>
+
 // Endereços com # porque o GitHub Pages não sabe abrir rotas internas direto.
 const router = createHashRouter([
   {
     element: <Layout />,
     errorElement: <ErrorPage />,
-    // Aparece por um instante, enquanto o código do módulo carrega.
-    hydrateFallbackElement: <p className="p-8 text-muted">Abrindo...</p>,
+    hydrateFallbackElement: opening,
     children: [
       { path: '/', element: <HomePage /> },
       ...modules.flatMap((module) => module.routes),
@@ -23,6 +25,11 @@ const router = createHashRouter([
       { path: '/configuracoes', element: <SettingsPage /> },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
+  },
+  {
+    errorElement: <ErrorPage />,
+    hydrateFallbackElement: opening,
+    children: modules.flatMap((module) => module.fullScreenRoutes ?? []),
   },
 ])
 

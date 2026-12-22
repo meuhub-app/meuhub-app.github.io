@@ -11,6 +11,8 @@ export interface AppModule {
   path: string
   /** Use `lazy` nas telas, para carregarem só quando abertas. */
   routes: RouteObject[]
+  /** Telas que ocupam tudo, sem o menu. */
+  fullScreenRoutes?: RouteObject[]
   /** O que o botão "+" abre. */
   add: { label: string; path: string }
   /** Parte do módulo na tela Início. Use `lazy`. */

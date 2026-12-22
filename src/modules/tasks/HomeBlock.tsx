@@ -48,6 +48,12 @@ export default function HomeBlock() {
         {error}
       </p>
 
+      {tasks.some((task) => task.status === 'todo') && (
+        <Link to="/tarefas/foco" className="button button-primary mt-5">
+          O que faço agora?
+        </Link>
+      )}
+
       <section aria-labelledby="day-priority" className="mt-6 rounded-lg border border-control bg-surface p-4">
         <h2 id="day-priority" className="flex items-center gap-2 text-lg font-semibold">
           <Star size={20} aria-hidden className="text-accent" fill={priority ? 'currentColor' : 'none'} />

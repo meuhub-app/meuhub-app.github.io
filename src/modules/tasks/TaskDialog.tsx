@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Plus, Trash2, X } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
-import { useLocation, useNavigate, useSearchParams } from 'react-router'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { getDay, parseISO } from 'date-fns'
 import { dayOf } from '../../shared/dates.ts'
 import { db, type List, type Repeat, type Subtask, type Task } from '../../shared/db/db.ts'
@@ -242,6 +242,11 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
             <Trash2 size={20} aria-hidden />
             Excluir
           </button>
+          {task.status === 'todo' && (
+            <Link to={`/tarefas/foco/${task.id}`} replace className="button button-quiet ml-auto">
+              Focar
+            </Link>
+          )}
           <button type="button" onClick={close} className="button button-primary">
             Pronto
           </button>

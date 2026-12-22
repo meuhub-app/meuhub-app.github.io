@@ -11,5 +11,14 @@ export function useTaskActions() {
     return save(setTaskDone(id, done).then((change) => change && offerUndo(change)))
   }
 
-  return { save, error, undoBar, toggle, trash: (id: string) => trash(id, 'Tarefa na lixeira') }
+  /** Para telas em que a tarefa some ao ser concluída: sempre oferece "Desfazer". */
+  function complete(id: string) {
+    return save(
+      setTaskDone(id, true).then((change) =>
+        offerUndo(change ?? { text: 'Tarefa concluída', undo: () => setTaskDone(id, false) }),
+      ),
+    )
+  }
+
+  return { save, error, undoBar, offerUndo, toggle, complete, trash: (id: string) => trash(id, 'Tarefa na lixeira') }
 }

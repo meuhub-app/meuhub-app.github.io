@@ -6,5 +6,6 @@
 - Menu lateral recolhível no PC e barra inferior no celular.
 - Configurações com tema (escuro, claro, seguir o sistema) e cor de destaque (azul, verde, laranja).
 - Tarefas: criar, editar e concluir, com salvamento automático no aparelho.
+- Excluir com "Desfazer" e Lixeira de 30 dias.
 - Botão "+" e tela Mais no celular.
 - Letra Atkinson Hyperlegible Next e ícone do lápis.

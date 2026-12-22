@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { db } from '../../shared/db/db.ts'
+import { moveToTrash } from '../../shared/db/trash.ts'
 import { createTask, listTasks, renameTask, setTaskDone } from './tasks.ts'
 
 beforeEach(async () => {
@@ -89,4 +90,12 @@ test('as tarefas continuam no banco depois de fechar e abrir', async () => {
   db.close()
   await db.open()
   expect((await listTasks()).map((task) => task.title)).toEqual(['Devolver o livro'])
+})
+
+test('a lista esconde o que está na lixeira', async () => {
+  await createTask('Fica')
+  await createTask('Vai para a lixeira')
+  const task = (await listTasks()).find(({ title }) => title !== 'Fica')!
+  await moveToTrash(task.id)
+  expect((await listTasks()).map(({ title }) => title)).toEqual(['Fica'])
 })

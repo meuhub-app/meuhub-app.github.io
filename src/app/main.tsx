@@ -8,3 +8,6 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
+
+// Se falhar, nada se perde: tenta de novo na próxima vez que o app abrir.
+import('../shared/db/trash.ts').then(({ purgeTrash }) => purgeTrash()).catch(console.warn)

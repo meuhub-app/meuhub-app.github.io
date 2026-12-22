@@ -1,6 +1,6 @@
 # Progresso
 
-**Fase atual:** 1 (Base) · **Último passo concluído:** 5 · **Atualizado em:** 22/12/2026
+**Fase atual:** 1 (Base) · **Último passo concluído:** 6 · **Atualizado em:** 22/12/2026
 
 ## Fase 1
 - [x] 1. Projeto e documentos
@@ -8,7 +8,7 @@
 - [x] 3. Proposta visual (aprovada)
 - [x] 4. Layout e temas (falta o usuário testar no celular)
 - [x] 5. Tarefa mínima com salvamento automático (falta o usuário testar no celular)
-- [ ] 6. Lixeira e desfazer
+- [x] 6. Lixeira e desfazer
 - [ ] 7. App instalável, offline, aviso "Atualizar" e espaço usado
 - [ ] 8. Exportar backup e lembrete
 - [ ] 9. Importar backup (mesclar, substituir, voltar atrás)
@@ -18,9 +18,9 @@
 - Celular e navegador do PC (passo 7)
 
 ## Para o próximo passo
-- **Passo 6:** ainda não dá para excluir uma tarefa. `listTasks` passa a esconder as que estão na lixeira.
 - **Passo 7:** gerar os ícones de instalação a partir de `public/favicon.svg`.
 - **Passo 8:** incluir no backup o tema e a cor, que ficam no localStorage.
+- **Fase 2:** ao criar projetos, excluir o item pai leva os filhos (`deletedWith`); hoje nada tem filhos.
 - **Fase 2:** com 5.000 tarefas, cada letra digitada leva até 49 ms no PC. Medir no celular.
 
 ## Decidir antes da fase

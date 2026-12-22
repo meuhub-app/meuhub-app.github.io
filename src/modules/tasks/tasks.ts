@@ -1,7 +1,11 @@
 import { db, newRecord, type Task } from '../../shared/db/db.ts'
 
 export function listTasks() {
-  return db.tasks.orderBy('createdAt').reverse().toArray()
+  return db.tasks
+    .orderBy('createdAt')
+    .reverse()
+    .filter((task) => !task.deletedAt)
+    .toArray()
 }
 
 export async function createTask(title: string) {

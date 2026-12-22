@@ -1,12 +1,13 @@
-import { Ellipsis, PanelLeft, Plus, SlidersHorizontal, type LucideIcon } from 'lucide-react'
+import { Ellipsis, PanelLeft, Plus, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { readPreference, savePreference } from '../shared/preference.ts'
+import { appLinks } from './links.ts'
 import { modules } from './modules.ts'
 
 const sidebarLinks = [
   ...modules.map(({ path, name, icon }) => ({ to: path, label: name, icon })),
-  { to: '/configuracoes', label: 'Configurações', icon: SlidersHorizontal },
+  ...appLinks,
 ]
 const [home] = modules
 
@@ -69,7 +70,7 @@ export function Layout() {
         >
           <Plus size={28} strokeWidth={2.5} aria-hidden />
         </Link>
-        <BottomLink to="/mais" label="Mais" icon={Ellipsis} current={pathname === '/mais' || pathname === '/configuracoes'} />
+        <BottomLink to="/mais" label="Mais" icon={Ellipsis} current={!pathname.startsWith(home.path)} />
       </nav>
     </div>
   )

@@ -1,9 +1,11 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useRef, useState, type FormEvent } from 'react'
+import { Trash2 } from 'lucide-react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useMatch, useNavigate } from 'react-router'
 import type { Task } from '../../shared/db/db.ts'
+import { moveToTrash, restoreFromTrash } from '../../shared/db/trash.ts'
 import { readStored, savePreference } from '../../shared/preference.ts'
-import { saveErrorMessage } from '../../shared/saveError.ts'
+import { useSave, type Save } from '../../shared/useSave.ts'
 import './tasks.css'
 import { createTask, listTasks, renameTask, setTaskDone } from './tasks.ts'
 
@@ -14,18 +16,15 @@ const field = 'w-full rounded-lg border border-control bg-surface px-3'
 export function Component() {
   const tasks = useLiveQuery(listTasks)
   const adding = useMatch('/tarefas/nova')
-  const [error, setError] = useState('')
+  const [save, error] = useSave()
+  const [trashedId, setTrashedId] = useState<string>()
 
-  /** Salva e diz se deu certo. Se não deu, mostra o motivo. */
-  async function save(action: Promise<void>) {
-    try {
-      await action
-      setError('')
-      return true
-    } catch (reason) {
-      setError(saveErrorMessage(reason))
-      return false
-    }
+  async function trash(id: string) {
+    if (await save(moveToTrash(id))) setTrashedId(id)
+  }
+
+  async function undo(id: string) {
+    if (await save(restoreFromTrash(id))) setTrashedId(undefined)
   }
 
   return (
@@ -56,7 +55,7 @@ export function Component() {
       ) : tasks.length > 0 ? (
         <ul className="sheet mt-5 -mx-5 md:mx-0">
           {tasks.map((task) => (
-            <TaskRow key={task.id} task={task} save={save} />
+            <TaskRow key={task.id} task={task} save={save} onTrash={() => trash(task.id)} />
           ))}
         </ul>
       ) : (
@@ -70,11 +69,38 @@ export function Component() {
           </div>
         )
       )}
+
+      <div role="status">
+        {trashedId && (
+          <UndoBar key={trashedId} onUndo={() => undo(trashedId)} onTimeout={() => setTrashedId(undefined)} />
+        )}
+      </div>
     </>
   )
 }
 
-type Save = (action: Promise<void>) => Promise<boolean>
+/** Some sozinha, mas a tarefa continua na Lixeira. */
+function UndoBar({ onUndo, onTimeout }: { onUndo: () => void; onTimeout: () => void }) {
+  const timeout = useRef(onTimeout)
+  useEffect(() => {
+    const timer = setTimeout(() => timeout.current(), 10_000)
+    return () => clearTimeout(timer)
+  }, [])
+
+  return (
+    <div className="fixed inset-x-3 bottom-21 flex items-center justify-between gap-3 rounded-lg bg-ink p-1 pl-4 text-page md:right-6 md:bottom-6 md:left-auto md:w-80">
+      Tarefa na lixeira
+      <button
+        type="button"
+        autoFocus
+        onClick={onUndo}
+        className="min-h-11 rounded-lg px-4 font-semibold underline underline-offset-3 -outline-offset-3! outline-page!"
+      >
+        Desfazer
+      </button>
+    </div>
+  )
+}
 
 function summary(tasks: Task[]) {
   if (tasks.length === 0) return ''
@@ -143,7 +169,7 @@ function NewTask({ save }: { save: Save }) {
   )
 }
 
-function TaskRow({ task, save }: { task: Task; save: Save }) {
+function TaskRow({ task, save, onTrash }: { task: Task; save: Save; onTrash: () => void }) {
   const [editing, setEditing] = useState(false)
   // Quem fecha a edição pelo teclado volta para a mesma tarefa.
   const [returnFocus, setReturnFocus] = useState(false)
@@ -182,6 +208,15 @@ function TaskRow({ task, save }: { task: Task; save: Save }) {
           </span>
         </button>
       )}
+      <button
+        type="button"
+        onClick={onTrash}
+        aria-label={`Excluir: ${task.title}`}
+        title="Excluir"
+        className="grid w-12 shrink-0 place-items-center text-muted hover:text-ink -outline-offset-3!"
+      >
+        <Trash2 size={20} aria-hidden />
+      </button>
     </li>
   )
 }

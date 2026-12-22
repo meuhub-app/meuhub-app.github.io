@@ -23,4 +23,7 @@
 - **Tarefa nova é salva ao confirmar.** Até lá, o texto fica como rascunho no localStorage e volta se o app fechar.
 - **Se o banco não conseguir salvar, o texto continua na tela** com um aviso que explica o motivo.
 - **O contrato de módulo começa só com o que já é usado** (nome, ícone, rotas e adicionar). Busca, widgets, tabelas e calendário entram quando existirem.
-- **O banco se chama `meu-hub` e está na versão 1.** Versão publicada não muda: cada mudança cria a próxima, com migração e teste.
+- **O banco se chama `meu-hub`.** Versão publicada não muda: cada mudança cria a próxima, com migração e teste.
+- **Banco na versão 2: lixeira, registros mínimos, cópias internas e dados do aparelho.** A cópia de antes da migração é feita dentro da própria migração: se algo falhar, tudo volta ao que era.
+- **O "Desfazer" some em 10 segundos**, mas a tarefa continua na Lixeira por 30 dias.
+- **O registro mínimo guarda o momento da exclusão, não o da limpeza.** Assim, uma edição feita depois da exclusão em outro aparelho ainda vence.

@@ -9,6 +9,7 @@ export const tasksModule: AppModule = {
   path: '/tarefas',
   routes: [
     { path: '/tarefas/nova?', lazy: () => import('./TasksPage.tsx') },
+    { path: '/tarefas/revisao', lazy: () => import('./ReviewPage.tsx') },
     { path: '/tarefas/listas', lazy: () => import('./ListsPage.tsx') },
   ],
   fullScreenRoutes: [{ path: '/tarefas/foco/:id?', lazy: () => import('./FocusPage.tsx') }],

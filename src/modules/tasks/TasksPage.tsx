@@ -138,7 +138,7 @@ function ListFilter({ lists, current }: { lists: List[]; current: string }) {
   }
 
   return (
-    <div className="mt-2 flex gap-2">
+    <div className="mt-2 -ml-3 flex flex-wrap gap-x-2 has-[select]:ml-0">
       {lists.length > 0 && (
         <select aria-label="Lista" value={current} onChange={(event) => choose(event.target.value)} className="field w-auto min-w-0">
           <option value="">Todas as listas</option>
@@ -151,6 +151,9 @@ function ListFilter({ lists, current }: { lists: List[]; current: string }) {
       )}
       <Link to="/tarefas/listas" className="button button-quiet shrink-0">
         {lists.length > 0 ? 'Editar listas' : 'Criar listas'}
+      </Link>
+      <Link to="/tarefas/revisao" className="button button-quiet shrink-0">
+        Revisão semanal
       </Link>
     </div>
   )

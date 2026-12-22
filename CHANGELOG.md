@@ -8,6 +8,7 @@
 - Adicionar por frase ("entregar relatório sexta 14h !alta #escola"), com campos para corrigir, e tecla N.
 - Tela Início: prioridade do dia, atrasadas, hoje e próximos 7 dias.
 - "O que faço agora?" sugere uma tarefa e explica o motivo. Modo foco: só uma tarefa na tela.
+- Revisão semanal em 4 etapas.
 - Importar backup diz em que campos duas versões da mesma tarefa diferem.
 
 ## Fase 1 (22/12/2026)

@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { newTask, type Task } from '../../shared/db/db.ts'
-import { countOpen, filterTasks, nextDays, type ViewId } from './views.ts'
+import { countOpen, doneSince, filterTasks, nextDays, nextMonday, type ViewId } from './views.ts'
 
 const today = '2027-03-09'
 const at = (day: number, hour: number) => new Date(2027, 2, day, hour).toISOString()
@@ -47,4 +47,18 @@ test('a contagem não inclui as concluídas', () => {
 test('próximos 7 dias: de amanhã até o mesmo dia da semana que vem', () => {
   const list = ['2027-03-09', '2027-03-16', '2027-03-10', '2027-03-17'].map((dueDate) => newTask(dueDate, { dueDate }))
   expect(nextDays(list, today, 7).map((task) => task.title)).toEqual(['2027-03-10', '2027-03-16'])
+})
+
+test('feitas nos últimos 7 dias: hoje e os 6 dias antes, a mais recente primeiro', () => {
+  const done = (title: string, day: number) => newTask(title, { status: 'done', completedAt: at(day, 1) })
+  const list = [done('dia 2', 2), done('dia 3', 3), done('dia 9', 9), newTask('aberta')]
+  expect(doneSince(list, '2027-03-03', today).map((task) => task.title)).toEqual(['dia 9', 'dia 3'])
+})
+
+test.each([
+  ['2027-03-09', '2027-03-15'], // terça
+  ['2027-03-14', '2027-03-15'], // domingo
+  ['2027-03-15', '2027-03-22'], // segunda
+])('de %s, a segunda que vem é %s', (from, monday) => {
+  expect(nextMonday(from)).toBe(monday)
 })

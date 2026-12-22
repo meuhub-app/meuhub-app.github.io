@@ -1,3 +1,4 @@
+import { nextMonday as followingMonday, parseISO } from 'date-fns'
 import type { Task } from '../../shared/db/db.ts'
 import { dayOf, plusDays } from '../../shared/dates.ts'
 
@@ -29,6 +30,14 @@ export function filterTasks(tasks: Task[], view: ViewId, today: string) {
 export function nextDays(tasks: Task[], today: string, days: number) {
   const last = plusDays(today, days)
   return filterTasks(tasks, 'proximos', today).filter((task) => task.dueDate! <= last)
+}
+
+export function doneSince(tasks: Task[], from: string, today: string) {
+  return filterTasks(tasks, 'concluidas', today).filter((task) => dayOf(task.completedAt!) >= from)
+}
+
+export function nextMonday(today: string) {
+  return dayOf(followingMonday(parseISO(today)))
 }
 
 export function countOpen(tasks: Task[], view: ViewId, today: string) {

@@ -38,12 +38,14 @@ test.each(['claro', 'escuro'])('textos e bordas são legíveis no tema %s (WCAG 
   }
   for (const background of ['color-page', 'color-surface']) {
     expect(contrast(base['color-control'][side], base[background][side]), `borda em ${background}`).toBeGreaterThanOrEqual(3)
+    expect(contrast(base['color-danger'][side], base[background][side]), `erro em ${background}`).toBeGreaterThanOrEqual(4.5)
   }
 })
 
 test.each(accents)('a cor %s é legível nos dois temas (WCAG AA)', (_name, accent) => {
   for (const side of [0, 1]) {
     expect(contrast(accent['on-fill'][side], accent.fill[side]), 'texto do botão').toBeGreaterThanOrEqual(4.5)
+    expect(contrast(base['color-muted'][side], accent.soft[side]), 'tarefa concluída').toBeGreaterThanOrEqual(4.5)
     for (const background of ['color-page', 'color-surface', 'color-raised']) {
       expect(contrast(accent.accent[side], base[background][side]), `destaque em ${background}`).toBeGreaterThanOrEqual(4.5)
     }

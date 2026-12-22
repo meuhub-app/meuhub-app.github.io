@@ -19,3 +19,8 @@
 - **Um teste mede o contraste de todas as cores.** Mudar uma cor para um tom ilegível impede a publicação.
 - **Tema, cor e menu recolhido ficam no localStorage, não no banco.** Precisam ser lidos antes de a tela aparecer, senão ela pisca na cor errada.
 - **Endereços internos com `#`** (ex.: `/#/configuracoes`). O GitHub Pages não sabe abrir rotas internas direto e mostraria erro ao recarregar.
+- **Edição salva a cada letra, direto no banco.** Título vazio não é salvo: volta o que estava antes de editar.
+- **Tarefa nova é salva ao confirmar.** Até lá, o texto fica como rascunho no localStorage e volta se o app fechar.
+- **Se o banco não conseguir salvar, o texto continua na tela** com um aviso que explica o motivo.
+- **O contrato de módulo começa só com o que já é usado** (nome, ícone, rotas e adicionar). Busca, widgets, tabelas e calendário entram quando existirem.
+- **O banco se chama `meu-hub` e está na versão 1.** Versão publicada não muda: cada mudança cria a próxima, com migração e teste.

@@ -1,13 +1,19 @@
-import { PanelLeft, SlidersHorizontal } from 'lucide-react'
+import { Ellipsis, PanelLeft, Plus, SlidersHorizontal, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
-import { NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { readPreference, savePreference } from '../shared/preference.ts'
+import { modules } from './modules.ts'
 
-const links = [{ to: '/configuracoes', label: 'Configurações', icon: SlidersHorizontal }]
+const sidebarLinks = [
+  ...modules.map(({ path, name, icon }) => ({ to: path, label: name, icon })),
+  { to: '/configuracoes', label: 'Configurações', icon: SlidersHorizontal },
+]
+const [home] = modules
 
 export function Layout() {
   const [sidebar, setSidebar] = useState(() => readPreference('sidebar', ['open', 'closed'], 'open'))
   const open = sidebar === 'open'
+  const { pathname } = useLocation()
 
   function toggleSidebar() {
     const next = open ? 'closed' : 'open'
@@ -31,7 +37,7 @@ export function Layout() {
           <PanelLeft size={22} aria-hidden />
         </button>
         <nav aria-label="Menu principal" className="flex flex-col gap-1">
-          {links.map(({ to, label, icon: Icon }) => (
+          {sidebarLinks.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
               to={to}
@@ -53,19 +59,31 @@ export function Layout() {
 
       <nav
         aria-label="Menu principal"
-        className="fixed inset-x-0 bottom-0 flex justify-around border-t border-line bg-surface p-2 md:hidden"
+        className="fixed inset-x-0 bottom-0 grid grid-cols-[1fr_auto_1fr] items-center border-t border-line bg-surface p-2 md:hidden"
       >
-        {links.map(({ to, label, icon: Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            className="flex min-h-12 min-w-20 flex-col items-center justify-center gap-0.5 rounded-lg px-2 text-sm text-muted aria-[current=page]:font-semibold aria-[current=page]:text-accent"
-          >
-            <Icon size={24} aria-hidden />
-            {label}
-          </NavLink>
-        ))}
+        <BottomLink to={home.path} label={home.name} icon={home.icon} current={pathname.startsWith(home.path)} />
+        <Link
+          to={home.add.path}
+          aria-label={home.add.label}
+          className="grid size-14 place-items-center rounded-2xl bg-fill text-on-fill"
+        >
+          <Plus size={28} strokeWidth={2.5} aria-hidden />
+        </Link>
+        <BottomLink to="/mais" label="Mais" icon={Ellipsis} current={pathname === '/mais' || pathname === '/configuracoes'} />
       </nav>
     </div>
+  )
+}
+
+function BottomLink({ to, label, icon: Icon, current }: { to: string; label: string; icon: LucideIcon; current: boolean }) {
+  return (
+    <Link
+      to={to}
+      aria-current={current ? 'page' : undefined}
+      className="flex min-h-12 min-w-20 flex-col items-center justify-center justify-self-center rounded-lg px-2 text-sm text-muted aria-[current=page]:font-semibold aria-[current=page]:text-accent"
+    >
+      <Icon size={24} aria-hidden />
+      {label}
+    </Link>
   )
 }

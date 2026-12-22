@@ -12,24 +12,28 @@
   --color-control: light-dark(#6f8093, #7d8fa4);
   --color-ink: light-dark(#17202b, #eef2f6);
   --color-muted: light-dark(#4a5a6b, #b4c0cd);
+  --color-danger: light-dark(#b3261e, #ffa49a);
 }
 
-/* accent: textos e contornos. fill e on-fill: botões. */
+/* accent: textos e contornos. fill e on-fill: botões. soft: marca-texto. */
 :root,
 [data-accent='blue'] {
   --accent: light-dark(#1f5fbf, #8ab8ff);
   --fill: light-dark(#1f5fbf, #8ab8ff);
   --on-fill: light-dark(#ffffff, #10243f);
+  --soft: light-dark(#cfe1fb, #2b4263);
 }
 [data-accent='green'] {
   --accent: light-dark(#0e6f53, #6fd3ae);
   --fill: light-dark(#0e6f53, #6fd3ae);
   --on-fill: light-dark(#ffffff, #0c2b21);
+  --soft: light-dark(#c4ebdd, #214a3f);
 }
 [data-accent='orange'] {
   --accent: light-dark(#a84b00, #ffb27a);
   --fill: light-dark(#e06a00, #ffb27a);
   --on-fill: light-dark(#2a1303, #3a1c05);
+  --soft: light-dark(#ffddc2, #553a26);
 }
 
 @theme inline {

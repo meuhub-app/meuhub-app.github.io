@@ -1,0 +1,15 @@
+import type { LucideIcon } from 'lucide-react'
+import type { RouteObject } from 'react-router'
+
+/** O que cada módulo informa ao app. A lista fica em src/app/modules.ts. */
+export interface AppModule {
+  id: string
+  name: string
+  icon: LucideIcon
+  /** Tela principal, usada no menu. */
+  path: string
+  /** Use `lazy` nas telas, para carregarem só quando abertas. */
+  routes: RouteObject[]
+  /** O que o botão "+" abre. */
+  add: { label: string; path: string }
+}

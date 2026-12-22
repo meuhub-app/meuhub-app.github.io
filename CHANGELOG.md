@@ -5,4 +5,6 @@
 - Site publicado automaticamente no GitHub Pages.
 - Menu lateral recolhível no PC e barra inferior no celular.
 - Configurações com tema (escuro, claro, seguir o sistema) e cor de destaque (azul, verde, laranja).
+- Tarefas: criar, editar e concluir, com salvamento automático no aparelho.
+- Botão "+" e tela Mais no celular.
 - Letra Atkinson Hyperlegible Next e ícone do lápis.

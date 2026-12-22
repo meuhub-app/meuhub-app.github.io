@@ -1,18 +1,22 @@
-// Preferências de aparência ficam no localStorage, e não no banco, porque
-// precisam ser lidas antes de a tela aparecer.
-export function readPreference<T extends string>(key: string, options: readonly T[], fallback: T): T {
+// Aparência e rascunhos ficam no localStorage, e não no banco: a aparência é
+// lida antes de a tela aparecer, e o rascunho precisa ser salvo na hora.
+export function readStored(key: string): string | null {
   try {
-    const saved = localStorage.getItem(key)
-    return options.find((option) => option === saved) ?? fallback
+    return localStorage.getItem(key)
   } catch {
-    return fallback
+    return null
   }
+}
+
+export function readPreference<T extends string>(key: string, options: readonly T[], fallback: T): T {
+  const saved = readStored(key)
+  return options.find((option) => option === saved) ?? fallback
 }
 
 export function savePreference(key: string, value: string) {
   try {
     localStorage.setItem(key, value)
   } catch {
-    // Armazenamento bloqueado ou cheio: a escolha vale só até fechar o app.
+    // Armazenamento bloqueado ou cheio: o valor vale só até fechar o app.
   }
 }

@@ -1,5 +1,13 @@
 # Mudanças
 
+## Pacote 7: projetos e vida (22/12/2026)
+- **Projetos:** quadro com colunas editáveis, etapas, versões, bugs, ideias, código com botão de copiar, links, cores e fotos. As tarefas do quadro são as mesmas da tela Tarefas. Modelo "Jogo no Roblox", com mecânicas, itens, mapas e preços em Robux.
+- **Dinheiro:** gastos e entradas, contas que se repetem, limites com aviso em 80% e 100%, gráficos, objetivos e desejos. No botão "+", "gastei 12,50 lanche" já vira um gasto. É só anotação: não paga nem liga em banco.
+- **Lazer:** filmes, séries, animes, livros e jogos, com progresso e nota. "O que assistir hoje?" sorteia da sua lista.
+- **Pessoas:** aniversários (na Agenda e no calendário do celular), ideias de presente, empréstimos e rolês com votos e custo dividido.
+- **Casa e viagens:** tarefas de casa, compras, receitas, "onde guardei" com garantia e foto, viagens e listas de mala para usar de novo.
+- **Lembranças:** linha do tempo com fotos, cápsulas do tempo e lugares visitados.
+
 ## Pacote 6: hábitos e saúde (22/12/2026)
 - Hábitos diários ou algumas vezes por semana, com sequência. Nos diários, os dias de folga da semana não quebram a sequência.
 - XP por tarefa, hábito e estudo, com limite por dia. Níveis, conquistas, três missões por dia e uma por semana.

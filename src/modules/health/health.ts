@@ -34,7 +34,7 @@ export async function markStep(routineId: string, day: string, done: string[]) {
 export function medicineEvents(medicines: Item<'medicine'>[], today: string) {
   return medicines
     .filter(({ active }) => active)
-    .flatMap(({ id, name, dose, times }) => times.map((time) => ({ id: `${id} ${time.replace(':', '')}`, day: today, time, title: [name, dose].filter(Boolean).join(', '), label: 'Remédio', daily: true })))
+    .flatMap(({ id, name, dose, times }) => times.map((time) => ({ id: `${id} ${time.replace(':', '')}`, day: today, time, title: [name, dose].filter(Boolean).join(', '), label: 'Remédio', repeats: 'daily' as const })))
 }
 
 export function lastNights(nights: Item<'sleep'>[], today: string, amount: number) {

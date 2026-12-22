@@ -113,7 +113,7 @@ export function Empty({ title, text, art, children }: { title: string; text?: st
 }
 
 export function Stats({ children }: { children: ReactNode }) {
-  return <dl className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">{children}</dl>
+  return <dl className="mt-4 grid grid-cols-2 gap-3 max-md:*:last:odd:col-span-2 md:grid-cols-4">{children}</dl>
 }
 
 export function Stat({ label, value, note }: { label: string; value: ReactNode; note?: string }) {

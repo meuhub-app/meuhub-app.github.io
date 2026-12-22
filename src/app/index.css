@@ -170,6 +170,10 @@
   .cover {
     @apply relative isolate flex min-h-36 flex-col justify-end overflow-hidden rounded-[1.75rem] p-5 pr-36 md:min-h-48 md:p-8 md:pr-72;
   }
+  /* No celular, o título divide a largura com o desenho: uma palavra de 10 letras precisa caber inteira. */
+  .cover .title {
+    @apply max-md:text-[clamp(1.375rem,6.4vw,2.5rem)];
+  }
   .cover-art {
     @apply pointer-events-none absolute right-0 bottom-0 -z-1 h-32 md:right-4 md:h-44;
   }

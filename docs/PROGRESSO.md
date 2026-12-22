@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** pacotes de funções novas, com imagens novas (o usuário pediu todos em 22/12/2026) · **Último concluído:** Pacote 6 · **Atualizado em:** 22/12/2026
+**Agora:** pacotes de funções novas, com imagens novas (o usuário pediu todos em 22/12/2026) · **Último concluído:** Pacote 7 · **Atualizado em:** 22/12/2026
 
 ## Pacotes (a ordem está no fim da seção 10 do SPEC)
 - [x] 1. WhatsApp, Teams, extensão, pets, busca e imagens novas
@@ -9,7 +9,7 @@
 - [x] 4. Escola e agenda
 - [x] 5. Estudo
 - [x] 6. Hábitos e saúde
-- [ ] 7. Dinheiro, lazer, pessoas, casa, projetos e lembranças
+- [x] 7. Dinheiro, lazer, pessoas, casa, projetos e lembranças
 - [ ] 8. Conexão entre aparelhos, notificações e IA
 
 **Não testado no Pacote 1** (depende das contas e aparelhos do usuário): abrir o WhatsApp de verdade, compartilhar no Android, a extensão instalada no Chrome ou Edge.
@@ -17,6 +17,8 @@
 **Não testado no Pacote 3:** ler o QR code com a câmera de um celular.
 **Não testado no Pacote 4:** abrir o arquivo `.ics` no calendário de um celular, e arrastar itens da agenda com o mouse (a regra por trás tem teste; criar bloco arrastando foi testado).
 **Não testado no Pacote 5:** ouvir o som do fim do foco (o painel de testes não tem som).
+
+**Não testado no Pacote 7:** arrastar os cartões do quadro com o mouse (mover pela lista do cartão foi testado, e o desfazer também), e baixar o arquivo de aniversários para um celular.
 
 ## Fase 1 (aprovada pelo usuário em 22/12/2026)
 - [x] 1. Projeto e documentos

@@ -24,6 +24,8 @@ export interface FormField {
   /** Pode ficar vazio. Texto comum sempre pode; os outros tipos viram nulo. */
   optional?: boolean
   options?: Record<string, string>
+  /** Para `text`: o que já foi usado antes, oferecido ao digitar. */
+  suggest?: string[]
   /** Para `parent`: o tipo do item pai. */
   kind?: Kind
   /** Para `parts`: como chamar uma linha. */
@@ -413,6 +415,7 @@ function Control({ id, field, big, values, wrong, onChange }: ControlProps) {
       <input
         {...shared}
         type={type}
+        list={field.suggest && `${id}-list`}
         autoFocus={big && matchMedia('(pointer: fine)').matches}
         autoComplete="off"
         max={type === 'date' ? '9999-12-31' : undefined}
@@ -424,6 +427,13 @@ function Control({ id, field, big, values, wrong, onChange }: ControlProps) {
 
   return (
     <div className="grid content-start gap-1.5">
+      {field.suggest && (
+        <datalist id={`${id}-list`}>
+          {field.suggest.map((option) => (
+            <option key={option} value={option} />
+          ))}
+        </datalist>
+      )}
       <label htmlFor={id} className="font-semibold">
         {label}
         {type === 'money' && ' (R$)'}

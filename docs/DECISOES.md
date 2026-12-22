@@ -99,4 +99,9 @@ Escolhido pelo usuário em 22/12/2026, entre três desenhos feitos a partir das 
 - **As missões saem da data**, sem sorteio: são as mesmas no celular e no PC. Não dão XP a mais, porque o SPEC limita o XP a tarefas, hábitos e estudo.
 - **Marcação de hábito, remédio e rotina tem id calculado** (item + dia): marcar nos dois aparelhos não duplica ao juntar.
 - **Remédios não entram na Agenda**, para não encher todos os dias; vão direto para o arquivo do calendário, repetindo todo dia.
+- **A última coluna do quadro é a das tarefas concluídas**, sem guardar nada a mais: concluir em Tarefas ou mover para lá é a mesma coisa.
+- **Projetos usa Tarefas só por `src/modules/tasks/public.ts`.** É a exceção combinada à regra de um módulo não importar o outro.
+- **Conta que se repete é lançada quando o app abre**, com id calculado (conta + dia) e o último dia conferido guardado. Não lança duas vezes, não relança o passado se a data mudar, e não traz de volta o que foi apagado. Excluir a conta não apaga os gastos já feitos.
+- **Cápsula do tempo não é cofre:** o app esconde o texto até o dia, mas quem abrir o arquivo do backup consegue ler. A tela diz isso.
+- **Lugares visitados é uma lista, e não um mapa desenhado:** o mapa precisaria de uma biblioteca e de baixar mapas. O botão abre o OpenStreetMap com o nome do lugar.
 - **Juntar PDFs precisa de uma biblioteca** (`pdf-lib`): o formato é complicado demais para escrever do zero com segurança. Espera o OK do usuário.

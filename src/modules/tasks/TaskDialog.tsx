@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { dayOf } from '../../shared/dates.ts'
 import { db, type List, type Task } from '../../shared/db/db.ts'
+import { useItems, type Item } from '../../shared/db/items.ts'
 import { Favorite } from '../../shared/Favorite.tsx'
 import { Field } from '../../shared/Field.tsx'
 import { Parts } from '../../shared/Parts.tsx'
@@ -26,7 +27,8 @@ export function TaskDialog({ onTrash }: { onTrash: (id: string) => void }) {
   // Lê do banco, e não da lista: ela pode estar atrasada em relação ao que acabou de ser salvo.
   const task = useLiveQuery(async () => (id ? db.tasks.get(id) : undefined), [id])
   const lists = useLiveQuery(listLists)
-  if (!task || !lists || task.id !== id || task.deletedAt) return null
+  const projects = useItems('project')
+  if (!task || !lists || !projects || task.id !== id || task.deletedAt) return null
 
   function close() {
     if (state?.openedHere) return navigate(-1)
@@ -35,18 +37,19 @@ export function TaskDialog({ onTrash }: { onTrash: (id: string) => void }) {
     setParams(next, { replace: true })
   }
 
-  return <TaskForm key={task.id} task={task} lists={lists} onClosed={close} onTrash={() => onTrash(task.id)} />
+  return <TaskForm key={task.id} task={task} lists={lists} projects={projects} onClosed={close} onTrash={() => onTrash(task.id)} />
 }
 
 interface TaskFormProps {
   task: Task
   lists: List[]
+  projects: Item<'project'>[]
   onClosed: () => void
   onTrash: () => void
 }
 
 /** Salva a cada mudança: não existe botão "Salvar". */
-function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
+function TaskForm({ task, lists, projects, onClosed, onTrash }: TaskFormProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const lastSave = useRef(Promise.resolve(true))
   const trashing = useRef(false)
@@ -61,6 +64,7 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
   const [priority, setPriority] = useState(task.priority ?? '')
   const [tags, setTags] = useState(task.tags.join(' '))
   const [listId, setListId] = useState(lists.some(({ id }) => id === task.listId) ? task.listId! : '')
+  const [projectId, setProjectId] = useState(projects.some(({ id }) => id === task.projectId) ? task.projectId! : '')
 
   useLayoutEffect(() => {
     const element = dialog.current
@@ -191,6 +195,7 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
             change({ repeat: next, dueDate: next.anchor })
           }}
         />
+        {repeat && <p className="-mt-3 text-sm text-muted">Ao concluir, o app cria só a próxima.</p>}
         <Field label="Prioridade">
           {(id) => (
             <select
@@ -220,6 +225,29 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
                 className="field"
               >
                 <ListOptions lists={lists} />
+              </select>
+            )}
+          </Field>
+        )}
+        {projects.length > 0 && (
+          <Field label="Projeto">
+            {(id) => (
+              <select
+                id={id}
+                value={projectId}
+                onChange={(event) => {
+                  setProjectId(event.target.value)
+                  // Entra pela primeira coluna do quadro.
+                  change({ projectId: event.target.value || null, column: null })
+                }}
+                className="field"
+              >
+                <option value="">Nenhum</option>
+                {projects.map((project) => (
+                  <option key={project.id} value={project.id}>
+                    {project.name}
+                  </option>
+                ))}
               </select>
             )}
           </Field>

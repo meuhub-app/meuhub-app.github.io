@@ -22,7 +22,7 @@ export interface Undoable {
   undo: () => Promise<unknown>
 }
 
-export type TaskChanges = Partial<Pick<Task, 'title' | 'description' | 'dueDate' | 'dueTime' | 'priority' | 'tags' | 'listId' | 'subtasks' | 'repeat' | 'favorite'>>
+export type TaskChanges = Partial<Pick<Task, 'title' | 'description' | 'dueDate' | 'dueTime' | 'priority' | 'tags' | 'listId' | 'subtasks' | 'repeat' | 'favorite' | 'projectId' | 'column'>>
 
 export async function updateTask(id: string, changes: TaskChanges) {
   const clean = cleanFields(changes)

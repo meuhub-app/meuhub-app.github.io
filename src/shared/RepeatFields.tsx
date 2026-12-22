@@ -11,9 +11,11 @@ interface RepeatFieldsProps {
   repeat: Repeat | null
   dueDate: string
   onChange: (repeat: Repeat | null) => void
+  /** Sem a opção "Não repetir". */
+  always?: boolean
 }
 
-export function RepeatFields({ repeat, dueDate, onChange }: RepeatFieldsProps) {
+export function RepeatFields({ repeat, dueDate, onChange, always }: RepeatFieldsProps) {
   const [every, setEvery] = useState(String(repeat?.every ?? 1))
   const anchor = dueDate || dayOf()
 
@@ -33,7 +35,7 @@ export function RepeatFields({ repeat, dueDate, onChange }: RepeatFieldsProps) {
             onChange={(event) => chooseUnit(event.target.value as Repeat['unit'] | '')}
             className="field"
           >
-            <option value="">Não repetir</option>
+            {!always && <option value="">Não repetir</option>}
             <option value="day">Por dia</option>
             <option value="week">Por semana</option>
             <option value="month">Por mês</option>
@@ -84,7 +86,7 @@ export function RepeatFields({ repeat, dueDate, onChange }: RepeatFieldsProps) {
               </div>
             </fieldset>
           )}
-          <p className="text-sm text-muted">{repeatText(repeat)}. Ao concluir, o app cria só a próxima.</p>
+          <p className="text-sm text-muted">{repeatText(repeat)}.</p>
         </div>
       )}
     </div>

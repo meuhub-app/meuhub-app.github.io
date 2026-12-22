@@ -5,6 +5,7 @@ import { useItems, type Item } from './db/items.ts'
 import { Drawing } from './Drawing.tsx'
 import { Section, IconButton } from './ui.tsx'
 import { useSave } from './useSave.ts'
+import { useUndo } from './useUndo.tsx'
 
 const MAX_MINUTES = 30
 
@@ -159,5 +160,20 @@ function Recorder({ onDone, onProblem }: { onDone: (blob: Blob, name: string) =>
         {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}
       </span>
     </button>
+  )
+}
+
+/** Os anexos dentro de uma janela, com o "Desfazer" dentro dela também: o que está atrás da janela não pode ser tocado. */
+export function DialogAttachments({ parentId }: { parentId: string }) {
+  const [save, error] = useSave()
+  const { undoBar, trash } = useUndo(save)
+  return (
+    <>
+      <Attachments parentId={parentId} onTrash={(id) => trash(id, 'Anexo na lixeira')} />
+      <p role="alert" className="font-semibold text-danger not-empty:mt-3">
+        {error}
+      </p>
+      {undoBar}
+    </>
   )
 }

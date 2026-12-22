@@ -12,25 +12,28 @@ export function Component() {
   const [restored, setRestored] = useState('')
 
   async function restore(id: string, title: string) {
-    if (await save(restoreFromTrash(id))) setRestored(`“${title}” voltou para Tarefas.`)
+    if (await save(restoreFromTrash(id))) setRestored(`“${title}” voltou para o lugar.`)
   }
 
   return (
-    <Screen title="Lixeira" text={`O que você exclui fica aqui por ${TRASH_DAYS} dias. Depois, é apagado de vez.`}>
-      <p role="alert" className="font-semibold text-danger not-empty:mb-4">
+    <Screen cover={{ color: 'pink', art: 'trash' }} title="Lixeira" text={`O que você exclui fica aqui por ${TRASH_DAYS} dias. Depois, é apagado de vez.`}>
+      <p role="alert" className="font-semibold text-danger not-empty:mt-4">
         {error}
       </p>
-      <p role="status" className="wrap-anywhere not-empty:mb-4">
+      <p role="status" className="wrap-anywhere not-empty:mt-4">
         {restored}
       </p>
-      {items?.length === 0 && <p className="card font-semibold">A lixeira está vazia</p>}
+      {items?.length === 0 && <p className="card mt-4 font-semibold">A lixeira está vazia</p>}
       {items && items.length > 0 && (
-        <ul className="grid gap-2.5">
-          {items.map(({ id, kind, title, deletedAt }) => (
+        <ul className="mt-4 grid gap-2.5">
+          {items.map(({ id, kind, title, deletedAt, together }) => (
             <li key={id} className="card flex min-h-16 items-center gap-3 py-3">
               <div className="min-w-0 flex-1">
                 <p className="font-semibold wrap-anywhere">{title}</p>
-                <p className="text-sm text-muted">{kind}. Será apagada {relativeDay.format(daysLeft(deletedAt), 'day')}</p>
+                <p className="text-sm text-muted">
+                  {kind}
+                  {together > 0 && ` e mais ${together} ${together === 1 ? 'item' : 'itens'} dentro`}. Some de vez {relativeDay.format(daysLeft(deletedAt), 'day')}
+                </p>
               </div>
               <button
                 type="button"

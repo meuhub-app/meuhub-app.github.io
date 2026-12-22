@@ -1,69 +1,32 @@
 import { strFromU8, unzipSync } from 'fflate'
 import { z } from 'zod'
-import { db, taskDefaults, type Snapshot } from '../db/db.ts'
+import { db, recordTables, taskDefaults, type Snapshot, type StoredFile } from '../db/db.ts'
+import { itemSchema, listSchema, moment, taskSchema, tombstoneSchema } from '../db/schemas.ts'
+import { sha256 } from '../ids.ts'
 import { appearance } from '../preference.ts'
-import { readAllData, sha256, type BackupData } from './export.ts'
+import { readAllData, type BackupData } from './export.ts'
 import { mergeData } from './merge.ts'
 
 const MAX_SIZE = 200_000_000
+const FILE_NAME = /^files\/([0-9a-f-]{36})$/
 const KEPT_SNAPSHOTS = 3
 
-const moment = z.iso.datetime({ precision: 3 })
-const day = z.iso.date()
-const filled = z.string().regex(/\S/)
-const record = z.strictObject({
-  id: z.uuid(),
-  createdAt: moment,
-  updatedAt: moment,
-  deletedAt: moment.nullable(),
-  deletedWith: z.uuid().nullable(),
-  tags: z.array(z.string()),
-  favorite: z.boolean(),
-})
 const dataSchema = z.strictObject({
-  tasks: z.array(
-    record
-      .extend({
-      title: filled,
-      description: z.string(),
-      dueDate: day.nullable(),
-      dueTime: z
-        .string()
-        .regex(/^([01]\d|2[0-3]):[0-5]\d$/)
-        .nullable(),
-      priority: z.enum(['high', 'medium', 'low']).nullable(),
-      listId: z.uuid().nullable(),
-      subtasks: z.array(z.strictObject({ id: z.uuid(), title: filled, done: z.boolean() })),
-      repeat: z
-        .strictObject({
-          unit: z.enum(['day', 'week', 'month', 'year']),
-          every: z.int().min(1).max(999),
-          weekdays: z.array(z.int().min(0).max(6)),
-          anchor: day,
-        })
-        .nullable(),
-      seriesId: z.uuid().nullable(),
-      priorityDay: day.nullable(),
-      status: z.enum(['todo', 'done']),
-      completedAt: moment.nullable(),
-    })
-      .refine((task) => (task.status === 'done') === (task.completedAt !== null)),
-  ),
-  lists: z.array(record.extend({ name: filled })),
-  tombstones: z.array(z.strictObject({ id: z.uuid(), deletedAt: moment })),
-})
-const fileSchema = dataSchema.extend({
-  preferences: z.strictObject({
-    theme: z.enum(appearance.theme).nullable(),
-    accent: z.enum(appearance.accent).nullable(),
-  }),
+  tasks: z.array(taskSchema),
+  lists: z.array(listSchema),
+  items: z.array(itemSchema),
+  tombstones: z.array(tombstoneSchema),
+}) as unknown as z.ZodType<BackupData>
+const preferencesSchema = z.strictObject({
+  theme: z.enum(appearance.theme).nullable(),
+  accent: z.enum(appearance.accent).nullable(),
 })
 const manifestSchema = z.object({
   app: z.literal('meu-hub'),
   schemaVersion: z.int().positive(),
   exportedAt: moment,
-  // Listas entraram na versão 3.
-  counts: z.object({ tasks: z.int(), lists: z.int().default(0), tombstones: z.int() }),
+  // Listas entraram na versão 3, e os outros itens na 4.
+  counts: z.object({ tasks: z.int(), lists: z.int().default(0), items: z.int().default(0), tombstones: z.int() }),
   // Os primeiros backups não tinham este campo.
   sha256: z.string().optional(),
 })
@@ -84,18 +47,19 @@ export async function readBackup(bytes: Uint8Array) {
   }
   if (!files['data.json'] || (manifest.sha256 && manifest.sha256 !== (await sha256(files['data.json'])))) throw damaged()
   try {
-    const { preferences, ...data } = fileSchema.parse(migrate(JSON.parse(strFromU8(files['data.json'])), manifest.schemaVersion))
-    const ids = [...data.tasks, ...data.lists, ...data.tombstones].map(({ id }) => id)
+    const { preferences: appearance, ...content } = JSON.parse(strFromU8(files['data.json']))
+    const preferences = preferencesSchema.parse(appearance)
+    const data = dataSchema.parse(migrate(content, manifest.schemaVersion))
+    const ids = [...data.tasks, ...data.lists, ...data.items, ...data.tombstones].map(({ id }) => id)
     if (new Set(ids).size !== ids.length) throw new Error('id repetido')
-    const { counts } = manifest
-    if (
-      data.tasks.length !== counts.tasks ||
-      data.lists.length !== counts.lists ||
-      data.tombstones.length !== counts.tombstones
-    ) {
-      throw new Error('contagem diferente do manifesto')
+    for (const [name, count] of Object.entries(manifest.counts)) {
+      if (data[name as keyof BackupData].length !== count) throw new Error('contagem diferente do manifesto')
     }
-    return { exportedAt: manifest.exportedAt, data, preferences }
+    const attachments = Object.entries(files).flatMap(([name, bytes]) => {
+      const id = name.match(FILE_NAME)?.[1]
+      return id ? { id, bytes: new Uint8Array(bytes) } : []
+    })
+    return { exportedAt: manifest.exportedAt, data, preferences, files: attachments }
   } catch (cause) {
     throw damaged(cause)
   }
@@ -106,7 +70,7 @@ function open(bytes: Uint8Array) {
     const files = unzipSync(bytes, {
       filter: ({ name, originalSize }) => {
         if (originalSize > MAX_SIZE) throw new Error('arquivo grande demais')
-        return name === 'manifest.json' || name === 'data.json'
+        return name === 'manifest.json' || name === 'data.json' || FILE_NAME.test(name)
       },
     })
     return { files, manifest: manifestSchema.parse(JSON.parse(strFromU8(files['manifest.json']))) }
@@ -117,26 +81,30 @@ function open(bytes: Uint8Array) {
 
 /** Leva dados de uma versão antiga do banco para o formato atual. */
 function migrate(data: { tasks: object[] }, schemaVersion: number) {
-  if (schemaVersion >= 3) return data
-  const tasks = data.tasks.map((task) => ({ ...task, ...taskDefaults() }))
-  // Quem já tem registros mínimos (versão 2) mantém os seus.
-  return { tombstones: [], ...data, tasks, lists: [] }
+  if (schemaVersion >= 4) return data
+  // Os campos que a versão antiga já tinha valem mais que os vazios.
+  const tasks = data.tasks.map((task) => ({ ...taskDefaults(), ...task }))
+  return { tombstones: [], lists: [], items: [], ...data, tasks }
 }
 
-export function mergeBackup(data: BackupData) {
+export function mergeBackup(data: BackupData, files: StoredFile[] = []) {
   return changeEverything('import', async (here) => {
     // Refaz a conta com o banco travado: algo pode ter mudado desde a prévia.
-    const { tasks, lists, tombstones } = mergeData(here, data)
+    const { tasks, lists, items, tombstones } = mergeData(here, data)
     const gone = tombstones.map(({ id }) => id)
-    await db.tasks.bulkDelete(gone)
-    await db.lists.bulkDelete(gone)
-    await db.tombstones.bulkDelete([...tasks, ...lists].map(({ id }) => id))
-    await write({ tasks, lists, tombstones })
+    for (const name of recordTables) await db.table(name).bulkDelete(gone)
+    await db.tombstones.bulkDelete([...tasks, ...lists, ...items].map(({ id }) => id))
+    await write({ tasks, lists, items, tombstones })
+    await db.files.bulkPut(files)
   })
 }
 
-export function replaceWithBackup(data: BackupData) {
-  return changeEverything('import', () => replaceAll(data))
+export function replaceWithBackup(data: BackupData, files: StoredFile[] = []) {
+  return changeEverything('import', async () => {
+    await replaceAll(data)
+    // Os anexos daqui ficam: a cópia interna ainda aponta para eles.
+    await db.files.bulkPut(files)
+  })
 }
 
 export function restoreSnapshot(id: number) {
@@ -152,7 +120,7 @@ function changeEverything(
   change: (here: BackupData, snapshot?: Snapshot) => Promise<void>,
   snapshotId?: number,
 ) {
-  return db.transaction('rw', db.tasks, db.lists, db.tombstones, db.snapshots, async () => {
+  return db.transaction('rw', [db.tasks, db.lists, db.items, db.files, db.tombstones, db.snapshots], async () => {
     const here = await readAllData()
     // Lida antes da limpeza abaixo, que pode apagar justamente esta cópia.
     const snapshot = snapshotId === undefined ? undefined : await db.snapshots.get(snapshotId)
@@ -164,15 +132,14 @@ function changeEverything(
 }
 
 async function replaceAll(data: BackupData) {
-  await db.tasks.clear()
-  await db.lists.clear()
-  await db.tombstones.clear()
+  for (const name of [...recordTables, 'tombstones']) await db.table(name).clear()
   await write(data)
 }
 
-async function write({ tasks, lists, tombstones }: BackupData) {
+async function write({ tasks, lists, items, tombstones }: BackupData) {
   await db.tasks.bulkPut(tasks)
   await db.lists.bulkPut(lists)
+  await db.items.bulkPut(items)
   await db.tombstones.bulkPut(tombstones)
 }
 

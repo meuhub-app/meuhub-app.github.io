@@ -2,6 +2,9 @@ import 'fake-indexeddb/auto'
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { db, newRecord, newTask, type Task } from '../db/db.ts'
+import { purgeTrash } from '../db/trash.ts'
+import { createItem, type Fields, type Kind } from '../db/items.ts'
+import { samples } from '../db/samples.ts'
 import { createBackup, readAllData } from './export.ts'
 import { mergeBackup, readBackup, replaceWithBackup, restoreSnapshot } from './import.ts'
 
@@ -21,9 +24,11 @@ async function fill() {
     }),
   )
   await db.lists.add({ ...newRecord(), name: 'Escola' })
+  for (const [kind, values] of Object.entries(samples)) await createItem(kind as Kind, values as Fields[Kind])
   await db.tombstones.add({ id: crypto.randomUUID(), deletedAt: '2026-11-01T10:00:00.000Z' })
 }
-const clear = () => Promise.all([db.tasks.clear(), db.lists.clear(), db.tombstones.clear(), db.snapshots.clear()])
+const clear = () =>
+  Promise.all([db.tasks, db.lists, db.items, db.files, db.tombstones, db.snapshots].map((table) => (table as typeof db.tasks).clear()))
 
 /** Muda um arquivo de dentro do backup, para simular estragos. */
 async function changed(file: 'manifest.json' | 'data.json', change: (content: any) => void) {
@@ -54,6 +59,31 @@ test('exportar, apagar tudo, importar: fica igual', async () => {
   expect(await readAllData()).toEqual(before)
 })
 
+test('os anexos vão no backup, voltam iguais, e sobrevivem ao "voltar atrás"', async () => {
+  const { id } = await createItem('file', samples.file)
+  const file = { id, bytes: new Uint8Array([1, 2, 255]) }
+  await db.files.add(file)
+  const backup = await readBackup((await createBackup()).bytes)
+  await clear()
+  await replaceWithBackup(backup.data, backup.files)
+  expect(await db.files.toArray()).toEqual([file])
+
+  await replaceWithBackup({ tasks: [], lists: [], items: [], tombstones: [] })
+  await purgeTrash()
+  expect(await db.files.count()).toBe(1) // A cópia interna ainda usa o anexo.
+  await db.snapshots.clear()
+  await purgeTrash()
+  expect(await db.files.count()).toBe(0)
+})
+
+test('backup da versão 3 é aceito, com os campos novos vazios', async () => {
+  const { projectId: _p, column: _c, ...old } = newTask('Da versão 3', { listId: crypto.randomUUID() })
+  const content = strToU8(JSON.stringify({ tasks: [old], lists: [], tombstones: [], preferences: { theme: null, accent: null } }))
+  const manifest = { app: 'meu-hub', schemaVersion: 3, exportedAt: old.createdAt, counts: { tasks: 1, lists: 0, tombstones: 0 } }
+  const { data } = await readBackup(zipSync({ 'manifest.json': strToU8(JSON.stringify(manifest)), 'data.json': content }))
+  expect(data).toEqual({ tasks: [{ ...old, projectId: null, column: null }], lists: [], items: [], tombstones: [] })
+})
+
 test('substituir troca tudo, e dá para voltar atrás nos dois sentidos', async () => {
   await fill()
   const { bytes } = await createBackup()
@@ -75,7 +105,7 @@ test('substituir troca tudo, e dá para voltar atrás nos dois sentidos', async 
 })
 
 test('ficam só as 3 cópias internas mais novas', async () => {
-  for (let i = 0; i < 5; i++) await mergeBackup({ tasks: [], lists: [], tombstones: [] })
+  for (let i = 0; i < 5; i++) await mergeBackup({ tasks: [], lists: [], items: [], tombstones: [] })
   expect((await db.snapshots.toArray()).length).toBe(3)
 })
 
@@ -83,7 +113,7 @@ test('cópia feita na versão 1 do banco também volta', async () => {
   const old = { ...newRecord(), title: 'Da versão 1', status: 'todo', completedAt: null }
   const id = await db.snapshots.add({ createdAt: new Date().toISOString(), reason: 'migration', schemaVersion: 1, data: { tasks: [old as Task] } })
   await restoreSnapshot(id)
-  expect(await readAllData()).toEqual({ tasks: [newTask('', old as Task)], lists: [], tombstones: [] })
+  expect(await readAllData()).toEqual({ tasks: [newTask('', old as Task)], lists: [], items: [], tombstones: [] })
 })
 
 test.each([
@@ -122,6 +152,8 @@ test.each<[string, 'manifest.json' | 'data.json', (content: any) => void]>([
   ['concluída sem data de conclusão', 'data.json', (d) => Object.assign(d.tasks[0], { status: 'done', completedAt: null })],
   ['hora impossível', 'data.json', (d) => (d.tasks[0].dueTime = '25:00')],
   ['id repetido', 'data.json', (d) => (d.tasks[1].id = d.tasks[0].id)],
+  ['item de um tipo que não existe', 'data.json', (d) => (d.items[0].kind = 'nada')],
+  ['campo desconhecido em um item', 'data.json', (d) => (d.items[0].extra = 1)],
   ['tema que não existe', 'data.json', (d) => (d.preferences.theme = 'roxo')],
 ])('recusa arquivo danificado: %s', async (_name, file, change) => {
   await fill()

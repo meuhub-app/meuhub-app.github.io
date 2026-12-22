@@ -1,6 +1,7 @@
 import { getDay, isValid, parseISO } from 'date-fns'
-import type { Task } from '../../shared/db/db.ts'
-import { plusDays } from '../../shared/dates.ts'
+import type { Task } from './db/db.ts'
+import { plusDays } from './dates.ts'
+import { plain } from './text.ts'
 
 export type PhraseFields = Pick<Task, 'title' | 'dueDate' | 'dueTime' | 'priority' | 'tags'>
 
@@ -53,10 +54,6 @@ export function parsePhrase(text: string, today: string): PhraseFields {
   const title = rest.replace(/\s+/g, ' ').trim() || text.trim()
   // Hora sem data vale para hoje.
   return { title, dueDate: dueDate ?? (dueTime ? today : null), dueTime, priority: level, tags }
-}
-
-function plain(text: string) {
-  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 }
 
 /** O próprio dia da semana de hoje cai na semana que vem. */

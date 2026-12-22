@@ -1,0 +1,25 @@
+@media (prefers-reduced-motion: no-preference) {
+  .pet {
+    transform-origin: 50% 97%;
+    animation: pet-breathe 3.6s ease-in-out infinite;
+  }
+  .pet-jump {
+    animation: pet-jump 0.6s cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+}
+@keyframes pet-breathe {
+  50% {
+    scale: 1.02 0.98;
+  }
+}
+@keyframes pet-jump {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1.06 0.92;
+  }
+  45% {
+    translate: 0 -22%;
+    scale: 0.96 1.05;
+  }
+}

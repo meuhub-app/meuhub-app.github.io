@@ -10,7 +10,8 @@ import {
   restoreSnapshot,
   type Backup,
 } from '../shared/backup/import.ts'
-import { mergeData, type Conflict } from '../shared/backup/merge.ts'
+import { mergeData, recordOf, type Conflict } from '../shared/backup/merge.ts'
+import { describe } from '../shared/db/trash.ts'
 import { applyAppearance } from '../shared/preference.ts'
 import { useSave } from '../shared/useSave.ts'
 
@@ -49,10 +50,10 @@ export function ImportBackup() {
     setBusy(false)
   }
 
-  async function replace({ data, preferences }: Backup) {
+  async function replace({ data, preferences, files }: Backup) {
     const here = await readAllData()
-    if (here.tasks.length + here.lists.length > 0) await downloadBackup()
-    await replaceWithBackup(data)
+    if (here.tasks.length + here.lists.length + here.items.length > 0) await downloadBackup()
+    await replaceWithBackup(data, files)
     if (preferences.theme) applyAppearance('theme', preferences.theme)
     if (preferences.accent) applyAppearance('accent', preferences.accent)
   }
@@ -76,7 +77,7 @@ export function ImportBackup() {
           <Preview
             backup={backup}
             busy={busy}
-            onMerge={() => run(() => mergeBackup(backup.data), 'Backup mesclado com o que estava aqui.')}
+            onMerge={() => run(() => mergeBackup(backup.data, backup.files), 'Backup mesclado com o que estava aqui.')}
             onReplace={() => run(() => replace(backup), 'Pronto: agora este aparelho está igual ao backup.')}
             onCancel={() => setBackup(undefined)}
           />
@@ -101,7 +102,7 @@ interface PreviewProps {
 function Preview({ backup, busy, onMerge, onReplace, onCancel }: PreviewProps) {
   const here = useLiveQuery(readAllData)
   if (!here) return null
-  const { added, addedToTrash, addedLists, conflicts } = mergeData(here, backup.data)
+  const { added, addedToTrash, addedLists, addedItems, conflicts } = mergeData(here, backup.data)
   const changed = conflicts.filter(({ winner }) => winner === 'backup').length
 
   return (
@@ -115,10 +116,11 @@ function Preview({ backup, busy, onMerge, onReplace, onCancel }: PreviewProps) {
       <p className="mt-1 text-muted">Junta os dois. O que só existe aqui fica.</p>
       <ul className="mt-2 list-disc pl-5">
         {added > 0 && <li>{plural(added, 'tarefa nova entra', 'tarefas novas entram')}</li>}
-        {addedToTrash > 0 && <li>{plural(addedToTrash, 'tarefa entra', 'tarefas entram')} na lixeira</li>}
         {addedLists > 0 && <li>{plural(addedLists, 'lista nova entra', 'listas novas entram')}</li>}
+        {addedItems > 0 && <li>{plural(addedItems, 'outro item novo entra', 'outros itens novos entram')}</li>}
+        {addedToTrash > 0 && <li>{plural(addedToTrash, 'item entra', 'itens entram')} na lixeira</li>}
         {changed > 0 && <li>{plural(changed, 'item daqui muda', 'itens daqui mudam')} para a versão do backup</li>}
-        {added + addedToTrash + addedLists + changed === 0 && <li>Nada daqui muda</li>}
+        {added + addedToTrash + addedLists + addedItems + changed === 0 && <li>Nada daqui muda</li>}
       </ul>
       {conflicts.length > 0 && <Conflicts conflicts={conflicts} />}
       <button type="button" disabled={busy} onClick={onMerge} className="button button-primary mt-4">
@@ -169,18 +171,18 @@ function Conflicts({ conflicts }: { conflicts: Conflict[] }) {
 }
 
 function ConflictSide({ label, version, wins }: { label: string; version: Conflict['here']; wins: boolean }) {
-  const { task, list, when } = version
-  const item = task ?? list
-  const name = task?.title ?? list?.name
-  const state = !item
-    ? 'apagada de vez'
-    : item.deletedAt
+  const { task, when } = version
+  const record = recordOf(version)
+  const { title: name, kind } = record ? describe(record) : {}
+  const state = !record
+    ? 'apagado de vez'
+    : record.deletedAt
       ? 'na lixeira'
-      : list
-        ? 'lista'
-        : task?.status === 'done'
+      : task
+        ? task.status === 'done'
           ? 'concluída'
           : 'a fazer'
+        : kind?.toLocaleLowerCase('pt-BR')
   return (
     <p className={wins ? 'font-semibold' : 'text-muted'}>
       {label}: {name && `“${name}”, `}
@@ -255,11 +257,15 @@ function Snapshots({ busy, onRestore }: { busy: boolean; onRestore: (id: number)
   )
 }
 
-function count({ tasks, lists = [] }: { tasks: { deletedAt: string | null }[]; lists?: { deletedAt: string | null }[] }) {
-  const trashed = tasks.filter((task) => task.deletedAt).length
-  const parts = [plural(tasks.length - trashed, 'tarefa', 'tarefas')]
-  const active = lists.filter((list) => !list.deletedAt).length
-  if (active) parts.push(plural(active, 'lista', 'listas'))
+type Deletable = { deletedAt: string | null }[]
+
+function count({ tasks, lists = [], items = [] }: { tasks: Deletable; lists?: Deletable; items?: Deletable }) {
+  const active = (records: Deletable) => records.filter((record) => !record.deletedAt).length
+  const parts = [plural(active(tasks), 'tarefa', 'tarefas')]
+  if (active(lists)) parts.push(plural(active(lists), 'lista', 'listas'))
+  if (active(items)) parts.push(plural(active(items), 'outro item', 'outros itens'))
+  const all = [...tasks, ...lists, ...items]
+  const trashed = all.length - active(all)
   if (trashed) parts.push(`${trashed} na lixeira`)
   return andList.format(parts)
 }

@@ -1,17 +1,20 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Plus, Trash2, X } from 'lucide-react'
+import { Trash2 } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { getDay, parseISO } from 'date-fns'
 import { dayOf } from '../../shared/dates.ts'
-import { db, type List, type Repeat, type Subtask, type Task } from '../../shared/db/db.ts'
+import { db, type List, type Repeat, type Task } from '../../shared/db/db.ts'
 import { Field } from '../../shared/Field.tsx'
+import { Parts } from '../../shared/Parts.tsx'
+import { Share } from '../../shared/Share.tsx'
 import { useSave } from '../../shared/useSave.ts'
 import { taskColor } from './color.ts'
 import { listLists } from './lists.ts'
 import { ListOptions, PriorityOptions } from './options.tsx'
-import { MAX_EVERY, repeatText, shortWeekday } from './repeat.ts'
+import { MAX_EVERY, repeatText, shortWeekday } from '../../shared/repeat.ts'
 import { moveRepeat, updateTask, type TaskChanges } from './tasks.ts'
+import { taskText } from './taskText.ts'
 import { TASK_PARAM } from './useOpenTask.ts'
 
 export function TaskDialog({ onTrash }: { onTrash: (id: string) => void }) {
@@ -131,7 +134,7 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
             />
           )}
         </Field>
-        <Subtasks initial={task.subtasks} onChange={(subtasks) => change({ subtasks })} />
+        <Parts label="Subtarefas" noun="subtarefa" initial={task.subtasks} onChange={(subtasks) => change({ subtasks })} />
         <div>
           <div className="grid grid-cols-[3fr_2fr] gap-3">
             <Field label="Prazo">
@@ -233,6 +236,7 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
             />
           )}
         </Field>
+        <Share label="Enviar esta tarefa" text={() => taskText(task, dayOf())} />
       </div>
       <div className="border-t border-line p-3.5 md:px-7">
         <p role="alert" className="font-semibold text-danger not-empty:mb-3">
@@ -347,72 +351,5 @@ function RepeatFields({ repeat, dueDate, onChange }: RepeatFieldsProps) {
         </div>
       )}
     </div>
-  )
-}
-
-/** A subtarefa nova já nasce como uma linha, para cada letra ser salva como nos outros campos. */
-function Subtasks({ initial, onChange }: { initial: Subtask[]; onChange: (subtasks: Subtask[]) => void }) {
-  const [parts, setParts] = useState(initial)
-  const [focused, setFocused] = useState('')
-
-  function update(next: Subtask[]) {
-    setParts(next)
-    onChange(next)
-  }
-
-  function add(position: number) {
-    const part = { id: crypto.randomUUID(), title: '', done: false }
-    setFocused(part.id)
-    setParts(parts.toSpliced(position, 0, part))
-  }
-
-  return (
-    <fieldset>
-      <legend className="font-semibold">Subtarefas</legend>
-      {parts.length > 0 && (
-        <ul className="mt-1.5 grid gap-2">
-          {parts.map((part, i) => (
-            <li key={part.id} className="flex items-center">
-              <label className="grid size-11 shrink-0 place-items-center">
-                <input
-                  type="checkbox"
-                  className="check"
-                  checked={part.done}
-                  onChange={() => update(parts.with(i, { ...part, done: !part.done }))}
-                  aria-label={`Concluir: ${part.title || 'subtarefa sem título'}`}
-                />
-              </label>
-              <input
-                value={part.title}
-                autoFocus={part.id === focused}
-                autoComplete="off"
-                enterKeyHint="next"
-                onChange={(event) => update(parts.with(i, { ...part, title: event.target.value }))}
-                onKeyDown={(event) => {
-                  if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
-                  event.preventDefault()
-                  if (part.title.trim()) add(i + 1)
-                }}
-                aria-label={`Subtarefa ${i + 1}`}
-                className="field"
-              />
-              <button
-                type="button"
-                onClick={() => update(parts.toSpliced(i, 1))}
-                aria-label={`Tirar subtarefa: ${part.title || i + 1}`}
-                title="Tirar"
-                className="grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink"
-              >
-                <X size={20} aria-hidden />
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      <button type="button" onClick={() => add(parts.length)} className="button button-quiet mt-1 -ml-3">
-        <Plus size={20} aria-hidden />
-        Adicionar subtarefa
-      </button>
-    </fieldset>
   )
 }

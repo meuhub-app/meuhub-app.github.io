@@ -360,6 +360,18 @@ Dia da semana sozinho = a próxima ocorrência depois de hoje. Data sem ano = a 
 | 8. Pessoas, Casa, Ferramentas | Os três módulos | Usar cada um offline |
 | 9. IA e Extras | Assistente e extras | Usar o app com e sem a IA |
 
+**Mudança pedida pelo usuário em 22/12/2026:** em vez de seguir as fases 2b a 9, fazer tudo em 8 pacotes, publicando cada um depois dos testes, com imagens novas no design:
+1. WhatsApp, Teams (enviar, receber, extensão para Chrome e Edge) e pets
+2. Notas e busca
+3. Ferramentas
+4. Escola e agenda
+5. Estudo
+6. Hábitos e saúde
+7. Dinheiro, lazer, pessoas, casa e viagens, projetos e lembranças
+8. Conexão entre aparelhos, notificações e IA opcional
+
+WhatsApp e Teams: o app não lê conversas nem responde sozinho (o WhatsApp proíbe), e não puxa tarefas do Teams (a escola teria que autorizar). O texto recebido não passa por nenhum servidor.
+
 Dentro de cada fase, faça primeiro o essencial e depois os recursos pesados (desenho, áudio, gráficos, arrastar).
 
 **Depois da Fase 3, decidir** se a sincronização (Fase 6) vem antes da Fase 4.

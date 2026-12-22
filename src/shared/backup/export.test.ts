@@ -33,14 +33,15 @@ test('o arquivo leva tudo: tarefas, lixeira, registros mínimos e aparência', a
   expect(Object.keys(files)).toEqual(['manifest.json', 'data.json'])
   expect(read('manifest.json')).toEqual({
     app: 'meu-hub',
-    schemaVersion: 3,
+    schemaVersion: 4,
     exportedAt: '2027-03-01T12:00:00.000Z',
-    counts: { tasks: 2, lists: 0, tombstones: 1 },
+    counts: { tasks: 2, lists: 0, items: 0, tombstones: 1 },
     sha256: expect.stringMatching(/^[0-9a-f]{64}$/),
   })
   expect(read('data.json')).toEqual({
     tasks: await db.tasks.toArray(),
     lists: [],
+    items: [],
     tombstones: await db.tombstones.toArray(),
     preferences: { theme: 'light', accent: 'green' },
   })

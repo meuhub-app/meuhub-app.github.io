@@ -19,6 +19,6 @@ test('Configurações abre com o menu, o tema claro e o coral como padrão', () 
     </MemoryRouter>,
   )
   expect(html).toContain('aria-current="page"')
-  const checked = [...html.matchAll(/<input[^>]*>/g)].map(([input]) => input).filter((input) => input.includes('checked'))
+  const checked = [...html.matchAll(/<input[^>]*>/g)].map(([input]) => input).filter((input) => input.includes('type="radio"') && input.includes('checked'))
   expect(checked.map((input) => input.match(/value="(\w+)"/)?.[1])).toEqual(['light', 'orange'])
 })

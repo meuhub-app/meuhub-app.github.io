@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef } from 'react'
-import { Link, useMatch, useNavigate, useSearchParams } from 'react-router'
+import { Link, useMatch, useNavigate, useOutletContext, useSearchParams } from 'react-router'
 import type { List, Task } from '../../shared/db/db.ts'
 import { shortDay, useToday } from '../../shared/dates.ts'
 import { Screen } from '../../shared/Screen.tsx'
@@ -9,7 +9,9 @@ import { TaskDialog } from './TaskDialog.tsx'
 import { TaskList } from './TaskList.tsx'
 import { TaskRow } from './TaskRow.tsx'
 import { listTasks } from './tasks.ts'
-import { NewTask } from './NewTask.tsx'
+import type { AddOption } from '../../shared/module.ts'
+import { DRAFT, NewTask } from './NewTask.tsx'
+import { RECEIVED } from './received.ts'
 import { useOpenTask } from './useOpenTask.ts'
 import { useTaskActions } from './useTaskActions.ts'
 import { listLists } from './lists.ts'
@@ -18,6 +20,7 @@ import { countOpen, filterTasks, views, type ViewId } from './views.ts'
 export function Component() {
   const tasks = useLiveQuery(listTasks)
   const adding = useMatch('/tarefas/nova')
+  const adds = useOutletContext<AddOption[]>()
   const lists = useLiveQuery(listLists)
   const { save, error, undoBar, toggle, trash } = useTaskActions()
   const today = useToday()
@@ -33,6 +36,7 @@ export function Component() {
 
   function closeNewTask(created?: Task) {
     const next = new URLSearchParams(params)
+    next.delete('recebido')
     // A tarefa nova sempre aparece: se não cabe na visão ou na lista aberta, vai para Todas.
     if (created && filterTasks([created], view, today).length === 0) next.delete('visao')
     if (created && list && created.listId !== list.id) next.delete('lista')
@@ -41,6 +45,7 @@ export function Component() {
 
   return (
     <Screen
+      cover={{ color: 'coral', art: 'tasks' }}
       title="Tarefas"
       text={inList && summary(inList, today)}
       action={
@@ -51,7 +56,16 @@ export function Component() {
         )
       }
     >
-      <ViewTabs current={view} tasks={inList ?? []} today={today} />
+      {adding && adds.length > 1 && (
+        <nav aria-label="Adicionar outra coisa" className="tabs mt-3">
+          {adds.map(({ label, path }) => (
+            <Link key={path} to={path} replace aria-current={path === '/tarefas/nova' ? 'page' : undefined} className="tab bg-raised">
+              {label}
+            </Link>
+          ))}
+        </nav>
+      )}
+      {!adding && <ViewTabs current={view} tasks={inList ?? []} today={today} />}
       <p role="alert" className="font-semibold text-danger not-empty:mt-4">
         {error}
       </p>
@@ -60,13 +74,14 @@ export function Component() {
         <NewTask
           lists={lists}
           today={today}
+          draft={params.has('recebido') ? RECEIVED : DRAFT}
           defaults={{ dueDate: view === 'hoje' ? today : null, listId: list?.id ?? null }}
           save={save}
           onClose={closeNewTask}
         />
       )}
 
-      <ListFilter lists={lists ?? []} current={list?.id ?? ''} />
+      {!adding && <ListFilter lists={lists ?? []} current={list?.id ?? ''} />}
 
       {!shown ? (
         <div role="status" aria-label="Abrindo suas tarefas" className="mt-5 grid gap-3.5">

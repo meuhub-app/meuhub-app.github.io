@@ -1,6 +1,8 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { db, newRecord, newTask } from './db.ts'
+import { createItem, createItems } from './items.ts'
+import { samples } from './samples.ts'
 import { daysLeft, listTrash, moveToTrash, purgeTrash, restoreFromTrash } from './trash.ts'
 
 function at(time: string) {
@@ -16,6 +18,7 @@ async function addTask(title: string) {
 beforeEach(async () => {
   await db.tasks.clear()
   await db.lists.clear()
+  await db.items.clear()
   await db.tombstones.clear()
   at('2027-03-01T12:00:00.000Z')
 })
@@ -25,7 +28,7 @@ test('excluir guarda na lixeira, e restaurar devolve igual', async () => {
   at('2027-03-02T12:00:00.000Z')
   await moveToTrash(task.id)
   expect(await listTrash()).toEqual([
-    { id: task.id, kind: 'Tarefa', title: 'Estudar', deletedAt: '2027-03-02T12:00:00.000Z' },
+    { id: task.id, kind: 'Tarefa', title: 'Estudar', deletedAt: '2027-03-02T12:00:00.000Z', together: 0 },
   ])
   at('2027-03-03T12:00:00.000Z')
   await restoreFromTrash(task.id)
@@ -59,6 +62,25 @@ test('lista também vai para a lixeira, volta e é apagada depois do prazo', asy
   await purgeTrash()
   expect(await db.lists.count()).toBe(0)
   expect(await db.tombstones.toArray()).toMatchObject([{ id: list.id }])
+})
+
+test('excluir um item leva os filhos, e restaurar traz de volta só os que foram junto', async () => {
+  const project = await createItem('project', samples.project)
+  const [idea, old] = await createItems('idea', [samples.idea, samples.idea], { parentId: project.id })
+  const inside = await createItem('idea', samples.idea, { parentId: idea.id })
+  const task = newTask('Do projeto', { projectId: project.id })
+  await db.tasks.add(task)
+  await moveToTrash(old.id)
+  at('2027-03-02T12:00:00.000Z')
+  await moveToTrash(project.id)
+  expect(await db.items.filter((item) => !item.deletedAt).count()).toBe(0)
+  expect(await listTrash()).toMatchObject([{ id: project.id, kind: 'Projeto', together: 3 }, { id: old.id, together: 0 }])
+
+  await restoreFromTrash(project.id)
+  const active = await db.items.filter((item) => !item.deletedAt).primaryKeys()
+  expect(active.toSorted()).toEqual([project.id, idea.id, inside.id].toSorted())
+  expect(await db.tasks.get(task.id)).toMatchObject({ deletedAt: null, deletedWith: null })
+  expect(await listTrash()).toMatchObject([{ id: old.id }])
 })
 
 test('a limpeza só apaga o que passou de 30 dias, e deixa o registro mínimo', async () => {

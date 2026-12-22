@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from 'react'
+
 /** Opções de aparência. A primeira de cada lista é a padrão (igual ao index.css). */
 export const appearance = {
   theme: ['light', 'dark', 'system'],
@@ -37,4 +39,25 @@ export function savePreference(key: string, value: string) {
   } catch {
     // Armazenamento bloqueado ou cheio: o valor vale só até fechar o app.
   }
+}
+
+const listeners = new Set<() => void>()
+
+/** Uma lista de nomes guardada no aparelho (módulos desligados, por exemplo). A tela se refaz quando ela muda. */
+export function useStoredList(key: string) {
+  const read = () => readStored(key) ?? ''
+  const text = useSyncExternalStore(
+    (listener) => {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+    read,
+    read,
+  )
+  return text.split(' ').filter(Boolean)
+}
+
+export function saveStoredList(key: string, list: string[]) {
+  savePreference(key, list.join(' '))
+  listeners.forEach((listener) => listener())
 }

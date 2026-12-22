@@ -1,8 +1,8 @@
-import type { List, Task, Tombstone } from '../db/db.ts'
+import type { Item, List, Task, Tombstone } from '../db/db.ts'
 import type { BackupData } from './export.ts'
 
-/** Uma versão de um item: a tarefa ou a lista, ou só o registro mínimo se foi apagada de vez. */
-type Version = { id: string; when: string; task?: Task; list?: List; tombstone?: Tombstone }
+/** Uma versão de um registro: ele mesmo, ou só o registro mínimo se foi apagado de vez. */
+type Version = { id: string; when: string; task?: Task; list?: List; item?: Item; tombstone?: Tombstone }
 
 export interface Conflict {
   id: string
@@ -19,33 +19,42 @@ export function mergeData(here: BackupData, backup: BackupData) {
   let added = 0
   let addedToTrash = 0
   let addedLists = 0
+  let addedItems = 0
 
   for (const incoming of versions(backup)) {
     const old = current.get(incoming.id)
     const winner = !old || wins(incoming, old) ? 'backup' : 'here'
     if (winner === 'backup') writes.push(incoming)
     if (old && differs(incoming, old)) conflicts.push({ id: old.id, here: old, backup: incoming, winner })
-    if (!old && incoming.task) {
-      if (incoming.task.deletedAt) addedToTrash++
-      else added++
-    }
-    if (!old && incoming.list && !incoming.list.deletedAt) addedLists++
+    const record = recordOf(incoming)
+    if (old || !record) continue
+    if (record.deletedAt) addedToTrash++
+    else if (incoming.task) added++
+    else if (incoming.list) addedLists++
+    else addedItems++
   }
   return {
     tasks: writes.flatMap(({ task }) => task ?? []),
     lists: writes.flatMap(({ list }) => list ?? []),
+    items: writes.flatMap(({ item }) => item ?? []),
     tombstones: writes.flatMap(({ tombstone }) => tombstone ?? []),
     conflicts,
     added,
     addedToTrash,
     addedLists,
+    addedItems,
   }
 }
 
-function versions({ tasks, lists, tombstones }: BackupData): Version[] {
+export function recordOf({ task, list, item }: Version) {
+  return task ?? list ?? item
+}
+
+function versions({ tasks, lists, items, tombstones }: BackupData): Version[] {
   return [
     ...tasks.map((task) => ({ id: task.id, when: task.updatedAt, task })),
     ...lists.map((list) => ({ id: list.id, when: list.updatedAt, list })),
+    ...items.map((item) => ({ id: item.id, when: item.updatedAt, item })),
     ...tombstones.map((tombstone) => ({ id: tombstone.id, when: tombstone.deletedAt, tombstone })),
   ]
 }
@@ -62,9 +71,9 @@ function differs(a: Version, b: Version) {
   return text(a, { updatedAt: '' }) !== text(b, { updatedAt: '' })
 }
 
-function text({ task, list }: Version, changes = {}) {
-  const item = task ?? list
-  return item ? JSON.stringify(sorted({ ...item, ...changes })) : ''
+function text(version: Version, changes = {}) {
+  const record = recordOf(version)
+  return record ? JSON.stringify(sorted({ ...record, ...changes })) : ''
 }
 
 /** Mesma ordem de campos em todos os níveis, para comparar só o conteúdo. */

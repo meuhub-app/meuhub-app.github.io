@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { appearance, applyAppearance, readPreference, type AppearanceName } from '../shared/preference.ts'
 import { Screen } from '../shared/Screen.tsx'
+import { ConnectSettings } from './ConnectSettings.tsx'
+import { ModuleSettings } from './ModuleSettings.tsx'
 import { InstallSettings, StorageSettings } from './DeviceSettings.tsx'
 
 const labels = {
@@ -15,12 +17,14 @@ const labels = {
 
 export function SettingsPage() {
   return (
-    <Screen title="Configurações">
-      <section className="card">
+    <Screen title="Configurações" cover={{ color: 'amber', art: 'settings' }}>
+      <section className="card mt-4">
         <h2 className="heading">Aparência</h2>
         <AppearanceChoice name="theme" legend="Tema" />
         <AppearanceChoice name="accent" legend="Cor de destaque" />
       </section>
+      <ModuleSettings />
+      <ConnectSettings />
       <InstallSettings />
       <StorageSettings />
     </Screen>

@@ -20,6 +20,28 @@ Abra https://meuhub-app.github.io/ e, em Mais, Configurações, siga a parte "Ap
 
 No botão "+", escreva tudo em uma frase: `entregar relatório sexta 14h !alta #escola`. No PC, a tecla N faz o mesmo.
 
+## WhatsApp e Teams
+O app não lê suas conversas e não responde por você. O que ele faz:
+
+- **Enviar:** abra uma tarefa e escolha "WhatsApp" ou "Copiar para o Teams". Você escolhe a pessoa e envia.
+- **Receber no celular Android:** com o app instalado, toque em Compartilhar na mensagem e escolha Meu Hub.
+- **Receber no PC:** use a extensão abaixo.
+
+O texto recebido aparece como rascunho. Só vira tarefa quando você confirma.
+
+### Extensão para Chrome e Edge
+Extensão é um programinha que roda dentro do navegador. Esta só recebe o texto que você selecionar e clicar; não lê a página.
+
+1. Abra https://github.com/meuhub-app/meuhub-app.github.io, clique em **Code** e em **Download ZIP**.
+2. No Windows, clique com o botão direito no arquivo baixado e escolha **Extrair tudo**. Guarde a pasta em um lugar fixo: se ela for apagada, a extensão para.
+3. No navegador, abra `chrome://extensions` (Chrome) ou `edge://extensions` (Edge).
+4. Ligue o **Modo do desenvolvedor**. Ele é necessário porque a extensão não está na loja.
+5. Clique em **Carregar sem compactação** (no Edge, **Carregar descompactada**) e escolha a pasta `extensao`, que está dentro da pasta extraída.
+6. No WhatsApp Web ou no Teams pelo navegador, selecione um texto, clique com o botão direito e escolha **Criar tarefa no Meu Hub**.
+
+A extensão não aparece no aplicativo do WhatsApp ou do Teams para Windows, só nas versões abertas no navegador.
+
+## Celular e PC
 Celular e PC têm dados separados. Para levar de um para o outro, use Backup: exporte em um e mescle no outro.
 
 ## Testar

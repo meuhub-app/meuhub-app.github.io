@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Meu Hub: criar tarefa",
+  "version": "1.0",
+  "description": "Transforma o texto selecionado no WhatsApp Web ou no Teams em uma tarefa do Meu Hub.",
+  "permissions": ["contextMenus"],
+  "background": { "service_worker": "fundo.js" },
+  "icons": { "48": "icone.png", "128": "icone.png" }
+}

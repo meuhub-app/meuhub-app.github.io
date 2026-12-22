@@ -5,26 +5,27 @@ import { readPreference, savePreference } from '../shared/preference.ts'
 import { BackupNotice } from './BackupNotice.tsx'
 import { appLinks } from './links.ts'
 import { modules } from './modules.ts'
+import { useModules } from './useModules.ts'
 import { UpdateNotice } from './UpdateNotice.tsx'
 
 const homeLink = { to: '/', label: 'Início', icon: House }
-const sidebarLinks = [
-  homeLink,
-  ...modules.map(({ path, name, icon }) => ({ to: path, label: name, icon })),
-  ...appLinks,
-]
 const [main] = modules
+const addPath = main.adds![0].path
 
-/** Tecla N: o mesmo que o botão "+". Não vale enquanto se digita nem com uma janela aberta. */
-function useAddShortcut() {
+/** Ctrl+K busca. Tecla N: o mesmo que o botão "+", mas não enquanto se digita nem com uma janela aberta. */
+function useShortcuts() {
   const navigate = useNavigate()
   useEffect(() => {
     function press(event: KeyboardEvent) {
       const { key, ctrlKey, altKey, metaKey, repeat, target } = event
+      if (key.toLowerCase() === 'k' && (ctrlKey || metaKey) && !document.querySelector('dialog[open]')) {
+        event.preventDefault()
+        return navigate('/busca')
+      }
       if (key.toLowerCase() !== 'n' || ctrlKey || altKey || metaKey || repeat) return
       if ((target as Element).closest('input:not([type=checkbox]), textarea, select, [contenteditable]') || document.querySelector('dialog[open]')) return
       event.preventDefault()
-      navigate(main.add.path)
+      navigate(addPath)
     }
     document.addEventListener('keydown', press)
     return () => document.removeEventListener('keydown', press)
@@ -35,8 +36,12 @@ export function Layout() {
   const [sidebar, setSidebar] = useState(() => readPreference('sidebar', ['open', 'closed'], 'open'))
   const open = sidebar === 'open'
   const { pathname } = useLocation()
+  const active = useModules()
+  const sidebarLinks = [homeLink, ...active.map(({ path, name, icon }) => ({ to: path, label: name, icon })), ...appLinks]
+  // O quarto lugar da barra do celular: Estudo, ou o primeiro módulo ligado depois de Tarefas.
+  const second = active.find(({ id }) => id === 'study') ?? active[1]
 
-  useAddShortcut()
+  useShortcuts()
 
   function toggleSidebar() {
     const next = open ? 'closed' : 'open'
@@ -46,8 +51,8 @@ export function Layout() {
 
   return (
     <div className="flex min-h-dvh">
-      <aside className={`sticky top-0 hidden h-dvh shrink-0 flex-col gap-1 bg-surface p-3.5 md:flex ${open ? 'w-60' : 'w-[4.5rem]'}`}>
-        <div className="mb-4 flex items-center gap-1.5">
+      <aside className={`sticky top-0 hidden h-dvh shrink-0 flex-col gap-1 bg-surface pt-3.5 md:flex ${open ? 'w-60' : 'w-[4.5rem]'}`}>
+        <div className="mb-2 flex items-center gap-1.5 px-3.5">
           <button
             type="button"
             onClick={toggleSidebar}
@@ -60,14 +65,14 @@ export function Layout() {
           </button>
           {open && <p className="text-lg font-extrabold tracking-[-0.03em]">Meu Hub</p>}
         </div>
-        <nav aria-label="Menu principal" className="flex flex-col gap-1">
+        <nav aria-label="Menu principal" className="flex min-h-0 flex-col gap-1 overflow-y-auto px-3.5 pt-1.5 pb-3.5 [scrollbar-width:thin]">
           {sidebarLinks.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
               to={to}
               end={to === '/'}
               title={open ? undefined : label}
-              className="flex min-h-11 items-center gap-3 rounded-2xl px-2.75 font-medium text-muted hover:text-ink aria-[current=page]:bg-soft aria-[current=page]:font-bold aria-[current=page]:text-accent"
+              className="flex min-h-11 shrink-0 items-center gap-3 rounded-2xl px-2.75 font-medium text-muted hover:text-ink aria-[current=page]:bg-soft aria-[current=page]:font-bold aria-[current=page]:text-accent"
             >
               <Icon size={22} aria-hidden className="shrink-0" />
               <span className={open ? '' : 'sr-only'}>{label}</span>
@@ -81,23 +86,30 @@ export function Layout() {
           <UpdateNotice />
           <BackupNotice />
         </div>
-        <Outlet />
+        {/* As telas de adicionar mostram também o que os outros módulos criam. */}
+        <Outlet context={active.flatMap(({ adds = [] }) => adds)} />
       </main>
 
       <nav
         aria-label="Menu principal"
-        className="fixed inset-x-0 bottom-0 grid h-22.5 grid-cols-4 items-center rounded-t-[1.75rem] bg-surface px-3 pb-2 shadow-[0_-8px_30px_rgb(40_50_100/0.1)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-2 grid h-22.5 grid-cols-5 items-center rounded-t-[1.75rem] bg-surface px-2 pb-2 shadow-[0_-8px_30px_rgb(40_50_100/0.1)] md:hidden"
       >
         <BottomLink {...homeLink} current={pathname === '/'} />
         <BottomLink to={main.path} label={main.name} icon={main.icon} current={pathname.startsWith(main.path)} />
         <Link
-          to={main.add.path}
-          aria-label={main.add.label}
+          to={addPath}
+          aria-label="Adicionar"
           className="button size-14.5 justify-self-center rounded-[1.375rem] bg-fill p-0 text-on-bright"
         >
           <Plus size={28} strokeWidth={2.75} aria-hidden />
         </Link>
-        <BottomLink to="/mais" label="Mais" icon={Ellipsis} current={pathname !== '/' && !pathname.startsWith(main.path)} />
+        {second && <BottomLink to={second.path} label={second.name} icon={second.icon} current={pathname.startsWith(second.path)} />}
+        <BottomLink
+          to="/mais"
+          label="Mais"
+          icon={Ellipsis}
+          current={pathname !== '/' && ![main, second].some((module) => module && pathname.startsWith(module.path))}
+        />
       </nav>
     </div>
   )
@@ -108,7 +120,7 @@ function BottomLink({ to, label, icon: Icon, current }: { to: string; label: str
     <Link
       to={to}
       aria-current={current ? 'page' : undefined}
-      className="flex min-h-14 min-w-19 flex-col items-center justify-center gap-0.5 justify-self-center rounded-2xl text-[0.8125rem] font-medium text-muted aria-[current=page]:font-bold aria-[current=page]:text-accent"
+      className="flex min-h-14 min-w-15 flex-col items-center justify-center gap-0.5 justify-self-center rounded-2xl text-[0.75rem] font-medium text-muted aria-[current=page]:font-bold aria-[current=page]:text-accent"
     >
       <Icon size={24} aria-hidden />
       {label}

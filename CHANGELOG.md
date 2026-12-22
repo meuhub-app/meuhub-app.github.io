@@ -1,5 +1,16 @@
 # Mudanças
 
+## Pacote 1: WhatsApp, Teams e pets (22/12/2026)
+- Imagens novas, desenhadas para o app: capas coloridas nas telas, tela Mais ilustrada e uma paisagem no Início que muda com a hora do dia.
+- Pets: gato, cachorro, capivara e dragão. Crescem com tarefas concluídas, ficam na paisagem do Início, e o adulto libera o próximo.
+- Enviar uma tarefa pelo WhatsApp ou copiar para o Teams.
+- Receber texto de outros apps no Android, sempre com prévia antes de salvar.
+- Extensão para Chrome e Edge: transforma o texto selecionado no WhatsApp Web ou no Teams em tarefa.
+- Busca em tudo (Ctrl+K), com favoritos e etiquetas.
+- Configurações: ligar e desligar módulos sem apagar os dados.
+- O backup agora leva todos os módulos e os arquivos anexados. Backups antigos continuam valendo.
+- Excluir um item leva junto o que está dentro dele, e restaurar traz tudo de volta.
+
 ## Visual novo: linha do dia (22/12/2026)
 - Início com o dia em uma linha do tempo, um traço na hora atual e a semana em cima, com um ponto por tarefa.
 - Cada tarefa tem uma cápsula colorida: tocar nela conclui. Tarefas da mesma lista têm a mesma cor.

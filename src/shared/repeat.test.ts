@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import type { Repeat } from '../../shared/db/db.ts'
+import type { Repeat } from './db/db.ts'
 import { nextDate, repeatText } from './repeat.ts'
 
 const repeat = (unit: Repeat['unit'], anchor: string, every = 1, weekdays: number[] = []): Repeat => ({

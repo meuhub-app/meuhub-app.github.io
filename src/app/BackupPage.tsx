@@ -25,10 +25,11 @@ export function Component() {
 
   return (
     <Screen
+      cover={{ color: 'cyan', art: 'backup' }}
       title="Backup"
       text="Seus dados ficam só neste aparelho: celular e PC têm dados separados. Para levar de um para o outro, exporte em um e mescle no outro."
     >
-      <section className="card">
+      <section className="card mt-4">
         <h2 className="heading">Exportar</h2>
         <p className="mt-2">
           {last === undefined ? ' ' : last ? `Último backup: ${dateTime.format(new Date(last))}.` : 'Nenhum backup feito neste aparelho.'}

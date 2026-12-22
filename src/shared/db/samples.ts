@@ -1,0 +1,63 @@
+import type { Fields } from './schemas.ts'
+
+const id = '11111111-1111-4111-8111-111111111111'
+const day = '2027-03-09'
+const now = '2027-03-09T12:00:00.000Z'
+const part = { id, title: 'Parte', done: false }
+const repeat = { unit: 'month' as const, every: 1, weekdays: [], anchor: day }
+
+/** Um exemplo de cada tipo, só para os testes: nenhuma tela usa este arquivo. */
+export const samples: Fields = {
+  settings: { key: 'teste', values: { a: 1, b: 'x', c: null, d: ['y'], e: true } },
+  pet: { name: 'Bolota', species: 'capybara', since: now, until: null, peak: 3 },
+  folder: { name: 'Pasta' },
+  note: { title: '', content: '# Título\n- [ ] item', day: null },
+  file: { name: 'foto.jpg', type: 'image/jpeg', size: 3 },
+  subject: { name: 'Matéria', color: 'blue', teacher: '', room: '', materials: ['Livro'], plannedClasses: null },
+  classSlot: { weekday: 1, start: '07:30', end: '08:20', room: '' },
+  assessment: { title: 'P1', type: 'exam', day, time: null, weight: 4, grade: 5.5, term: 1, contents: [part], members: [{ id, name: 'Ana', part: 'Capa' }], notes: '' },
+  absence: { day, amount: 2, reason: '' },
+  event: { title: 'Evento', day, start: '14:00', end: null, place: '', notes: '', color: 'pink', repeat, until: null, except: [day] },
+  deck: { name: 'Baralho', color: 'violet' },
+  card: { front: 'Frente', back: 'Verso', due: day, interval: 6, ease: 2.35, reps: 2 },
+  session: { day, start: now, minutes: 25, type: 'focus' },
+  quiz: { name: 'Quiz' },
+  question: { prompt: '2 + 2?', options: ['3', '4'], answer: 1, explanation: '' },
+  mistake: { prompt: 'Errei', answer: '', why: '', reviewed: false },
+  essay: { theme: 'Tema', text: '', day, criteria: 'enem', scores: [120, null, 160, 80, 200] },
+  mock: { title: 'Simulado', day, areas: [{ name: 'Matemática', right: 30, total: 45 }] },
+  topic: { title: 'Funções', area: 'Matemática', done: true },
+  project: { name: 'Projeto', description: '', color: 'cyan', status: 'active', template: 'roblox', columns: [{ id, name: 'A fazer' }], steps: [part], changes: [{ id, version: '1.0', day, text: '' }], links: [{ id, title: 'Site', url: 'https://example.com/' }], palette: ['#ff5b4d'] },
+  bug: { title: 'Bug', steps: '', severity: 'high', status: 'open' },
+  idea: { title: 'Ideia', text: '' },
+  snippet: { title: 'Código', language: 'lua', code: 'print(1)' },
+  gameItem: { name: 'Espada', type: 'item', robux: 50, description: '' },
+  habit: { name: 'Ler', color: 'amber', target: 7, restDays: 1, since: day },
+  habitLog: { day },
+  water: { day, ml: 250 },
+  sleep: { day, start: '23:00', end: '06:30', quality: 4 },
+  exercise: { day, type: 'Caminhada', minutes: 30, notes: '' },
+  appointment: { title: 'Dentista', day, time: '15:00', place: '', notes: '' },
+  medicine: { name: 'Vitamina', dose: '1', times: ['08:00'], notes: '', active: true },
+  medicineLog: { day, time: '08:00' },
+  routine: { name: 'Manhã', period: 'morning', steps: [part] },
+  routineLog: { day, done: [id] },
+  transaction: { type: 'out', cents: 1250, category: 'Lanche', day, note: '' },
+  recurring: { type: 'out', cents: 2000, category: 'Assinaturas', note: 'Música', subscription: true, repeat, until: null },
+  budget: { category: 'Lanche', cents: 10000 },
+  goal: { name: 'Teclado', target: 30000, saved: 5000, day: null },
+  wish: { name: 'Fone', cents: null, link: '', done: false },
+  media: { title: 'Filme', type: 'movie', status: 'want', progress: 0, total: null, score: 8.5, genre: '', comment: '' },
+  person: { name: 'Bia', birthday: '2008-02-29', yearKnown: true, gifts: [part], notes: '' },
+  loan: { what: 'Livro', cents: null, direction: 'lent', who: 'Bia', day, due: null, returned: false },
+  hangout: { title: 'Cinema', day: null, people: ['Bia'], options: [{ id, name: 'Shopping', cents: 10000, votes: 2 }], chosen: null, notes: '' },
+  chore: { name: 'Lavar a louça', every: 1, last: null, who: '' },
+  shopping: { name: 'Leite', amount: '2', section: '', bought: false },
+  recipe: { name: 'Bolo', minutes: 40, servings: 8, ingredients: ['Farinha'], steps: ['Misturar'], link: '' },
+  belonging: { name: 'Passaporte', place: 'Gaveta', cents: null, boughtDay: null, warranty: null, notes: '' },
+  packing: { name: 'Praia', items: [part] },
+  trip: { name: 'Férias', place: '', start: day, end: day, plan: [{ id, day, text: 'Chegar' }], notes: '' },
+  capsule: { title: 'Para mim', text: 'Oi', openDay: day },
+  memory: { title: 'Formatura', day, text: '' },
+  place: { name: 'Praia', country: 'Brasil', day: null, notes: '' },
+}

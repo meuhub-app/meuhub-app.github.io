@@ -46,7 +46,7 @@ test('textos e bordas são legíveis nos dois temas (WCAG AA)', () => {
   }
 })
 
-test.each(['done', 'blue', 'violet', 'pink', 'amber', 'cyan'])('o que vai em cima da cor viva %s é legível', (name) => {
+test.each(['done', 'blue', 'violet', 'pink', 'amber', 'cyan', 'coral'])('o que vai em cima da cor viva %s é legível', (name) => {
   expect(contrast(base['color-on-bright'][0], base[`color-${name}`][0])).toBeGreaterThanOrEqual(4.5)
 })
 

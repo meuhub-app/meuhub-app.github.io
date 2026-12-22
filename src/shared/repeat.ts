@@ -9,9 +9,8 @@ import {
   getDay,
   parseISO,
 } from 'date-fns'
-import { sha256 } from '../../shared/backup/export.ts'
-import { newTask, type Repeat, type Task } from '../../shared/db/db.ts'
-import { dayOf } from '../../shared/dates.ts'
+import type { Repeat } from './db/db.ts'
+import { dayOf } from './dates.ts'
 
 export const MAX_EVERY = 999
 
@@ -37,31 +36,17 @@ export function nextDate({ unit, every, weekdays, anchor }: Repeat, after: strin
   return dayOf(add(start, times * every))
 }
 
-/** A próxima cópia de uma tarefa que se repete. */
-export async function nextOccurrence(task: Task, repeat: Repeat, today: string) {
-  const { title, description, dueDate, dueTime, priority, listId, tags, favorite } = task
-  const next = nextDate(repeat, dueDate && dueDate > today ? dueDate : today)
-  const seriesId = task.seriesId ?? task.id
-  return newTask(title, {
-    id: await occurrenceId(seriesId, next),
-    description,
-    dueDate: next,
-    dueTime,
-    priority,
-    listId,
-    tags,
-    favorite,
-    subtasks: task.subtasks.map((part) => ({ ...part, done: false })),
-    repeat,
-    seriesId,
-  })
-}
-
-/** Sempre o mesmo id para a mesma data: concluir em dois aparelhos não duplica a próxima ao mesclar. */
-async function occurrenceId(seriesId: string, date: string) {
-  const hash = await sha256(new TextEncoder().encode(`${seriesId} ${date}`))
-  const [a, b, c, d, e] = [[0, 8], [8, 12], [13, 16], [17, 20], [20, 32]].map(([from, to]) => hash.slice(from, to))
-  return `${a}-${b}-8${c}-a${d}-${e}`
+/** Todas as datas da repetição entre `from` e `to`, a primeira incluída. */
+export function datesBetween(repeat: Repeat, from: string, to: string) {
+  const dates: string[] = []
+  // A âncora é sempre a primeira data; as outras vêm depois dela.
+  if (repeat.anchor >= from && repeat.anchor <= to) dates.push(repeat.anchor)
+  let date = nextDate(repeat, from > repeat.anchor ? dayOf(addDays(parseISO(from), -1)) : repeat.anchor)
+  while (date <= to) {
+    dates.push(date)
+    date = nextDate(repeat, date)
+  }
+  return dates
 }
 
 const weekdayName = new Intl.DateTimeFormat('pt-BR', { weekday: 'short' })

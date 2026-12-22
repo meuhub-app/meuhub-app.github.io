@@ -1,6 +1,6 @@
 import { Flag, ListChecks, Repeat2, Star } from 'lucide-react'
 import type { Task } from '../../shared/db/db.ts'
-import { repeatText } from './repeat.ts'
+import { repeatText } from '../../shared/repeat.ts'
 import { dueText } from './views.ts'
 
 const priorities = { high: 'Alta', medium: 'Média', low: 'Baixa' }

@@ -1,21 +1,52 @@
 import type { LucideIcon } from 'lucide-react'
 import type { ComponentType } from 'react'
 import type { RouteObject } from 'react-router'
+import type { Color } from './colors.ts'
 
 /** O que cada módulo informa ao app. A lista fica em src/app/modules.ts. */
 export interface AppModule {
   id: string
   name: string
+  /** Para que serve, em poucas palavras. */
+  about: string
   icon: LucideIcon
+  color: Color
+  /** Ilustração de src/shared/art. */
+  art: string
   /** Tela principal, usada no menu. */
   path: string
   /** Use `lazy` nas telas, para carregarem só quando abertas. */
   routes: RouteObject[]
   /** Telas que ocupam tudo, sem o menu. */
   fullScreenRoutes?: RouteObject[]
-  /** O que o botão "+" abre. */
-  add: { label: string; path: string }
-  /** Parte do módulo na tela Início e o botão dele ao lado da data. Use `lazy`. */
+  /** O que dá para criar neste módulo pelo botão "+". */
+  adds?: AddOption[]
+  /** Partes do módulo na tela Início. Use `lazy`. */
   Home?: ComponentType
+  /** Botão ao lado da data. */
   HomeAction?: ComponentType
+  /** Fica na paisagem do Início. */
+  HomeScene?: ComponentType
+  /** Cartão que a pessoa pode esconder, aumentar e mudar de lugar. */
+  HomeCard?: ComponentType
+  /** O que o módulo mostra no calendário, entre dois dias. */
+  calendar?: () => Promise<{ calendar: (from: string, to: string) => Promise<CalendarItem[]> }>
+}
+
+export interface AddOption {
+  label: string
+  path: string
+}
+
+export interface CalendarItem {
+  id: string
+  day: string
+  time: string | null
+  end?: string | null
+  title: string
+  /** "Aula", "Prova", "Tarefa"... */
+  label: string
+  color: Color
+  to: string
+  done?: boolean
 }

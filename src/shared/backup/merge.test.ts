@@ -9,7 +9,7 @@ const time = (hour: number) => `2027-03-01T${String(hour).padStart(2, '0')}:00:0
 function task(changes: Partial<Task> = {}): Task {
   return { ...newTask(''), id, createdAt: time(1), updatedAt: time(1), title: 'Estudar', status: 'todo', completedAt: null, ...changes }
 }
-const data = (tasks: Task[], tombstones: BackupData['tombstones'] = []): BackupData => ({ tasks, lists: [], tombstones })
+const data = (tasks: Task[], tombstones: BackupData['tombstones'] = []): BackupData => ({ tasks, lists: [], items: [], tombstones })
 
 /** O estado final depois de mesclar, para comparar. */
 function merged(here: BackupData, backup: BackupData) {
@@ -18,6 +18,7 @@ function merged(here: BackupData, backup: BackupData) {
   const byId = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id)
   return {
     lists: [],
+    items: [],
     tasks: [...here.tasks.filter((item) => !written.has(item.id)), ...tasks].toSorted(byId),
     tombstones: [...here.tombstones.filter((item) => !written.has(item.id)), ...tombstones].toSorted(byId),
   }

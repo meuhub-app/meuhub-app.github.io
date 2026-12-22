@@ -62,3 +62,15 @@ Escolhido pelo usuário em 22/12/2026, entre três desenhos feitos a partir das 
 - **No celular, "O que faço agora?" fica fixo em cima do menu**, ao alcance do polegar.
 - **No celular, excluir fica dentro da tarefa**, e não em cada linha: menos toque errado. No PC, a lixeira aparece com o mouse ou com o Tab.
 - **O ícone do app continua o lápis azul**, que o usuário escolheu.
+
+## Pacotes (a partir de 22/12/2026)
+- **Uma tabela só (`items`) para todos os módulos novos**, com o tipo de cada item. Tarefas e listas continuam nas tabelas delas. Assim backup, lixeira, busca e etiquetas valem para tudo sem código repetido. Os campos de cada tipo ficam em `src/shared/db/schemas.ts` e são conferidos em toda gravação, para o backup nunca guardar algo que depois não possa ser importado.
+- **Campo novo em um tipo já publicado precisa de versão nova do banco, migração e teste.**
+- **Arquivos anexados ficam em outra tabela (`files`)**, para as listas abrirem sem ler fotos e áudios.
+- **Excluir um item leva o que está dentro dele** (`deletedWith`), e restaurar traz tudo de volta.
+- **As imagens são SVG desenhados para o app.** Funcionam sem internet, são leves (24 KB todas) e não têm dono de fora.
+- **Pets contam as tarefas concluídas desde a adoção** e guardam o maior número que já tiveram: desmarcar ou apagar tarefas antigas não faz o pet encolher.
+- **O texto recebido de outro app vai no endereço, depois do `#`**, parte que o navegador nunca envia pela internet. O teste `receber.test.ts` confere isso. O endereço é trocado logo em seguida, para a mensagem não ficar no histórico.
+- **A extensão só pede a permissão do menu do botão direito** e só aparece no WhatsApp Web e no Teams.
+- **Teams tem botão de copiar**, e não de abrir a conversa: o Teams novo ignora o texto que vem pronto no link.
+- **Desligar módulo, ordem e tamanho dos cartões do Início ficam em cada aparelho**, fora do backup, como o tema.

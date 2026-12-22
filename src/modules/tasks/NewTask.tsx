@@ -5,29 +5,30 @@ import { Field } from '../../shared/Field.tsx'
 import { readStored, savePreference } from '../../shared/preference.ts'
 import type { Save } from '../../shared/useSave.ts'
 import { ListOptions, PriorityOptions } from './options.tsx'
-import { parsePhrase, type PhraseFields } from './phrase.ts'
+import { parsePhrase, type PhraseFields } from '../../shared/phrase.ts'
 import { createTask } from './tasks.ts'
 
-const DRAFT = 'task-draft'
-const DRAFT_EDITS = 'task-draft-edits'
+export const DRAFT = 'task-draft'
 
 /** O que a pessoa corrigiu à mão. Vale mais do que o que o app entendeu da frase. */
-type Edits = Partial<PhraseFields & Pick<Task, 'listId'>>
+type Edits = Partial<PhraseFields & Pick<Task, 'listId' | 'description'>>
 
 interface NewTaskProps {
   lists: List[]
   today: string
   /** Vêm da visão aberta: em Hoje, a tarefa já nasce com o prazo de hoje. */
   defaults: { dueDate: string | null; listId: string | null }
+  /** Onde o rascunho fica guardado. O que vem de outro app não apaga o que a pessoa já estava escrevendo. */
+  draft: string
   save: Save
   onClose: (created?: Task) => void
 }
 
-export function NewTask({ lists, today, defaults, save, onClose }: NewTaskProps) {
+export function NewTask({ lists, today, defaults, draft, save, onClose }: NewTaskProps) {
   const input = useRef<HTMLInputElement>(null)
   // Tudo fica guardado a cada mudança, para não se perder se o app fechar.
-  const [phrase, setPhrase] = useState(() => readStored(DRAFT) ?? '')
-  const [edits, setEdits] = useState(readEdits)
+  const [phrase, setPhrase] = useState(() => readStored(draft) ?? '')
+  const [edits, setEdits] = useState(() => readEdits(draft))
   const [empty, setEmpty] = useState(false)
 
   const understood = parsePhrase(phrase, today)
@@ -36,7 +37,7 @@ export function NewTask({ lists, today, defaults, save, onClose }: NewTaskProps)
   function type(text: string) {
     setPhrase(text)
     setEmpty(false)
-    savePreference(DRAFT, text)
+    savePreference(draft, text)
     // Apagou a frase toda: começa de novo, sem as correções da anterior.
     if (!text.trim()) edit({}, {})
   }
@@ -44,7 +45,7 @@ export function NewTask({ lists, today, defaults, save, onClose }: NewTaskProps)
   function edit(changes: Edits, current = edits) {
     const next = { ...current, ...changes }
     setEdits(next)
-    savePreference(DRAFT_EDITS, JSON.stringify(next))
+    savePreference(`${draft}-edits`, JSON.stringify(next))
   }
 
   function close(created?: Task) {
@@ -106,6 +107,21 @@ export function NewTask({ lists, today, defaults, save, onClose }: NewTaskProps)
                 )}
               </Field>
             </div>
+            {edits.description !== undefined && (
+              <div className="col-span-2">
+                <Field label="Descrição">
+                  {(id) => (
+                    <textarea
+                      id={id}
+                      rows={3}
+                      value={edits.description}
+                      onChange={(event) => edit({ description: event.target.value })}
+                      className="field field-sizing-content max-h-60 min-h-24 resize-none py-3"
+                    />
+                  )}
+                </Field>
+              </div>
+            )}
             <Field label="Prazo" hint={fields.dueDate ? formatDay(fields.dueDate, today) : undefined}>
               {(id) => (
                 <input
@@ -185,9 +201,9 @@ export function NewTask({ lists, today, defaults, save, onClose }: NewTaskProps)
   )
 }
 
-function readEdits(): Edits {
+function readEdits(draft: string): Edits {
   try {
-    return JSON.parse(readStored(DRAFT_EDITS) ?? '{}')
+    return JSON.parse(readStored(`${draft}-edits`) ?? '{}')
   } catch {
     return {}
   }

@@ -1,7 +1,7 @@
 import { getDay, parseISO } from 'date-fns'
 import { db, newTask, type Repeat, type Task } from '../../shared/db/db.ts'
 import { dayOf, formatDay } from '../../shared/dates.ts'
-import { nextOccurrence } from './repeat.ts'
+import { nextOccurrence } from './nextOccurrence.ts'
 
 export function listTasks() {
   return db.tasks

@@ -30,6 +30,7 @@
   --color-pink: #ff7db4;
   --color-amber: #ffb52e;
   --color-cyan: #3fc6ea;
+  --color-coral: #ff7a6b;
 }
 
 /* Cada cor de destaque: fill é a cor viva, accent a versão para textos e soft a de fundo. */
@@ -126,6 +127,49 @@
     @apply bg-fill font-bold text-on-bright;
   }
 
+  .check {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.625rem;
+    height: 1.625rem;
+    border: 2.5px solid var(--color-control);
+    border-radius: 50%;
+  }
+  .check:checked {
+    border-color: var(--color-done);
+    background: var(--color-done);
+  }
+  .check::after {
+    content: '';
+    width: 0.4375rem;
+    height: 0.75rem;
+    margin-top: -3px;
+    border: solid var(--color-on-bright);
+    border-width: 0 3px 3px 0;
+    rotate: 45deg;
+    scale: 0;
+  }
+  .check:checked::after {
+    scale: 1;
+  }
+  .on-bright .check:checked {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+  }
+  .on-bright .check:checked::after {
+    border-color: var(--color-page);
+  }
+
+  /* Capa de um módulo: cor viva, título e ilustração. */
+  .cover {
+    @apply relative isolate flex min-h-36 flex-col justify-end overflow-hidden rounded-[1.75rem] p-5 pr-36 md:min-h-48 md:p-8 md:pr-72;
+  }
+  .cover-art {
+    @apply pointer-events-none absolute right-0 bottom-0 -z-1 h-32 md:right-4 md:h-44;
+  }
+
   /* Opções lado a lado. No celular, a fila desliza até a borda da tela. */
   .tabs {
     @apply -mx-5 flex gap-1.5 overflow-x-auto px-5 py-1.5 md:-mx-1.5 md:px-1.5;
@@ -150,6 +194,9 @@
     overflow: hidden;
   }
   @media (prefers-reduced-motion: no-preference) {
+    .check::after {
+      transition: scale 0.18s cubic-bezier(0.3, 1.6, 0.6, 1);
+    }
     .dialog {
       transition: translate 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
     }

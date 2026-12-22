@@ -1,6 +1,18 @@
 # Progresso
 
-**Fase atual:** 2a (Tarefas, adicionar rápido e Início), terminada; visual novo aplicado, falta o usuário aprovar · **Último passo concluído:** 9 da Fase 2a · **Atualizado em:** 22/12/2026
+**Agora:** pacotes de funções novas, com imagens novas (o usuário pediu todos em 22/12/2026) · **Último concluído:** Pacote 1 · **Atualizado em:** 22/12/2026
+
+## Pacotes (a ordem está no fim da seção 10 do SPEC)
+- [x] 1. WhatsApp, Teams, extensão, pets, busca e imagens novas
+- [ ] 2. Notas
+- [ ] 3. Ferramentas
+- [ ] 4. Escola e agenda
+- [ ] 5. Estudo
+- [ ] 6. Hábitos e saúde
+- [ ] 7. Dinheiro, lazer, pessoas, casa, projetos e lembranças
+- [ ] 8. Conexão entre aparelhos, notificações e IA
+
+**Não testado no Pacote 1** (depende das contas e aparelhos do usuário): abrir o WhatsApp de verdade, compartilhar no Android, a extensão instalada no Chrome ou Edge.
 
 ## Fase 1 (aprovada pelo usuário em 22/12/2026)
 - [x] 1. Projeto e documentos
@@ -42,7 +54,6 @@
 
 ## Para o próximo passo
 - **Fase 6:** o lembrete de backup passa de semanal para mensal quando a sincronização funcionar.
-- **Fase 5:** ao criar projetos, excluir o item pai leva os filhos (`deletedWith`); hoje nada tem filhos.
 - **Celular real:** com 5.000 tarefas e processador 4x mais lento, as telas abrem em cerca de 1 segundo no PC. Medir em um celular de verdade.
 
 ## Decidir antes da fase

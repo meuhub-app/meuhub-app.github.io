@@ -46,7 +46,7 @@ Ao começar uma conversa nova, leia `CLAUDE.md` e `docs/PROGRESSO.md` antes de f
 | Nome do app | Meu Hub |
 | Celular (Android ou iPhone, e versão) | |
 | Navegador no PC | |
-| Cor de destaque | |
+| Cor de destaque | Azul caneta |
 | Escola ou faculdade | |
 | Nota máxima e média para passar | |
 | Bimestre, trimestre ou semestre | |

@@ -1,10 +1,21 @@
+import { createHashRouter, Navigate } from 'react-router'
+import { RouterProvider } from 'react-router/dom'
+import { ErrorPage } from './ErrorPage.tsx'
+import { Layout } from './Layout.tsx'
+import { SettingsPage } from './SettingsPage.tsx'
+
+// Endereços com # porque o GitHub Pages não sabe abrir rotas internas direto.
+const router = createHashRouter([
+  {
+    element: <Layout />,
+    errorElement: <ErrorPage />,
+    children: [
+      { path: '/configuracoes', element: <SettingsPage /> },
+      { path: '*', element: <Navigate to="/configuracoes" replace /> },
+    ],
+  },
+])
+
 export function App() {
-  return (
-    <main className="grid min-h-dvh place-items-center bg-neutral-950 p-6 text-center text-neutral-50">
-      <div>
-        <h1 className="text-3xl font-semibold">Meu Hub</h1>
-        <p className="mt-2 text-neutral-300">A base do projeto está funcionando.</p>
-      </div>
-    </main>
-  )
+  return <RouterProvider router={router} />
 }

@@ -2,10 +2,18 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <!-- Ícone vazio até o passo 3 da Fase 1, para o navegador não acusar arquivo ausente. -->
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Meu Hub</title>
+    <script>
+      // Aplica tema e cor antes de a tela aparecer, para não piscar.
+      try {
+        for (const name of ['theme', 'accent']) {
+          const saved = localStorage.getItem(name)
+          if (saved) document.documentElement.dataset[name] = saved
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

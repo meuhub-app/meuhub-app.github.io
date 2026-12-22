@@ -14,3 +14,8 @@
 - **Código público no GitHub, publicado pelo GitHub Pages.** É grátis, não pede cartão e aceita a partir de 13 anos. O site só é publicado se lint, testes e build passarem.
 - **O caminho do site vem do GitHub na hora do build.** Mudar de endereço não exige mexer no código.
 - **Endereço definitivo: https://meuhub-app.github.io/**, em uma organização do GitHub só do app. O banco pertence ao endereço, e outro site na mesma conta dividiria o armazenamento. Por isso: não renomear a organização, não mudar o nome do repositório e não publicar outros sites nela.
+- **Visual de caderno, com Azul caneta como cor principal.** O azul não se confunde com cores de aviso. Verde e laranja continuam disponíveis em Configurações. Ícone: o lápis que marca, em azul.
+- **Letra Atkinson Hyperlegible Next.** Diferencia bem 1, l e I, e 0 e O. Vai dentro do app.
+- **Um teste mede o contraste de todas as cores.** Mudar uma cor para um tom ilegível impede a publicação.
+- **Tema, cor e menu recolhido ficam no localStorage, não no banco.** Precisam ser lidos antes de a tela aparecer, senão ela pisca na cor errada.
+- **Endereços internos com `#`** (ex.: `/#/configuracoes`). O GitHub Pages não sabe abrir rotas internas direto e mostraria erro ao recarregar.

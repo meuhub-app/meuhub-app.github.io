@@ -1,0 +1,194 @@
+import { useRef, useState, type FormEvent } from 'react'
+import type { List, Task } from '../../shared/db/db.ts'
+import { formatDay } from '../../shared/dates.ts'
+import { Field } from '../../shared/Field.tsx'
+import { readStored, savePreference } from '../../shared/preference.ts'
+import type { Save } from '../../shared/useSave.ts'
+import { ListOptions, PriorityOptions } from './options.tsx'
+import { parsePhrase, type PhraseFields } from './phrase.ts'
+import { createTask } from './tasks.ts'
+
+const DRAFT = 'task-draft'
+const DRAFT_EDITS = 'task-draft-edits'
+
+/** O que a pessoa corrigiu à mão. Vale mais do que o que o app entendeu da frase. */
+type Edits = Partial<PhraseFields & Pick<Task, 'listId'>>
+
+interface NewTaskProps {
+  lists: List[]
+  today: string
+  /** Vêm da visão aberta: em Hoje, a tarefa já nasce com o prazo de hoje. */
+  defaults: { dueDate: string | null; listId: string | null }
+  save: Save
+  onClose: (created?: Task) => void
+}
+
+export function NewTask({ lists, today, defaults, save, onClose }: NewTaskProps) {
+  const input = useRef<HTMLInputElement>(null)
+  // Tudo fica guardado a cada mudança, para não se perder se o app fechar.
+  const [phrase, setPhrase] = useState(() => readStored(DRAFT) ?? '')
+  const [edits, setEdits] = useState(readEdits)
+  const [empty, setEmpty] = useState(false)
+
+  const understood = parsePhrase(phrase, today)
+  const fields = { ...understood, dueDate: understood.dueDate ?? defaults.dueDate, listId: defaults.listId, ...edits }
+
+  function type(text: string) {
+    setPhrase(text)
+    setEmpty(false)
+    savePreference(DRAFT, text)
+    // Apagou a frase toda: começa de novo, sem as correções da anterior.
+    if (!text.trim()) edit({}, {})
+  }
+
+  function edit(changes: Edits, current = edits) {
+    const next = { ...current, ...changes }
+    setEdits(next)
+    savePreference(DRAFT_EDITS, JSON.stringify(next))
+  }
+
+  function close(created?: Task) {
+    type('')
+    onClose(created)
+  }
+
+  async function submit(event: FormEvent) {
+    event.preventDefault()
+    if (!phrase.trim()) {
+      setEmpty(true)
+      input.current?.focus()
+      return
+    }
+    let created: Task | undefined
+    const { title, ...others } = fields
+    // Título apagado na correção: vale o que o app entendeu da frase.
+    const creation = createTask(title.trim() || understood.title, others)
+    if (await save(creation.then((task) => (created = task)))) close(created)
+  }
+
+  return (
+    <form onSubmit={submit} className="mt-6">
+      <label htmlFor="new-task" className="font-semibold">
+        Nova tarefa
+      </label>
+      <input
+        id="new-task"
+        ref={input}
+        autoFocus
+        autoComplete="off"
+        enterKeyHint="done"
+        value={phrase}
+        onChange={(event) => type(event.target.value)}
+        aria-invalid={empty}
+        aria-describedby="new-task-hint new-task-error"
+        className="field mt-1.5"
+      />
+      <p id="new-task-hint" className="mt-1.5 text-sm text-muted">
+        Pode escrever tudo junto. Exemplo: entregar relatório sexta 14h !alta #escola
+      </p>
+      <p id="new-task-error" role="alert" className="text-danger not-empty:mt-1.5">
+        {empty && 'Escreva um título para salvar.'}
+      </p>
+      {phrase.trim() && (
+        <fieldset className="mt-4 rounded-lg border border-line bg-surface p-4 pt-2">
+          <legend className="px-1 font-semibold">O app entendeu assim</legend>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="col-span-2">
+              <Field label="Título">
+                {(id) => (
+                  <input
+                    id={id}
+                    autoComplete="off"
+                    value={fields.title}
+                    onChange={(event) => edit({ title: event.target.value })}
+                    className="field"
+                  />
+                )}
+              </Field>
+            </div>
+            <Field label="Prazo" hint={fields.dueDate ? formatDay(fields.dueDate, today) : undefined}>
+              {(id) => (
+                <input
+                  id={id}
+                  type="date"
+                  max="9999-12-31"
+                  value={fields.dueDate ?? ''}
+                  onChange={(event) => edit({ dueDate: event.target.value || null })}
+                  className="field"
+                />
+              )}
+            </Field>
+            <Field label="Hora">
+              {(id) => (
+                <input
+                  id={id}
+                  type="time"
+                  disabled={!fields.dueDate}
+                  value={(fields.dueDate && fields.dueTime) ?? ''}
+                  onChange={(event) => edit({ dueTime: event.target.value || null })}
+                  className="field"
+                />
+              )}
+            </Field>
+            <Field label="Prioridade">
+              {(id) => (
+                <select
+                  id={id}
+                  value={fields.priority ?? ''}
+                  onChange={(event) => edit({ priority: (event.target.value || null) as Task['priority'] })}
+                  className="field"
+                >
+                  <PriorityOptions />
+                </select>
+              )}
+            </Field>
+            <Field label="Etiquetas">
+              {(id) => (
+                <input
+                  id={id}
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  value={fields.tags.join(' ')}
+                  onChange={(event) => edit({ tags: event.target.value.split(' ') })}
+                  className="field"
+                />
+              )}
+            </Field>
+            {lists.length > 0 && (
+              <div className="col-span-2">
+                <Field label="Lista">
+                  {(id) => (
+                    <select
+                      id={id}
+                      value={lists.some((list) => list.id === fields.listId) ? fields.listId! : ''}
+                      onChange={(event) => edit({ listId: event.target.value || null })}
+                      className="field"
+                    >
+                      <ListOptions lists={lists} />
+                    </select>
+                  )}
+                </Field>
+              </div>
+            )}
+          </div>
+        </fieldset>
+      )}
+      <div className="mt-3 flex gap-2">
+        <button type="submit" className="button button-primary">
+          Adicionar
+        </button>
+        <button type="button" onClick={() => close()} className="button">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  )
+}
+
+function readEdits(): Edits {
+  try {
+    return JSON.parse(readStored(DRAFT_EDITS) ?? '{}')
+  } catch {
+    return {}
+  }
+}

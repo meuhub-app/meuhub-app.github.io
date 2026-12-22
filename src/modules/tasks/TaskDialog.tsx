@@ -1,12 +1,14 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Plus, Trash2, X } from 'lucide-react'
-import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { getDay, parseISO } from 'date-fns'
 import { dayOf } from '../../shared/dates.ts'
 import { db, type List, type Repeat, type Subtask, type Task } from '../../shared/db/db.ts'
+import { Field } from '../../shared/Field.tsx'
 import { useSave } from '../../shared/useSave.ts'
 import { listLists } from './lists.ts'
+import { ListOptions, PriorityOptions } from './options.tsx'
 import { MAX_EVERY, repeatText, shortWeekday } from './repeat.ts'
 import { moveRepeat, updateTask, type TaskChanges } from './tasks.ts'
 import { TASK_PARAM } from './useOpenTask.ts'
@@ -185,10 +187,7 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
               }}
               className="field"
             >
-              <option value="">Sem prioridade</option>
-              <option value="high">Alta</option>
-              <option value="medium">Média</option>
-              <option value="low">Baixa</option>
+              <PriorityOptions />
             </select>
           )}
         </Field>
@@ -204,12 +203,7 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
                 }}
                 className="field"
               >
-                <option value="">Sem lista</option>
-                {lists.map(({ id, name }) => (
-                  <option key={id} value={id}>
-                    {name}
-                  </option>
-                ))}
+                <ListOptions lists={lists} />
               </select>
             )}
           </Field>
@@ -407,22 +401,5 @@ function Subtasks({ initial, onChange }: { initial: Subtask[]; onChange: (subtas
         Adicionar subtarefa
       </button>
     </fieldset>
-  )
-}
-
-function Field({ label, hint, children }: { label: string; hint?: string; children: (id: string) => ReactNode }) {
-  const id = useId()
-  return (
-    <div className="grid gap-1.5">
-      <label htmlFor={id} className="font-semibold">
-        {label}
-      </label>
-      {children(id)}
-      {hint && (
-        <p id={`${id}-hint`} className="text-sm text-muted">
-          {hint}
-        </p>
-      )}
-    </div>
   )
 }

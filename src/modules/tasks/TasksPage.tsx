@@ -1,20 +1,17 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useRef, useState, type FormEvent } from 'react'
 import { Link, useMatch, useNavigate, useSearchParams } from 'react-router'
 import type { List, Task } from '../../shared/db/db.ts'
-import { readStored, savePreference } from '../../shared/preference.ts'
-import type { Save } from '../../shared/useSave.ts'
 import { useToday } from '../../shared/dates.ts'
 import { TaskDialog } from './TaskDialog.tsx'
 import { TaskRow } from './TaskRow.tsx'
 import './tasks.css'
-import { createTask, listTasks } from './tasks.ts'
+import { listTasks } from './tasks.ts'
+import { NewTask } from './NewTask.tsx'
 import { useOpenTask } from './useOpenTask.ts'
 import { useTaskActions } from './useTaskActions.ts'
 import { listLists } from './lists.ts'
 import { countOpen, filterTasks, views, type ViewId } from './views.ts'
 
-const DRAFT = 'task-draft'
 
 export function Component() {
   const tasks = useLiveQuery(listTasks)
@@ -22,6 +19,7 @@ export function Component() {
   const lists = useLiveQuery(listLists)
   const { save, error, undoBar, toggle, trash } = useTaskActions()
   const today = useToday()
+  const navigate = useNavigate()
   const [params] = useSearchParams()
   const asked = params.get('visao') ?? ''
   const view = Object.hasOwn(views, asked) ? (asked as ViewId) : 'todas'
@@ -31,6 +29,14 @@ export function Component() {
   const shown = inList && filterTasks(inList, view, today)
   const openTask = useOpenTask()
 
+  function closeNewTask(created?: Task) {
+    const next = new URLSearchParams(params)
+    // A tarefa nova sempre aparece: se não cabe na visão ou na lista aberta, vai para Todas.
+    if (created && filterTasks([created], view, today).length === 0) next.delete('visao')
+    if (created && list && created.listId !== list.id) next.delete('lista')
+    navigate({ pathname: '/tarefas', search: next.toString() }, { replace: true })
+  }
+
   return (
     <>
       <div className="flex items-end justify-between gap-4">
@@ -39,7 +45,7 @@ export function Component() {
           <p className="mt-1 min-h-6 text-muted">{inList && summary(inList, today)}</p>
         </div>
         {!adding && (
-          <Link to="/tarefas/nova" className="button button-primary max-md:hidden">
+          <Link to={{ pathname: '/tarefas/nova', search: params.toString() }} className="button button-primary max-md:hidden">
             Adicionar tarefa
           </Link>
         )}
@@ -49,7 +55,15 @@ export function Component() {
         {error}
       </p>
 
-      {adding && <NewTask save={save} />}
+      {adding && lists && (
+        <NewTask
+          lists={lists}
+          today={today}
+          defaults={{ dueDate: view === 'hoje' ? today : null, listId: list?.id ?? null }}
+          save={save}
+          onClose={closeNewTask}
+        />
+      )}
 
       <ViewLinks current={view} tasks={inList ?? []} today={today} />
       <ListFilter lists={lists ?? []} current={list?.id ?? ''} />
@@ -70,7 +84,7 @@ export function Component() {
           <div className="mt-8">
             <h2 className="mb-4 text-lg font-semibold">{views[view].empty}</h2>
             {view === 'todas' && <p className="-mt-2 mb-4 text-muted">Anote a primeira coisa que você não quer esquecer.</p>}
-            <Link to="/tarefas/nova" className="button button-primary">
+            <Link to={{ pathname: '/tarefas/nova', search: params.toString() }} className="button button-primary">
               Adicionar tarefa
             </Link>
           </div>
@@ -147,64 +161,4 @@ function summary(tasks: Task[], today: string) {
   const left = countOpen(tasks, 'todas', today)
   if (left === 0) return 'Tudo feito'
   return left === 1 ? 'Falta 1' : `Faltam ${left}`
-}
-
-function NewTask({ save }: { save: Save }) {
-  const navigate = useNavigate()
-  const input = useRef<HTMLInputElement>(null)
-  // O texto fica guardado a cada letra, para não se perder se o app fechar.
-  const [title, setTitle] = useState(() => readStored(DRAFT) ?? '')
-  const [empty, setEmpty] = useState(false)
-
-  function type(text: string) {
-    setTitle(text)
-    setEmpty(false)
-    savePreference(DRAFT, text)
-  }
-
-  function close() {
-    type('')
-    navigate('/tarefas', { replace: true })
-  }
-
-  async function submit(event: FormEvent) {
-    event.preventDefault()
-    if (!title.trim()) {
-      setEmpty(true)
-      input.current?.focus()
-    } else if (await save(createTask(title))) {
-      close()
-    }
-  }
-
-  return (
-    <form onSubmit={submit} className="mt-6">
-      <label htmlFor="new-task" className="font-semibold">
-        Nova tarefa
-      </label>
-      <input
-        id="new-task"
-        ref={input}
-        autoFocus
-        autoComplete="off"
-        enterKeyHint="done"
-        value={title}
-        onChange={(event) => type(event.target.value)}
-        aria-invalid={empty}
-        aria-describedby="new-task-error"
-        className="field mt-1.5"
-      />
-      <p id="new-task-error" role="alert" className="text-danger not-empty:mt-1.5">
-        {empty && 'Escreva um título para salvar.'}
-      </p>
-      <div className="mt-3 flex gap-2">
-        <button type="submit" className="button button-primary">
-          Adicionar
-        </button>
-        <button type="button" onClick={close} className="button">
-          Cancelar
-        </button>
-      </div>
-    </form>
-  )
 }

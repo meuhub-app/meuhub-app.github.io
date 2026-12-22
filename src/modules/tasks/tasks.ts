@@ -11,8 +11,10 @@ export function listTasks() {
     .toArray()
 }
 
-export async function createTask(title: string) {
-  await db.tasks.add(newTask(validTitle(title)))
+export async function createTask(title: string, fields: TaskChanges = {}) {
+  const task = newTask(validTitle(title), cleanFields(fields))
+  await db.tasks.add(task)
+  return task
 }
 
 export interface Undoable {
@@ -23,18 +25,24 @@ export interface Undoable {
 export type TaskChanges = Partial<Pick<Task, 'title' | 'description' | 'dueDate' | 'dueTime' | 'priority' | 'tags' | 'listId' | 'subtasks' | 'repeat'>>
 
 export async function updateTask(id: string, changes: TaskChanges) {
-  const clean = { ...changes }
-  if (clean.title !== undefined) clean.title = validTitle(clean.title)
-  if (clean.dueDate === null) Object.assign(clean, { dueTime: null, repeat: null })
+  const clean = cleanFields(changes)
   if (clean.dueDate && clean.repeat === undefined) {
     const task = await db.tasks.get(id)
     if (task?.repeat) clean.repeat = moveRepeat(task.repeat, clean.dueDate)
   }
+  await change(id, clean)
+}
+
+function cleanFields<T extends TaskChanges>(changes: T): T {
+  const clean = { ...changes }
+  if (clean.title !== undefined) clean.title = validTitle(clean.title)
+  // Hora e repetição não existem sem prazo.
+  if (clean.dueDate === null) Object.assign(clean, { dueTime: null, repeat: null })
   if (clean.tags) clean.tags = cleanTags(clean.tags)
   if (clean.subtasks) {
     clean.subtasks = clean.subtasks.map((part) => ({ ...part, title: part.title.trim() })).filter((part) => part.title)
   }
-  await change(id, clean)
+  return clean
 }
 
 /** O prazo novo dá o ritmo. Quem repetia só no dia da semana do prazo acompanha a mudança. */

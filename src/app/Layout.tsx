@@ -1,6 +1,6 @@
 import { Ellipsis, PanelLeft, Plus, type LucideIcon } from 'lucide-react'
-import { useState } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { readPreference, savePreference } from '../shared/preference.ts'
 import { BackupNotice } from './BackupNotice.tsx'
 import { appLinks } from './links.ts'
@@ -13,10 +13,28 @@ const sidebarLinks = [
 ]
 const [home] = modules
 
+/** Tecla N: o mesmo que o botão "+". Não vale enquanto se digita nem com uma janela aberta. */
+function useAddShortcut() {
+  const navigate = useNavigate()
+  useEffect(() => {
+    function press(event: KeyboardEvent) {
+      const { key, ctrlKey, altKey, metaKey, repeat, target } = event
+      if (key.toLowerCase() !== 'n' || ctrlKey || altKey || metaKey || repeat) return
+      if ((target as Element).closest('input, textarea, select, [contenteditable]') || document.querySelector('dialog[open]')) return
+      event.preventDefault()
+      navigate(home.add.path)
+    }
+    document.addEventListener('keydown', press)
+    return () => document.removeEventListener('keydown', press)
+  }, [navigate])
+}
+
 export function Layout() {
   const [sidebar, setSidebar] = useState(() => readPreference('sidebar', ['open', 'closed'], 'open'))
   const open = sidebar === 'open'
   const { pathname } = useLocation()
+
+  useAddShortcut()
 
   function toggleSidebar() {
     const next = open ? 'closed' : 'open'

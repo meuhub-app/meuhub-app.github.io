@@ -220,3 +220,8 @@ describe('tarefa que se repete', () => {
     expect((await db.tasks.get(id))?.repeat).toBeNull()
   })
 })
+
+test('criar já com os campos aplica as mesmas regras de editar', async () => {
+  const task = await createTask(' Entregar ', { dueDate: null, dueTime: '14:00', tags: ['#escola escola'], priority: 'high' })
+  expect(await db.tasks.get(task.id)).toMatchObject({ title: 'Entregar', dueTime: null, tags: ['escola'], priority: 'high' })
+})

@@ -84,7 +84,7 @@ Um único app para estudos, tarefas, projetos, dinheiro, rotina e lazer. É para
 - Supabase só na fase de sincronização
 - Hospedagem gratuita com HTTPS, **já na Fase 1**
 
-**Endereço definitivo.** O banco do navegador pertence ao endereço do site. Trocar de domínio depois faz o app parecer vazio. Antes de publicar, recomende um endereço que eu possa manter para sempre e explique a escolha.
+**Endereço definitivo.** O banco do navegador pertence ao endereço do site. Trocar de domínio depois faz o app parecer vazio. Antes de publicar, recomende um endereço que eu possa manter para sempre e explique a escolha. **Escolhido: https://meuhub-app.github.io/**
 
 **Testes x uso real.** `localhost` é só para testar, inclusive com dados de exemplo. Meus dados de verdade ficam apenas na versão publicada, e só depois de eu aprovar a Fase 1.
 

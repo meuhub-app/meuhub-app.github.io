@@ -27,7 +27,7 @@ npm run build
 ```
 
 ## Publicar
-Todo envio para a `main` no GitHub roda os testes e, se passarem, publica o site em https://villamarimluiz-boop.github.io/meu-hub/. A configuração está em `.github/workflows/publicar.yml`.
+Todo envio para a `main` no GitHub roda os testes e, se passarem, publica o site em https://meuhub-app.github.io/. A configuração está em `.github/workflows/publicar.yml`.
 
 ## Documentos
 [Especificação](docs/SPEC.md) · [Progresso](docs/PROGRESSO.md) · [Decisões](docs/DECISOES.md) · [Mudanças](CHANGELOG.md)

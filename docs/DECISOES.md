@@ -13,6 +13,4 @@
 
 - **Código público no GitHub, publicado pelo GitHub Pages.** É grátis, não pede cartão e aceita a partir de 13 anos. O site só é publicado se lint, testes e build passarem.
 - **O caminho do site vem do GitHub na hora do build.** Mudar de endereço não exige mexer no código.
-
-## Propostas aguardando resposta
-- **Endereço só do app:** mover para uma organização (`nome.github.io`). O banco pertence ao endereço, e outro site publicado na mesma conta dividiria o armazenamento com o Meu Hub.
+- **Endereço definitivo: https://meuhub-app.github.io/**, em uma organização do GitHub só do app. O banco pertence ao endereço, e outro site na mesma conta dividiria o armazenamento. Por isso: não renomear a organização, não mudar o nome do repositório e não publicar outros sites nela.

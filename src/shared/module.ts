@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
+import type { ComponentType } from 'react'
 import type { RouteObject } from 'react-router'
 
 /** O que cada módulo informa ao app. A lista fica em src/app/modules.ts. */
@@ -12,4 +13,6 @@ export interface AppModule {
   routes: RouteObject[]
   /** O que o botão "+" abre. */
   add: { label: string; path: string }
+  /** Parte do módulo na tela Início. Use `lazy`. */
+  Home?: ComponentType
 }

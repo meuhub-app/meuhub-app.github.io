@@ -95,6 +95,15 @@ export async function setTaskDone(id: string, done: boolean): Promise<Undoable |
   }
 }
 
+/** Só uma por dia: escolher outra tira a anterior. */
+export async function setDayPriority(id: string | null, today: string) {
+  await db.transaction('rw', db.tasks, async () => {
+    const chosen = await db.tasks.filter((task) => task.priorityDay === today && task.id !== id).toArray()
+    for (const task of chosen) await change(task.id, { priorityDay: null })
+    if (id) await change(id, { priorityDay: today })
+  })
+}
+
 function openInSeries(seriesId: string) {
   return db.tasks
     .where('seriesId')

@@ -1,5 +1,5 @@
 import type { Task } from '../../shared/db/db.ts'
-import { dayOf } from '../../shared/dates.ts'
+import { dayOf, plusDays } from '../../shared/dates.ts'
 
 export const views = {
   todas: { name: 'Todas', empty: 'Nenhuma tarefa ainda' },
@@ -24,6 +24,11 @@ export function filterTasks(tasks: Task[], view: ViewId, today: string) {
   // A concluída hoje continua à vista até o fim do dia, para dar para desmarcar.
   const visible = found.filter((task) => task.status === 'todo' || dayOf(task.completedAt!) === today)
   return view === 'todas' ? visible : visible.toSorted(byUrgency)
+}
+
+export function nextDays(tasks: Task[], today: string, days: number) {
+  const last = plusDays(today, days)
+  return filterTasks(tasks, 'proximos', today).filter((task) => task.dueDate! <= last)
 }
 
 export function countOpen(tasks: Task[], view: ViewId, today: string) {

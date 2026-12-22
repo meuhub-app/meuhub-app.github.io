@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { db, taskDefaults } from '../../shared/db/db.ts'
 import { moveToTrash } from '../../shared/db/trash.ts'
-import { createTask, listTasks, setTaskDone, updateTask } from './tasks.ts'
+import { createTask, listTasks, setDayPriority, setTaskDone, updateTask } from './tasks.ts'
 
 beforeEach(async () => {
   vi.useRealTimers()
@@ -224,4 +224,15 @@ describe('tarefa que se repete', () => {
 test('criar já com os campos aplica as mesmas regras de editar', async () => {
   const task = await createTask(' Entregar ', { dueDate: null, dueTime: '14:00', tags: ['#escola escola'], priority: 'high' })
   expect(await db.tasks.get(task.id)).toMatchObject({ title: 'Entregar', dueTime: null, tags: ['escola'], priority: 'high' })
+})
+
+test('só uma tarefa é a prioridade do dia, e escolher outra troca', async () => {
+  const [a, b, old] = [await createTask('A'), await createTask('B'), await createTask('Ontem')]
+  await db.tasks.update(old.id, { priorityDay: '2027-03-08' })
+  await setDayPriority(a.id, '2027-03-09')
+  await setDayPriority(b.id, '2027-03-09')
+  const days = async () => Object.fromEntries((await db.tasks.toArray()).map((task) => [task.title, task.priorityDay]))
+  expect(await days()).toEqual({ A: null, B: '2027-03-09', Ontem: '2027-03-08' })
+  await setDayPriority(null, '2027-03-09')
+  expect(await days()).toEqual({ A: null, B: null, Ontem: '2027-03-08' })
 })

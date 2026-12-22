@@ -1,4 +1,5 @@
 import { ListChecks } from 'lucide-react'
+import { lazy } from 'react'
 import type { AppModule } from '../../shared/module.ts'
 
 export const tasksModule: AppModule = {
@@ -10,5 +11,6 @@ export const tasksModule: AppModule = {
     { path: '/tarefas/nova?', lazy: () => import('./TasksPage.tsx') },
     { path: '/tarefas/listas', lazy: () => import('./ListsPage.tsx') },
   ],
+  Home: lazy(() => import('./HomeBlock.tsx')),
   add: { label: 'Adicionar tarefa', path: '/tarefas/nova' },
 }

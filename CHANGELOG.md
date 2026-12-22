@@ -6,6 +6,7 @@
 - Listas e subtarefas. Concluir a tarefa conclui as subtarefas abertas, com "Desfazer".
 - Tarefas que se repetem por dia, semana, mês ou ano.
 - Adicionar por frase ("entregar relatório sexta 14h !alta #escola"), com campos para corrigir, e tecla N.
+- Tela Início: prioridade do dia, atrasadas, hoje e próximos 7 dias.
 - Importar backup diz em que campos duas versões da mesma tarefa diferem.
 
 ## Fase 1 (22/12/2026)

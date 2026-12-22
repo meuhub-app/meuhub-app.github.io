@@ -1,6 +1,6 @@
 # Progresso
 
-**Fase atual:** 2a (Tarefas, adicionar rápido e Início), em andamento · **Último passo concluído:** 5 da Fase 2a · **Atualizado em:** 22/12/2026
+**Fase atual:** 2a (Tarefas, adicionar rápido e Início), em andamento · **Último passo concluído:** 6 da Fase 2a · **Atualizado em:** 22/12/2026
 
 ## Fase 1 (aprovada pelo usuário em 22/12/2026)
 - [x] 1. Projeto e documentos
@@ -22,7 +22,7 @@
 - [x] 3. Listas e subtarefas
 - [x] 4. Repetição
 - [x] 5. Adicionar por frase e tecla N
-- [ ] 6. Tela Início
+- [x] 6. Tela Início
 - [ ] 7. "O que faço agora?" e modo foco
 - [ ] 8. Revisão semanal guiada
 - [ ] 9. Revisão final

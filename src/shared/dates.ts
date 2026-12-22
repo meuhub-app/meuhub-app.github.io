@@ -28,15 +28,20 @@ export function formatDay(day: string, today: string) {
 
 /** O dia de hoje, que muda sozinho se o app ficar aberto na virada do dia. */
 export function useToday() {
-  const [today, setToday] = useState(dayOf)
+  return useClock('yyyy-MM-dd')
+}
+
+/** O momento atual no formato pedido. A tela só se refaz quando o texto muda. */
+export function useClock(pattern: string) {
+  const [text, setText] = useState(() => format(new Date(), pattern))
   useEffect(() => {
-    const check = () => setToday(dayOf())
+    const check = () => setText(format(new Date(), pattern))
     const timer = setInterval(check, 30_000)
     document.addEventListener('visibilitychange', check)
     return () => {
       clearInterval(timer)
       document.removeEventListener('visibilitychange', check)
     }
-  }, [])
-  return today
+  }, [pattern])
+  return text
 }

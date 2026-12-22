@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { newTask, type Task } from '../../shared/db/db.ts'
-import { countOpen, filterTasks, type ViewId } from './views.ts'
+import { countOpen, filterTasks, nextDays, type ViewId } from './views.ts'
 
 const today = '2027-03-09'
 const at = (day: number, hour: number) => new Date(2027, 2, day, hour).toISOString()
@@ -42,4 +42,9 @@ test('a contagem não inclui as concluídas', () => {
   expect(countOpen(tasks, 'hoje', today)).toBe(4)
   expect(countOpen(tasks, 'atrasadas', today)).toBe(2)
   expect(countOpen([], 'hoje', today)).toBe(0)
+})
+
+test('próximos 7 dias: de amanhã até o mesmo dia da semana que vem', () => {
+  const list = ['2027-03-09', '2027-03-16', '2027-03-10', '2027-03-17'].map((dueDate) => newTask(dueDate, { dueDate }))
+  expect(nextDays(list, today, 7).map((task) => task.title)).toEqual(['2027-03-10', '2027-03-16'])
 })

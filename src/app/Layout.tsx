@@ -1,4 +1,4 @@
-import { Ellipsis, PanelLeft, Plus, type LucideIcon } from 'lucide-react'
+import { Ellipsis, House, PanelLeft, Plus, type LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { readPreference, savePreference } from '../shared/preference.ts'
@@ -7,11 +7,13 @@ import { appLinks } from './links.ts'
 import { modules } from './modules.ts'
 import { UpdateNotice } from './UpdateNotice.tsx'
 
+const homeLink = { to: '/', label: 'Início', icon: House }
 const sidebarLinks = [
+  homeLink,
   ...modules.map(({ path, name, icon }) => ({ to: path, label: name, icon })),
   ...appLinks,
 ]
-const [home] = modules
+const [main] = modules
 
 /** Tecla N: o mesmo que o botão "+". Não vale enquanto se digita nem com uma janela aberta. */
 function useAddShortcut() {
@@ -22,7 +24,7 @@ function useAddShortcut() {
       if (key.toLowerCase() !== 'n' || ctrlKey || altKey || metaKey || repeat) return
       if ((target as Element).closest('input, textarea, select, [contenteditable]') || document.querySelector('dialog[open]')) return
       event.preventDefault()
-      navigate(home.add.path)
+      navigate(main.add.path)
     }
     document.addEventListener('keydown', press)
     return () => document.removeEventListener('keydown', press)
@@ -62,6 +64,7 @@ export function Layout() {
             <NavLink
               key={to}
               to={to}
+              end={to === '/'}
               title={open ? undefined : label}
               className="flex min-h-11 items-center gap-3 rounded-lg px-2.5 text-muted hover:text-ink aria-[current=page]:bg-raised aria-[current=page]:font-semibold aria-[current=page]:text-ink"
             >
@@ -82,17 +85,18 @@ export function Layout() {
 
       <nav
         aria-label="Menu principal"
-        className="fixed inset-x-0 bottom-0 grid grid-cols-[1fr_auto_1fr] items-center border-t border-line bg-surface p-2 md:hidden"
+        className="fixed inset-x-0 bottom-0 grid grid-cols-4 items-center border-t border-line bg-surface p-2 md:hidden"
       >
-        <BottomLink to={home.path} label={home.name} icon={home.icon} current={pathname.startsWith(home.path)} />
+        <BottomLink {...homeLink} current={pathname === '/'} />
+        <BottomLink to={main.path} label={main.name} icon={main.icon} current={pathname.startsWith(main.path)} />
         <Link
-          to={home.add.path}
-          aria-label={home.add.label}
-          className="grid size-14 place-items-center rounded-2xl bg-fill text-on-fill"
+          to={main.add.path}
+          aria-label={main.add.label}
+          className="grid size-14 place-items-center justify-self-center rounded-2xl bg-fill text-on-fill"
         >
           <Plus size={28} strokeWidth={2.5} aria-hidden />
         </Link>
-        <BottomLink to="/mais" label="Mais" icon={Ellipsis} current={!pathname.startsWith(home.path)} />
+        <BottomLink to="/mais" label="Mais" icon={Ellipsis} current={pathname !== '/' && !pathname.startsWith(main.path)} />
       </nav>
     </div>
   )

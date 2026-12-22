@@ -12,4 +12,5 @@
 - Exportar backup em um arquivo `.zip` e lembrete semanal.
 - Importar backup com prévia: mesclar ou substituir, e voltar atrás.
 - Botão "+" e tela Mais no celular.
+- Listas com milhares de tarefas continuam rápidas ao editar.
 - Letra Atkinson Hyperlegible Next e ícone do lápis.

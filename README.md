@@ -15,6 +15,11 @@ npm run dev
 ```
 Abra o endereço que aparecer (normalmente http://localhost:5173). Para parar, aperte `Ctrl+C`. Se aparecer `Found another Vite dev process`, o app já está ligado: abra o endereço que a mensagem mostra. Esse endereço é só para testes; não guarde dados reais nele.
 
+## Usar no celular
+Abra https://meuhub-app.github.io/ e, em Mais, Configurações, siga a parte "Aplicativo" para instalar. Depois disso o app abre sem internet.
+
+Celular e PC têm dados separados. Para levar de um para o outro, use Backup: exporte em um e mescle no outro.
+
 ## Testar
 ```powershell
 npm test

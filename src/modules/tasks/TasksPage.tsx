@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Trash2 } from 'lucide-react'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { memo, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useMatch, useNavigate } from 'react-router'
 import type { Task } from '../../shared/db/db.ts'
 import { moveToTrash, restoreFromTrash } from '../../shared/db/trash.ts'
@@ -169,10 +169,26 @@ function NewTask({ save }: { save: Save }) {
   )
 }
 
-function TaskRow({ task, save, onTrash }: { task: Task; save: Save; onTrash: () => void }) {
+interface TaskRowProps {
+  task: Task
+  save: Save
+  onTrash: () => void
+}
+
+// A lista é relida a cada letra salva. Só refaz a linha se mudou algo que ela mostra.
+const TaskRow = memo(
+  TaskRowContent,
+  ({ task: old }, { task: next }) =>
+    old.title === next.title && old.status === next.status && old.updatedAt === next.updatedAt,
+)
+
+function TaskRowContent({ task, save, onTrash }: TaskRowProps) {
   const [editing, setEditing] = useState(false)
   // Quem fecha a edição pelo teclado volta para a mesma tarefa.
   const [returnFocus, setReturnFocus] = useState(false)
+  const [typed, setTyped] = useState({ title: '', at: '' })
+  // Reler uma lista enorme demora. Até lá, vale o que acabou de ser digitado e salvo.
+  const title = task.updatedAt < typed.at ? typed.title : task.title
   const done = task.status === 'done'
 
   return (
@@ -183,14 +199,16 @@ function TaskRow({ task, save, onTrash }: { task: Task; save: Save; onTrash: () 
           className="sheet-check"
           checked={done}
           onChange={() => save(setTaskDone(task.id, !done))}
-          aria-label={`Concluir: ${task.title}`}
+          aria-label={`Concluir: ${title}`}
         />
       </label>
       {editing ? (
         <TitleEditor
-          task={task}
+          id={task.id}
+          initialTitle={title}
           save={save}
-          onClose={(byKeyboard) => {
+          onClose={(byKeyboard, savedTitle) => {
+            if (savedTitle) setTyped({ title: savedTitle, at: new Date().toISOString() })
             setReturnFocus(byKeyboard)
             setEditing(false)
           }}
@@ -200,18 +218,18 @@ function TaskRow({ task, save, onTrash }: { task: Task; save: Save; onTrash: () 
           type="button"
           autoFocus={returnFocus}
           onClick={() => setEditing(true)}
-          aria-label={`Editar: ${task.title}`}
+          aria-label={`Editar: ${title}`}
           className="min-w-0 flex-1 py-3.5 pr-4 pl-2 text-left wrap-anywhere -outline-offset-3!"
         >
           <span className="marker" data-done={done}>
-            {task.title}
+            {title}
           </span>
         </button>
       )}
       <button
         type="button"
         onClick={onTrash}
-        aria-label={`Excluir: ${task.title}`}
+        aria-label={`Excluir: ${title}`}
         title="Excluir"
         className="grid w-12 shrink-0 place-items-center text-muted hover:text-ink -outline-offset-3!"
       >
@@ -221,21 +239,31 @@ function TaskRow({ task, save, onTrash }: { task: Task; save: Save; onTrash: () 
   )
 }
 
+interface TitleEditorProps {
+  id: string
+  initialTitle: string
+  save: Save
+  /** `savedTitle` vem vazio se nada foi digitado. */
+  onClose: (byKeyboard: boolean, savedTitle: string) => void
+}
+
 /** Salva a cada letra. Enter, Esc ou tocar fora fecham a edição. */
-function TitleEditor({ task, save, onClose }: { task: Task; save: Save; onClose: (byKeyboard: boolean) => void }) {
-  const [title, setTitle] = useState(task.title)
-  const original = useRef(task.title)
+function TitleEditor({ id, initialTitle, save, onClose }: TitleEditorProps) {
+  const [title, setTitle] = useState(initialTitle)
+  const original = useRef(initialTitle)
+  const savedTitle = useRef('')
   const lastSave = useRef(Promise.resolve(true))
 
   function type(text: string) {
     setTitle(text)
     // Título vazio não vale: se ficar assim, volta o que estava antes de editar.
-    lastSave.current = save(renameTask(task.id, text.trim() ? text : original.current))
+    savedTitle.current = text.trim() || original.current
+    lastSave.current = save(renameTask(id, savedTitle.current))
   }
 
   async function close(byKeyboard: boolean) {
     // Se não salvou, a edição continua aberta com o texto digitado.
-    if (await lastSave.current) onClose(byKeyboard)
+    if (await lastSave.current) onClose(byKeyboard, savedTitle.current)
   }
 
   return (

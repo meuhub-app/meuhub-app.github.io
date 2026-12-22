@@ -209,7 +209,7 @@ function Snapshots({ busy, onRestore }: { busy: boolean; onRestore: (id: number)
               type="button"
               disabled={busy}
               onClick={() => onRestore(id)}
-              aria-label={`Voltar para a cópia de ${dateTime.format(new Date(createdAt))}, ${reasons[reason]}`}
+              aria-label={`Voltar para esta cópia, de ${dateTime.format(new Date(createdAt))}, ${reasons[reason]}`}
               className={secondary}
             >
               Voltar para esta

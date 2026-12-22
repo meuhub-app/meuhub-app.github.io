@@ -1,6 +1,6 @@
 # Progresso
 
-**Fase atual:** 1 (Base) · **Último passo concluído:** 9 · **Atualizado em:** 22/12/2026
+**Fase atual:** 1 (Base) · **Último passo concluído:** 10, falta o usuário aprovar · **Atualizado em:** 22/12/2026
 
 ## Fase 1
 - [x] 1. Projeto e documentos
@@ -12,7 +12,9 @@
 - [x] 7. App instalável, offline, aviso "Atualizar" e espaço usado (falta o usuário instalar no celular)
 - [x] 8. Exportar backup e lembrete
 - [x] 9. Importar backup (mesclar, substituir, voltar atrás)
-- [ ] 10. Revisão final
+- [x] 10. Revisão final
+
+**Para fechar a fase, o usuário precisa:** instalar no celular, criar uma tarefa em modo avião, excluir e desfazer, exportar o backup e importá-lo no PC. Só depois de aprovar ele começa a guardar dados reais.
 
 ## Falta responder
 - Qual é o celular (Android ou iPhone) e o navegador do PC. O app cobre os dois, mas a orientação de instalar muda.
@@ -20,7 +22,7 @@
 ## Para o próximo passo
 - **Fase 6:** o lembrete de backup passa de semanal para mensal quando a sincronização funcionar.
 - **Fase 2:** ao criar projetos, excluir o item pai leva os filhos (`deletedWith`); hoje nada tem filhos.
-- **Fase 2:** com 5.000 tarefas, cada letra digitada leva até 49 ms no PC. Medir no celular.
+- **Fase 2:** a lista inteira é relida a cada mudança. Com 5.000 tarefas e processador 4x mais lento, digitar não trava mais; medir em um celular real.
 
 ## Decidir antes da fase
 - **Fase 3:** faltas precisam de início, fim e feriados do período; essa entidade não está no SPEC.

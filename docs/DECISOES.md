@@ -38,3 +38,4 @@
 - **Importar e voltar atrás são tudo ou nada**, e sempre guardam antes uma cópia interna. Ficam as 3 mais novas.
 - **O backup leva uma impressão digital (SHA-256) do conteúdo.** Um arquivo que mudou depois de exportado é recusado.
 - **zod confere o arquivo importado.** Campo faltando, desconhecido ou inválido recusa o arquivo inteiro.
+- **Ao fechar a edição, a linha mostra o texto digitado sem esperar o banco ser relido.** Com listas enormes a releitura demora, e reabrir a edição nesse intervalo partiria do texto velho.

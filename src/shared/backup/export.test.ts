@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { strFromU8, unzipSync } from 'fflate'
 import { beforeEach, expect, test, vi } from 'vitest'
-import { db, newRecord } from '../db/db.ts'
+import { db, newTask } from '../db/db.ts'
 import { backupReminder, createBackup, markBackupDone, snoozeReminder } from './export.ts'
 
 function at(time: string) {
@@ -9,7 +9,7 @@ function at(time: string) {
 }
 
 function addTask(title: string, deletedAt: string | null = null) {
-  return db.tasks.add({ ...newRecord(), title, deletedAt, status: 'todo', completedAt: null })
+  return db.tasks.add({ ...newTask(''), title, deletedAt, status: 'todo', completedAt: null })
 }
 
 beforeEach(async () => {
@@ -33,13 +33,14 @@ test('o arquivo leva tudo: tarefas, lixeira, registros mínimos e aparência', a
   expect(Object.keys(files)).toEqual(['manifest.json', 'data.json'])
   expect(read('manifest.json')).toEqual({
     app: 'meu-hub',
-    schemaVersion: 2,
+    schemaVersion: 3,
     exportedAt: '2027-03-01T12:00:00.000Z',
-    counts: { tasks: 2, tombstones: 1 },
+    counts: { tasks: 2, lists: 0, tombstones: 1 },
     sha256: expect.stringMatching(/^[0-9a-f]{64}$/),
   })
   expect(read('data.json')).toEqual({
     tasks: await db.tasks.toArray(),
+    lists: [],
     tombstones: await db.tombstones.toArray(),
     preferences: { theme: 'light', accent: 'green' },
   })

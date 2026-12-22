@@ -22,10 +22,12 @@ export function listTrash() {
 /** Apaga de vez o que passou do prazo. Roda quando o app abre. */
 export async function purgeTrash() {
   const limit = new Date(Date.now() - TRASH_DAYS * DAY).toISOString()
-  await db.transaction('rw', db.tasks, db.tombstones, async () => {
-    const expired = await db.tasks.where('deletedAt').belowOrEqual(limit).toArray()
-    await db.tombstones.bulkPut(expired.map(({ id, deletedAt }) => ({ id, deletedAt: deletedAt! })))
-    await db.tasks.bulkDelete(expired.map(({ id }) => id))
+  await db.transaction('rw', db.tasks, db.lists, db.tombstones, async () => {
+    for (const table of [db.tasks, db.lists]) {
+      const expired = await table.where('deletedAt').belowOrEqual(limit).toArray()
+      await db.tombstones.bulkPut(expired.map(({ id, deletedAt }) => ({ id, deletedAt: deletedAt! })))
+      await table.bulkDelete(expired.map(({ id }) => id))
+    }
   })
 }
 

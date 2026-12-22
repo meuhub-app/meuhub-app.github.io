@@ -1,6 +1,6 @@
 # Progresso
 
-**Fase atual:** 2a (Tarefas, adicionar rápido e Início), esperando o OK do plano · **Último passo concluído:** 10 da Fase 1 · **Atualizado em:** 22/12/2026
+**Fase atual:** 2a (Tarefas, adicionar rápido e Início), em andamento · **Último passo concluído:** 1 da Fase 2a · **Atualizado em:** 22/12/2026
 
 ## Fase 1 (aprovada pelo usuário em 22/12/2026)
 - [x] 1. Projeto e documentos
@@ -15,6 +15,22 @@
 - [x] 10. Revisão final
 
 **A partir de agora pode haver dados reais no site publicado.** Toda mudança no banco precisa de migração testada. O usuário aprovou sem dizer se testou no celular.
+
+## Fase 2a
+- [x] 1. Descrição, prazo, hora, prioridade e etiquetas
+- [ ] 2. Visões: Hoje, Próximos, Atrasadas, Concluídas e Todas
+- [ ] 3. Listas e subtarefas
+- [ ] 4. Repetição
+- [ ] 5. Adicionar por frase e tecla N
+- [ ] 6. Tela Início
+- [ ] 7. "O que faço agora?" e modo foco
+- [ ] 8. Revisão semanal guiada
+- [ ] 9. Revisão final
+
+## Depois da Fase 2a: visual novo (pedido do usuário em 22/12/2026)
+- [ ] 10 agentes pesquisam inspirações de design em muitos sites, cada um em uma área. Dizer quantos foram vistos de verdade.
+- [ ] Juntar as melhores ideias em um visual próprio, moderno e bonito, sem copiar nenhum site.
+- [ ] Aplicar no app inteiro, mantendo contraste, teclado, uso offline e rapidez.
 
 ## Falta responder
 - Qual é o celular (Android ou iPhone) e o navegador do PC. O app cobre os dois, mas a orientação de instalar muda.

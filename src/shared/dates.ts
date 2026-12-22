@@ -1,0 +1,42 @@
+import { addDays, differenceInCalendarDays, format, parseISO } from 'date-fns'
+import { useEffect, useState } from 'react'
+
+// Data de calendário é sempre texto AAAA-MM-DD, no horário local.
+const weekday = new Intl.DateTimeFormat('pt-BR', { weekday: 'long' })
+const short = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short' })
+const shortWithYear = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' })
+
+/** O dia local de um momento. Sem argumento, hoje. */
+export function dayOf(moment: Date | string = new Date()) {
+  return format(moment, 'yyyy-MM-dd')
+}
+
+export function plusDays(day: string, amount: number) {
+  return dayOf(addDays(parseISO(day), amount))
+}
+
+/** "hoje", "amanhã", "sexta-feira" (até 6 dias) ou "12 de mar.". */
+export function formatDay(day: string, today: string) {
+  const date = parseISO(day)
+  const distance = differenceInCalendarDays(date, parseISO(today))
+  if (distance === 0) return 'hoje'
+  if (distance === 1) return 'amanhã'
+  if (distance === -1) return 'ontem'
+  if (distance > 1 && distance < 7) return weekday.format(date)
+  return (day.slice(0, 4) === today.slice(0, 4) ? short : shortWithYear).format(date)
+}
+
+/** O dia de hoje, que muda sozinho se o app ficar aberto na virada do dia. */
+export function useToday() {
+  const [today, setToday] = useState(dayOf)
+  useEffect(() => {
+    const check = () => setToday(dayOf())
+    const timer = setInterval(check, 30_000)
+    document.addEventListener('visibilitychange', check)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', check)
+    }
+  }, [])
+  return today
+}

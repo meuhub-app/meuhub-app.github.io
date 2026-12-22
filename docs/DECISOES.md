@@ -39,3 +39,11 @@
 - **O backup leva uma impressão digital (SHA-256) do conteúdo.** Um arquivo que mudou depois de exportado é recusado.
 - **zod confere o arquivo importado.** Campo faltando, desconhecido ou inválido recusa o arquivo inteiro.
 - **Ao fechar a edição, a linha mostra o texto digitado sem esperar o banco ser relido.** Com listas enormes a releitura demora, e reabrir a edição nesse intervalo partiria do texto velho.
+
+## Fase 2a
+- **Tarefa sem prazo aparece na visão Todas.** Ela não cabe nas outras quatro.
+- **Tarefa repetida atrasada:** ao concluir, a próxima cai na primeira data futura.
+- **Excluir uma lista mantém as tarefas**, que só ficam sem lista.
+- **Concluir uma tarefa conclui também as subtarefas abertas**, com "Desfazer".
+- **Clima fica para a 2c**, com os widgets: depende de internet e da cidade.
+- **date-fns faz as contas de data.** Já estava no SPEC.

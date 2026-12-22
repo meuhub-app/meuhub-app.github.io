@@ -1,4 +1,4 @@
-import { db, newRecord, type Task } from '../../shared/db/db.ts'
+import { db, newTask, type Task } from '../../shared/db/db.ts'
 
 export function listTasks() {
   return db.tasks
@@ -9,11 +9,23 @@ export function listTasks() {
 }
 
 export async function createTask(title: string) {
-  await db.tasks.add({ ...newRecord(), title: validTitle(title), status: 'todo', completedAt: null })
+  await db.tasks.add(newTask(validTitle(title)))
 }
 
-export async function renameTask(id: string, title: string) {
-  await change(id, { title: validTitle(title) })
+export type TaskChanges = Partial<Pick<Task, 'title' | 'description' | 'dueDate' | 'dueTime' | 'priority' | 'tags'>>
+
+export async function updateTask(id: string, changes: TaskChanges) {
+  const clean = { ...changes }
+  if (clean.title !== undefined) clean.title = validTitle(clean.title)
+  if (clean.dueDate === null) clean.dueTime = null
+  if (clean.tags) clean.tags = cleanTags(clean.tags)
+  await change(id, clean)
+}
+
+/** Etiqueta é uma palavra só, sem #. Maiúsculas não criam outra etiqueta. */
+function cleanTags(tags: string[]) {
+  const words = tags.flatMap((tag) => tag.split(/[\s,#]+/)).filter(Boolean)
+  return [...new Map(words.toReversed().map((word) => [word.toLocaleLowerCase('pt-BR'), word])).values()].toReversed()
 }
 
 export async function setTaskDone(id: string, done: boolean) {

@@ -42,6 +42,31 @@
   --color-on-fill: var(--on-fill);
 }
 
+@layer components {
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-control px-5 font-semibold disabled:opacity-60;
+  }
+  .button-primary {
+    @apply border-transparent bg-fill text-on-fill;
+  }
+  .button-quiet {
+    @apply border-transparent px-3;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-lg border border-control bg-surface px-3 disabled:opacity-60 aria-invalid:border-2 aria-invalid:border-danger;
+  }
+  /* Janela por cima da tela: ocupa a base no celular e o centro no PC. */
+  .dialog {
+    @apply m-auto max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-2xl border border-line bg-surface text-ink max-md:mb-0 max-md:max-w-none max-md:rounded-b-none;
+  }
+  .dialog::backdrop {
+    background: rgb(10 15 22 / 60%);
+  }
+  body:has(.dialog[open]) {
+    overflow: hidden;
+  }
+}
+
 @layer base {
   :root {
     color-scheme: dark;

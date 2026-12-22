@@ -8,8 +8,9 @@ export type BackupData = Awaited<ReturnType<typeof readAllData>>
 
 /** Tudo o que um backup guarda do banco. Tabela nova com dados do usuário entra aqui. */
 export function readAllData() {
-  return db.transaction('r', db.tasks, db.tombstones, async () => ({
+  return db.transaction('r', db.tasks, db.lists, db.tombstones, async () => ({
     tasks: await db.tasks.toArray(),
+    lists: await db.lists.toArray(),
     tombstones: await db.tombstones.toArray(),
   }))
 }
@@ -23,7 +24,7 @@ export async function createBackup() {
     app: 'meu-hub',
     schemaVersion: db.verno,
     exportedAt: now.toISOString(),
-    counts: { tasks: data.tasks.length, tombstones: data.tombstones.length },
+    counts: { tasks: data.tasks.length, lists: data.lists.length, tombstones: data.tombstones.length },
     sha256: await sha256(content),
   }
   const bytes = zipSync({

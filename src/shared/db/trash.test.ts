@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, expect, test, vi } from 'vitest'
-import { db, newRecord } from './db.ts'
+import { db, newTask } from './db.ts'
 import { daysLeft, listTrash, moveToTrash, purgeTrash, restoreFromTrash } from './trash.ts'
 
 function at(time: string) {
@@ -8,7 +8,7 @@ function at(time: string) {
 }
 
 async function addTask(title: string) {
-  const task = { ...newRecord(), title, status: 'todo' as const, completedAt: null }
+  const task = { ...newTask(''), title, status: 'todo' as const, completedAt: null }
   await db.tasks.add(task)
   return task
 }

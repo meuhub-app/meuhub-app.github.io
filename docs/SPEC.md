@@ -233,7 +233,7 @@ Dia da semana sozinho = a próxima ocorrência depois de hoje. Data sem ano = a 
 ### 7.4 Tarefas e agenda
 **Tarefas (Fase 2)**
 - Listas, subtarefas, prioridades, etiquetas
-- Visões: Hoje, Próximos, Atrasadas, Concluídas
+- Visões: Hoje, Próximos, Atrasadas, Concluídas e Todas (onde ficam as sem prazo)
 - Repetição diária, semanal, mensal e personalizada. Concluir cria a próxima; nunca acumular várias cópias atrasadas
 - Mensal no dia 31 cai no último dia do mês curto e volta ao 31 depois (31/01 → 28/02 → 31/03). Aniversário em 29/02 aparece em 28/02 nos anos comuns
 - Revisão semanal guiada

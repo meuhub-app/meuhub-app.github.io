@@ -1,8 +1,8 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, expect, test, vi } from 'vitest'
-import { db } from '../../shared/db/db.ts'
+import { db, taskDefaults } from '../../shared/db/db.ts'
 import { moveToTrash } from '../../shared/db/trash.ts'
-import { createTask, listTasks, renameTask, setTaskDone } from './tasks.ts'
+import { createTask, listTasks, setTaskDone, updateTask } from './tasks.ts'
 
 beforeEach(async () => {
   vi.useRealTimers()
@@ -25,6 +25,7 @@ test('cria a tarefa com todos os campos que um registro precisa ter', async () =
     deletedWith: null,
     tags: [],
     favorite: false,
+    ...taskDefaults(),
     title: 'Comprar cartolina',
     status: 'todo',
     completedAt: null,
@@ -61,14 +62,14 @@ test('renomear salva o novo título e a hora da mudança', async () => {
   await createTask('Entregar relatorio')
   const [{ id }] = await listTasks()
   at('2027-03-09T12:05:00.000Z')
-  await renameTask(id, 'Entregar relatório')
+  await updateTask(id, { title: 'Entregar relatório' })
   expect(await db.tasks.get(id)).toMatchObject({ title: 'Entregar relatório', updatedAt: '2027-03-09T12:05:00.000Z' })
 })
 
 test('várias edições seguidas terminam no último texto', async () => {
   await createTask('a')
   const [{ id }] = await listTasks()
-  await Promise.all(['ab', 'abc', 'abcd'].map((title) => renameTask(id, title)))
+  await Promise.all(['ab', 'abc', 'abcd'].map((title) => updateTask(id, { title })))
   expect((await db.tasks.get(id))?.title).toBe('abcd')
 })
 
@@ -76,12 +77,12 @@ test('título vazio não é salvo', async () => {
   await expect(createTask('   ')).rejects.toThrow()
   await createTask('Continua igual')
   const [{ id }] = await listTasks()
-  await expect(renameTask(id, ' ')).rejects.toThrow()
+  await expect(updateTask(id, { title: ' ' })).rejects.toThrow()
   expect((await listTasks()).map((task) => task.title)).toEqual(['Continua igual'])
 })
 
 test('editar uma tarefa que não existe mais avisa em vez de fingir que salvou', async () => {
-  await expect(renameTask('nao-existe', 'Oi')).rejects.toThrow()
+  await expect(updateTask('nao-existe', { title: 'Oi' })).rejects.toThrow()
   await expect(setTaskDone('nao-existe', true)).rejects.toThrow()
 })
 
@@ -98,4 +99,20 @@ test('a lista esconde o que está na lixeira', async () => {
   const task = (await listTasks()).find(({ title }) => title !== 'Fica')!
   await moveToTrash(task.id)
   expect((await listTasks()).map(({ title }) => title)).toEqual(['Fica'])
+})
+
+test('tirar o prazo tira também a hora', async () => {
+  await createTask('Entregar')
+  const [{ id }] = await listTasks()
+  await updateTask(id, { dueDate: '2027-04-15', dueTime: '14:00', priority: 'high' })
+  expect(await db.tasks.get(id)).toMatchObject({ dueDate: '2027-04-15', dueTime: '14:00', priority: 'high' })
+  await updateTask(id, { dueDate: null })
+  expect(await db.tasks.get(id)).toMatchObject({ dueDate: null, dueTime: null, priority: 'high' })
+})
+
+test('etiquetas ficam sem #, sem espaço e sem repetição', async () => {
+  await createTask('Entregar')
+  const [{ id }] = await listTasks()
+  await updateTask(id, { tags: ['#escola', ' Escola ', 'química, prova', ''] })
+  expect((await db.tasks.get(id))?.tags).toEqual(['escola', 'química', 'prova'])
 })

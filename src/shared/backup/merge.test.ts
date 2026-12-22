@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { newRecord, type Task } from '../db/db.ts'
+import { newRecord, newTask, type Task } from '../db/db.ts'
 import type { BackupData } from './export.ts'
 import { mergeData } from './merge.ts'
 
@@ -7,9 +7,9 @@ const id = '11111111-1111-4111-8111-111111111111'
 const time = (hour: number) => `2027-03-01T${String(hour).padStart(2, '0')}:00:00.000Z`
 
 function task(changes: Partial<Task> = {}): Task {
-  return { ...newRecord(), id, createdAt: time(1), updatedAt: time(1), title: 'Estudar', status: 'todo', completedAt: null, ...changes }
+  return { ...newTask(''), id, createdAt: time(1), updatedAt: time(1), title: 'Estudar', status: 'todo', completedAt: null, ...changes }
 }
-const data = (tasks: Task[], tombstones: BackupData['tombstones'] = []): BackupData => ({ tasks, tombstones })
+const data = (tasks: Task[], tombstones: BackupData['tombstones'] = []): BackupData => ({ tasks, lists: [], tombstones })
 
 /** O estado final depois de mesclar, para comparar. */
 function merged(here: BackupData, backup: BackupData) {
@@ -17,6 +17,7 @@ function merged(here: BackupData, backup: BackupData) {
   const written = new Set([...tasks, ...tombstones].map((item) => item.id))
   const byId = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id)
   return {
+    lists: [],
     tasks: [...here.tasks.filter((item) => !written.has(item.id)), ...tasks].toSorted(byId),
     tombstones: [...here.tombstones.filter((item) => !written.has(item.id)), ...tombstones].toSorted(byId),
   }
@@ -41,6 +42,20 @@ test('diferente nos dois: vence a mudança mais recente, e o conflito aparece na
     conflicts: [{ winner: 'backup', here: { task: { title: 'Antigo' } }, backup: { task: { title: 'Novo' } } }],
   })
   expect(mergeData(data([newer]), data([older]))).toMatchObject({ tasks: [], conflicts: [{ winner: 'here' }] })
+})
+
+test('diferença dentro das subtarefas e listas alteradas também contam', () => {
+  const part = { id: crypto.randomUUID(), title: 'Parte', done: false }
+  const before = task({ subtasks: [part] })
+  const after = task({ subtasks: [{ ...part, done: true }], updatedAt: time(2) })
+  expect(mergeData(data([before]), data([after]))).toMatchObject({ tasks: [after], conflicts: [{ winner: 'backup' }] })
+
+  const list = { ...newRecord(), updatedAt: time(1), name: 'Escola' }
+  const renamed = { ...list, updatedAt: time(2), name: 'Faculdade' }
+  expect(mergeData({ ...data([]), lists: [list] }, { ...data([]), lists: [renamed] })).toMatchObject({
+    lists: [renamed],
+    conflicts: [{ winner: 'backup', here: { list }, backup: { list: renamed } }],
+  })
 })
 
 test('exclusão mais recente vence edição antiga, e o contrário também', () => {

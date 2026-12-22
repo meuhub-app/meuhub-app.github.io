@@ -1,23 +1,26 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Trash2 } from 'lucide-react'
-import { memo, useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useMatch, useNavigate } from 'react-router'
 import type { Task } from '../../shared/db/db.ts'
 import { moveToTrash, restoreFromTrash } from '../../shared/db/trash.ts'
 import { readStored, savePreference } from '../../shared/preference.ts'
 import { useSave, type Save } from '../../shared/useSave.ts'
+import { useToday } from '../../shared/dates.ts'
+import { TaskDialog } from './TaskDialog.tsx'
+import { TaskRow } from './TaskRow.tsx'
 import './tasks.css'
-import { createTask, listTasks, renameTask, setTaskDone } from './tasks.ts'
+import { createTask, listTasks } from './tasks.ts'
+import { useOpenTask } from './useOpenTask.ts'
 
 const DRAFT = 'task-draft'
-const primaryButton = 'inline-flex min-h-11 items-center rounded-lg bg-fill px-5 font-semibold text-on-fill'
-const field = 'w-full rounded-lg border border-control bg-surface px-3'
 
 export function Component() {
   const tasks = useLiveQuery(listTasks)
   const adding = useMatch('/tarefas/nova')
   const [save, error] = useSave()
   const [trashedId, setTrashedId] = useState<string>()
+  const today = useToday()
+  const openTask = useOpenTask()
 
   async function trash(id: string) {
     if (await save(moveToTrash(id))) setTrashedId(id)
@@ -35,7 +38,7 @@ export function Component() {
           <p className="mt-1 min-h-6 text-muted">{tasks && summary(tasks)}</p>
         </div>
         {!adding && (
-          <Link to="/tarefas/nova" className={`${primaryButton} max-md:hidden`}>
+          <Link to="/tarefas/nova" className="button button-primary max-md:hidden">
             Adicionar tarefa
           </Link>
         )}
@@ -55,7 +58,7 @@ export function Component() {
       ) : tasks.length > 0 ? (
         <ul className="sheet mt-5 -mx-5 md:mx-0">
           {tasks.map((task) => (
-            <TaskRow key={task.id} task={task} save={save} onTrash={() => trash(task.id)} />
+            <TaskRow key={task.id} task={task} today={today} save={save} onOpen={openTask} onTrash={trash} />
           ))}
         </ul>
       ) : (
@@ -63,12 +66,14 @@ export function Component() {
           <div className="mt-8 border-t border-control pt-5">
             <h2 className="text-lg font-semibold">Nenhuma tarefa ainda</h2>
             <p className="mt-2 mb-4 text-muted">Anote a primeira coisa que você não quer esquecer.</p>
-            <Link to="/tarefas/nova" className={primaryButton}>
+            <Link to="/tarefas/nova" className="button button-primary">
               Adicionar tarefa
             </Link>
           </div>
         )
       )}
+
+      <TaskDialog onTrash={trash} />
 
       <div role="status">
         {trashedId && (
@@ -152,136 +157,19 @@ function NewTask({ save }: { save: Save }) {
         onChange={(event) => type(event.target.value)}
         aria-invalid={empty}
         aria-describedby="new-task-error"
-        className={`${field} mt-1.5 h-11 aria-invalid:border-2 aria-invalid:border-danger`}
+        className="field mt-1.5"
       />
       <p id="new-task-error" role="alert" className="text-danger not-empty:mt-1.5">
         {empty && 'Escreva um título para salvar.'}
       </p>
       <div className="mt-3 flex gap-2">
-        <button type="submit" className={primaryButton}>
+        <button type="submit" className="button button-primary">
           Adicionar
         </button>
-        <button type="button" onClick={close} className="min-h-11 rounded-lg border border-control px-5 font-semibold">
+        <button type="button" onClick={close} className="button">
           Cancelar
         </button>
       </div>
     </form>
-  )
-}
-
-interface TaskRowProps {
-  task: Task
-  save: Save
-  onTrash: () => void
-}
-
-// A lista é relida a cada letra salva. Só refaz a linha se mudou algo que ela mostra.
-const TaskRow = memo(
-  TaskRowContent,
-  ({ task: old }, { task: next }) =>
-    old.title === next.title && old.status === next.status && old.updatedAt === next.updatedAt,
-)
-
-function TaskRowContent({ task, save, onTrash }: TaskRowProps) {
-  const [editing, setEditing] = useState(false)
-  // Quem fecha a edição pelo teclado volta para a mesma tarefa.
-  const [returnFocus, setReturnFocus] = useState(false)
-  const [typed, setTyped] = useState({ title: '', at: '' })
-  // Reler uma lista enorme demora. Até lá, vale o que acabou de ser digitado e salvo.
-  const title = task.updatedAt < typed.at ? typed.title : task.title
-  const done = task.status === 'done'
-
-  return (
-    <li className="flex min-h-14 border-b border-line">
-      <label className="grid w-13 shrink-0 place-items-center">
-        <input
-          type="checkbox"
-          className="sheet-check"
-          checked={done}
-          onChange={() => save(setTaskDone(task.id, !done))}
-          aria-label={`Concluir: ${title}`}
-        />
-      </label>
-      {editing ? (
-        <TitleEditor
-          id={task.id}
-          initialTitle={title}
-          save={save}
-          onClose={(byKeyboard, savedTitle) => {
-            if (savedTitle) setTyped({ title: savedTitle, at: new Date().toISOString() })
-            setReturnFocus(byKeyboard)
-            setEditing(false)
-          }}
-        />
-      ) : (
-        <button
-          type="button"
-          autoFocus={returnFocus}
-          onClick={() => setEditing(true)}
-          aria-label={`Editar: ${title}`}
-          className="min-w-0 flex-1 py-3.5 pr-4 pl-2 text-left wrap-anywhere -outline-offset-3!"
-        >
-          <span className="marker" data-done={done}>
-            {title}
-          </span>
-        </button>
-      )}
-      <button
-        type="button"
-        onClick={onTrash}
-        aria-label={`Excluir: ${title}`}
-        title="Excluir"
-        className="grid w-12 shrink-0 place-items-center text-muted hover:text-ink -outline-offset-3!"
-      >
-        <Trash2 size={20} aria-hidden />
-      </button>
-    </li>
-  )
-}
-
-interface TitleEditorProps {
-  id: string
-  initialTitle: string
-  save: Save
-  /** `savedTitle` vem vazio se nada foi digitado. */
-  onClose: (byKeyboard: boolean, savedTitle: string) => void
-}
-
-/** Salva a cada letra. Enter, Esc ou tocar fora fecham a edição. */
-function TitleEditor({ id, initialTitle, save, onClose }: TitleEditorProps) {
-  const [title, setTitle] = useState(initialTitle)
-  const original = useRef(initialTitle)
-  const savedTitle = useRef('')
-  const lastSave = useRef(Promise.resolve(true))
-
-  function type(text: string) {
-    setTitle(text)
-    // Título vazio não vale: se ficar assim, volta o que estava antes de editar.
-    savedTitle.current = text.trim() || original.current
-    lastSave.current = save(renameTask(id, savedTitle.current))
-  }
-
-  async function close(byKeyboard: boolean) {
-    // Se não salvou, a edição continua aberta com o texto digitado.
-    if (await lastSave.current) onClose(byKeyboard, savedTitle.current)
-  }
-
-  return (
-    <textarea
-      autoFocus
-      rows={1}
-      value={title}
-      onChange={(event) => type(event.target.value.replaceAll('\n', ' '))}
-      onFocus={(event) => event.target.setSelectionRange(title.length, title.length)}
-      onBlur={() => close(false)}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter' || event.key === 'Escape') {
-          event.preventDefault()
-          close(true)
-        }
-      }}
-      aria-label="Título da tarefa"
-      className="field-sizing-content min-w-0 flex-1 resize-none bg-surface py-3.5 pr-4 pl-3.5 -outline-offset-3!"
-    />
   )
 }

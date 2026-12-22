@@ -80,3 +80,7 @@ Escolhido pelo usuário em 22/12/2026, entre três desenhos feitos a partir das 
 - **Fotos são reduzidas para até 1600 px (WebP)** e o áudio é gravado em 32 kbps, com até 30 minutos, para caber no aparelho e no backup.
 - **Nota aberta e deixada em branco some sozinha** depois de 10 minutos.
 - **A frase do botão "+" pode ser de outro módulo.** O app avisa o que entendeu e abre o formulário preenchido; nada é salvo sem a pessoa confirmar.
+- **O QR code é calculado pelo próprio app** (cerca de 200 linhas), sem biblioteca. O teste compara com valores conhecidos da norma e lê o código de volta com um leitor escrito à parte.
+- **Na calculadora, "200 + 10%" dá 220**, como na calculadora do celular.
+- **Sorteios e senhas usam o gerador seguro do navegador**, sem dar mais chance a nenhum resultado.
+- **Juntar PDFs precisa de uma biblioteca** (`pdf-lib`): o formato é complicado demais para escrever do zero com segurança. Espera o OK do usuário.

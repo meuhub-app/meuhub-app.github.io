@@ -125,7 +125,7 @@
     @apply min-h-14 py-3 text-xl leading-tight font-bold tracking-[-0.02em];
   }
   .toggle {
-    @apply min-h-11 rounded-2xl bg-raised text-sm;
+    @apply min-h-11 min-w-11 rounded-2xl bg-raised text-sm;
   }
   .toggle[aria-pressed='true'] {
     @apply bg-fill font-bold text-on-bright;
@@ -200,6 +200,16 @@
   @media (prefers-reduced-motion: no-preference) {
     .check::after {
       transition: scale 0.18s cubic-bezier(0.3, 1.6, 0.6, 1);
+    }
+    /* Resultado que acabou de sair (dado, moeda). */
+    .pop {
+      animation: pop 0.35s cubic-bezier(0.3, 1.5, 0.6, 1);
+    }
+    @keyframes pop {
+      from {
+        scale: 0.6;
+        rotate: -14deg;
+      }
     }
     .dialog {
       transition: translate 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);

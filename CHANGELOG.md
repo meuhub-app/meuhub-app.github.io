@@ -1,5 +1,12 @@
 # Mudanças
 
+## Pacote 3: ferramentas (22/12/2026)
+- Calculadora simples e científica, com as últimas contas.
+- Conversor de comprimento, massa, temperatura, volume, área, velocidade, tempo, energia e dados.
+- Contador de palavras, QR code, sorteador de nomes, números e grupos, dados e cara ou coroa.
+- Gerador de senhas que não guarda nada.
+- Diminuir imagem: tamanho, formato e qualidade.
+
 ## Pacote 2: notas (22/12/2026)
 - Notas com títulos, listas, caixas de marcar, tabelas e código colorido, salvas enquanto você escreve.
 - Pastas, etiquetas, favoritos e modelos: resumo de aula, reunião de grupo e ideia de jogo.

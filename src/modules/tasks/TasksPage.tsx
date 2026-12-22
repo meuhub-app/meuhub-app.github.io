@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link, useMatch, useNavigate } from 'react-router'
+import { Link, useMatch, useNavigate, useSearchParams } from 'react-router'
 import type { Task } from '../../shared/db/db.ts'
 import { moveToTrash, restoreFromTrash } from '../../shared/db/trash.ts'
 import { readStored, savePreference } from '../../shared/preference.ts'
@@ -11,6 +11,7 @@ import { TaskRow } from './TaskRow.tsx'
 import './tasks.css'
 import { createTask, listTasks } from './tasks.ts'
 import { useOpenTask } from './useOpenTask.ts'
+import { countOpen, filterTasks, views, type ViewId } from './views.ts'
 
 const DRAFT = 'task-draft'
 
@@ -20,6 +21,10 @@ export function Component() {
   const [save, error] = useSave()
   const [trashedId, setTrashedId] = useState<string>()
   const today = useToday()
+  const [params] = useSearchParams()
+  const asked = params.get('visao') ?? ''
+  const view = Object.hasOwn(views, asked) ? (asked as ViewId) : 'todas'
+  const shown = tasks && filterTasks(tasks, view, today)
   const openTask = useOpenTask()
 
   async function trash(id: string) {
@@ -35,7 +40,7 @@ export function Component() {
       <div className="flex items-end justify-between gap-4">
         <div>
           <h1 className="text-[1.75rem] leading-tight font-bold">Tarefas</h1>
-          <p className="mt-1 min-h-6 text-muted">{tasks && summary(tasks)}</p>
+          <p className="mt-1 min-h-6 text-muted">{tasks && summary(tasks, today)}</p>
         </div>
         {!adding && (
           <Link to="/tarefas/nova" className="button button-primary max-md:hidden">
@@ -50,22 +55,24 @@ export function Component() {
 
       {adding && <NewTask save={save} />}
 
-      {!tasks ? (
+      <ViewLinks current={view} tasks={tasks ?? []} today={today} />
+
+      {!shown ? (
         <div role="status" aria-label="Abrindo suas tarefas" className="mt-8 grid gap-4">
           <div className="h-4 w-4/5 rounded bg-raised" />
           <div className="h-4 w-3/5 rounded bg-raised" />
         </div>
-      ) : tasks.length > 0 ? (
-        <ul className="sheet mt-5 -mx-5 md:mx-0">
-          {tasks.map((task) => (
+      ) : shown.length > 0 ? (
+        <ul className="sheet mt-3 -mx-5 md:mx-0">
+          {shown.map((task) => (
             <TaskRow key={task.id} task={task} today={today} save={save} onOpen={openTask} onTrash={trash} />
           ))}
         </ul>
       ) : (
         !adding && (
-          <div className="mt-8 border-t border-control pt-5">
-            <h2 className="text-lg font-semibold">Nenhuma tarefa ainda</h2>
-            <p className="mt-2 mb-4 text-muted">Anote a primeira coisa que você não quer esquecer.</p>
+          <div className="mt-8">
+            <h2 className="mb-4 text-lg font-semibold">{views[view].empty}</h2>
+            {view === 'todas' && <p className="-mt-2 mb-4 text-muted">Anote a primeira coisa que você não quer esquecer.</p>}
             <Link to="/tarefas/nova" className="button button-primary">
               Adicionar tarefa
             </Link>
@@ -107,9 +114,37 @@ function UndoBar({ onUndo, onTimeout }: { onUndo: () => void; onTimeout: () => v
   )
 }
 
-function summary(tasks: Task[]) {
+interface ViewLinksProps {
+  current: ViewId
+  tasks: Task[]
+  today: string
+}
+
+function ViewLinks({ current, tasks, today }: ViewLinksProps) {
+  return (
+    <nav aria-label="Visões" className="chips mt-5">
+      {(Object.keys(views) as ViewId[]).map((id) => {
+        const count = id === 'hoje' || id === 'atrasadas' ? countOpen(tasks, id, today) : 0
+        return (
+          <Link
+            key={id}
+            to={id === 'todas' ? '/tarefas' : `/tarefas?visao=${id}`}
+            replace
+            aria-current={id === current ? 'page' : undefined}
+            className="chip"
+          >
+            {views[id].name}
+            {count > 0 && <span className={id === 'atrasadas' ? 'font-bold text-danger' : 'font-bold'}>{count}</span>}
+          </Link>
+        )
+      })}
+    </nav>
+  )
+}
+
+function summary(tasks: Task[], today: string) {
   if (tasks.length === 0) return ''
-  const left = tasks.filter((task) => task.status === 'todo').length
+  const left = countOpen(tasks, 'todas', today)
   if (left === 0) return 'Tudo feito'
   return left === 1 ? 'Falta 1' : `Faltam ${left}`
 }

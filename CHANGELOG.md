@@ -2,8 +2,9 @@
 
 ## Fase 2a
 - Tarefas com descrição, prazo, hora, prioridade e etiquetas. Toque na tarefa para abrir.
+- Visões Hoje, Próximos, Atrasadas, Concluídas e Todas.
 
-## Fase 1 (em andamento)
+## Fase 1 (22/12/2026)
 - Base do projeto: React, TypeScript, Vite, Tailwind CSS e testes.
 - Site publicado automaticamente no GitHub Pages.
 - Menu lateral recolhível no PC e barra inferior no celular.

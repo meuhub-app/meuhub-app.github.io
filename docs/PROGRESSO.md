@@ -1,6 +1,6 @@
 # Progresso
 
-**Fase atual:** 2a (Tarefas, adicionar rápido e Início), em andamento · **Último passo concluído:** 1 da Fase 2a · **Atualizado em:** 22/12/2026
+**Fase atual:** 2a (Tarefas, adicionar rápido e Início), em andamento · **Último passo concluído:** 2 da Fase 2a · **Atualizado em:** 22/12/2026
 
 ## Fase 1 (aprovada pelo usuário em 22/12/2026)
 - [x] 1. Projeto e documentos
@@ -18,7 +18,7 @@
 
 ## Fase 2a
 - [x] 1. Descrição, prazo, hora, prioridade e etiquetas
-- [ ] 2. Visões: Hoje, Próximos, Atrasadas, Concluídas e Todas
+- [x] 2. Visões: Hoje, Próximos, Atrasadas, Concluídas e Todas
 - [ ] 3. Listas e subtarefas
 - [ ] 4. Repetição
 - [ ] 5. Adicionar por frase e tecla N

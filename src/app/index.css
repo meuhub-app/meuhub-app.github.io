@@ -55,6 +55,18 @@
   .field {
     @apply min-h-11 w-full rounded-lg border border-control bg-surface px-3 disabled:opacity-60 aria-invalid:border-2 aria-invalid:border-danger;
   }
+  /* Opções em linha, que rolam para o lado quando não cabem. */
+  .chips {
+    @apply -mx-5 flex gap-2 overflow-x-auto px-5 py-1 md:mx-0 md:flex-wrap md:px-0;
+    scrollbar-width: none;
+  }
+  .chip {
+    @apply inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-control px-4 font-semibold;
+  }
+  .chip[aria-current] {
+    @apply border-transparent;
+    background: var(--soft);
+  }
   /* Janela por cima da tela: ocupa a base no celular e o centro no PC. */
   .dialog {
     @apply m-auto max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-2xl border border-line bg-surface text-ink max-md:mb-0 max-md:max-w-none max-md:rounded-b-none;

@@ -13,7 +13,7 @@ npm install
 ```powershell
 npm run dev
 ```
-Abra o endereço que aparecer (normalmente http://localhost:5173). Para parar, aperte `Ctrl+C`. Esse endereço é só para testes; não guarde dados reais nele.
+Abra o endereço que aparecer (normalmente http://localhost:5173). Para parar, aperte `Ctrl+C`. Se aparecer `Found another Vite dev process`, o app já está ligado: abra o endereço que a mensagem mostra. Esse endereço é só para testes; não guarde dados reais nele.
 
 ## Testar
 ```powershell
@@ -27,7 +27,7 @@ npm run build
 ```
 
 ## Publicar
-Ainda não configurado (passo 2 da Fase 1).
+Todo envio para a `main` no GitHub roda os testes e, se passarem, publica o site em https://villamarimluiz-boop.github.io/meu-hub/. A configuração está em `.github/workflows/publicar.yml`.
 
 ## Documentos
 [Especificação](docs/SPEC.md) · [Progresso](docs/PROGRESSO.md) · [Decisões](docs/DECISOES.md) · [Mudanças](CHANGELOG.md)

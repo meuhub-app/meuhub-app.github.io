@@ -1,6 +1,6 @@
 # Progresso
 
-**Fase atual:** 2a (Tarefas, adicionar rápido e Início), terminada, com visual novo; falta o OK do usuário · **Último passo concluído:** visual novo · **Atualizado em:** 22/12/2026
+**Fase atual:** 2a (Tarefas, adicionar rápido e Início), terminada; visual novo aplicado, falta o usuário aprovar · **Último passo concluído:** 9 da Fase 2a · **Atualizado em:** 22/12/2026
 
 ## Fase 1 (aprovada pelo usuário em 22/12/2026)
 - [x] 1. Projeto e documentos
@@ -29,9 +29,11 @@
 
 ## Depois da Fase 2a: visual novo (pedido do usuário em 22/12/2026)
 - [x] Pesquisa: 481 páginas de 325 sites. Parou antes do fim, a pedido do usuário (o navegador abria muitas janelas e o Avast bloqueou um site).
-- [x] Visual próprio, "capa e folha", sem copiar nenhum site. Motivos em `DECISOES.md`.
-- [x] Aplicado no app inteiro. Conferido em 360, 768 e 1440 px, com as 3 cores e os temas claro e escuro: contraste, teclado e rapidez.
-- [ ] O usuário aprovar no celular e no PC.
+- [x] Primeira tentativa, "capa e folha" (d36598d): o usuário **não gostou**. Não voltar a ela nem ao visual de caderno.
+- [x] Três desenhos novos a partir das fotos da pesquisa. O usuário escolheu o **Linha do dia**. Motivos em `DECISOES.md`.
+- [x] Aplicado no app inteiro. Conferido em 360, 768 e 1440 px, com as 3 cores e os temas claro e escuro: contraste, tamanho dos botões, teclado, telas vazias, importar backup e 5.000 tarefas.
+- [ ] O usuário ver no celular e no PC e dizer se aprova.
+- **Não testado:** celular de verdade, iPhone, Firefox, e abrir sem internet em um navegador comum depois desta mudança (só foi conferido que todos os arquivos entram na lista offline).
 
 **Testes neste PC:** não abrir navegador escondido (as janelas aparecem no Alt+Tab do usuário). Testar no painel do Claude, uma página por vez.
 

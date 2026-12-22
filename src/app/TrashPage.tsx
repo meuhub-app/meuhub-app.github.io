@@ -23,13 +23,13 @@ export function Component() {
       <p role="status" className="wrap-anywhere not-empty:mb-4">
         {restored}
       </p>
-      {items?.length === 0 && <p className="heading">A lixeira está vazia</p>}
+      {items?.length === 0 && <p className="card font-semibold">A lixeira está vazia</p>}
       {items && items.length > 0 && (
-        <ul className="border-t border-line">
+        <ul className="grid gap-2.5">
           {items.map(({ id, kind, title, deletedAt }) => (
-            <li key={id} className="flex min-h-16 items-center gap-3 border-b border-line py-2">
+            <li key={id} className="card flex min-h-16 items-center gap-3 py-3">
               <div className="min-w-0 flex-1">
-                <p className="wrap-anywhere">{title}</p>
+                <p className="font-semibold wrap-anywhere">{title}</p>
                 <p className="text-sm text-muted">{kind}. Será apagada {relativeDay.format(daysLeft(deletedAt), 'day')}</p>
               </div>
               <button

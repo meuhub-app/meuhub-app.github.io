@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Check } from 'lucide-react'
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { formatDay, plusDays, useToday } from '../../shared/dates.ts'
 import { db, type Task } from '../../shared/db/db.ts'
@@ -7,7 +8,6 @@ import { Screen } from '../../shared/Screen.tsx'
 import { TaskDialog } from './TaskDialog.tsx'
 import { TaskList } from './TaskList.tsx'
 import { TaskRow } from './TaskRow.tsx'
-import './tasks.css'
 import { listTasks, updateTask } from './tasks.ts'
 import { useOpenTask } from './useOpenTask.ts'
 import { useTaskActions } from './useTaskActions.ts'
@@ -116,14 +116,20 @@ export function Component() {
           {position === 0 && lastReview && `. A última foi ${formatDay(lastReview, today)}`}
         </>
       }
-      top={
-        <div aria-hidden className="mt-4 flex max-w-md gap-1.5">
-          {steps.map(({ title }, i) => (
-            <span key={title} className={`h-2 flex-1 rounded-full ${i <= position ? 'bg-fill' : 'bg-raised'}`} />
-          ))}
-        </div>
-      }
     >
+      {/* As etapas em linha, como as tarefas no dia. */}
+      <div aria-hidden className="mb-6 flex max-w-sm items-center">
+        {steps.map(({ title }, i) => (
+          <Fragment key={title}>
+            {i > 0 && <span className={`h-1 flex-1 ${i <= position ? 'bg-done' : 'bg-line'}`} />}
+            <span
+              className={`grid size-9 place-items-center rounded-full font-bold ${i < position ? 'bg-done text-on-bright' : i === position ? 'bg-fill text-on-bright' : 'bg-raised text-muted'}`}
+            >
+              {i < position ? <Check size={20} strokeWidth={3} /> : i + 1}
+            </span>
+          </Fragment>
+        ))}
+      </div>
       <p role="alert" className="font-semibold text-danger not-empty:mb-4">
         {error}
       </p>
@@ -169,14 +175,14 @@ function DateButtons({ task, today, onChoose, onTrash }: DateButtonsProps) {
     ['Segunda que vem', nextMonday(today)],
   ]
   return (
-    <div className="flex flex-wrap gap-2 pb-3 pl-2">
+    <div className="flex flex-wrap gap-2 pt-1.5 pb-2">
       {options.map(([label, day]) => (
         <button
           key={label}
           type="button"
           onClick={() => onChoose(task, day)}
           aria-label={`${label}: ${task.title}`}
-          className="button px-3 text-sm"
+          className="button px-3.5 text-sm"
         >
           {label}
         </button>
@@ -186,7 +192,7 @@ function DateButtons({ task, today, onChoose, onTrash }: DateButtonsProps) {
         type="button"
         onClick={() => onTrash(task.id)}
         aria-label={`Excluir: ${task.title}`}
-        className="button px-3 text-sm md:hidden"
+        className="button px-3.5 text-sm md:hidden"
       >
         Excluir
       </button>

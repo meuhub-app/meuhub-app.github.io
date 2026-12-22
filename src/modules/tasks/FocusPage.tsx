@@ -3,6 +3,7 @@ import { X } from 'lucide-react'
 import { useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router'
 import { useToday } from '../../shared/dates.ts'
+import { taskColor } from './color.ts'
 import { reason, suggestions } from './suggest.ts'
 import { TaskMeta } from './TaskMeta.tsx'
 import './tasks.css'
@@ -29,13 +30,14 @@ export function Component() {
   }
 
   return (
-    <main className="on-cover min-h-dvh">
-      <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-5 pt-4 pb-28">
+    // A tela inteira fica da cor da tarefa. Verde é sempre "feito".
+    <main className={`min-h-dvh ${tasks ? `on-bright ${task ? taskColor(task) : 'bg-done'}` : ''}`}>
+      <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-5 pt-4 pb-44">
         <button
           type="button"
           // Aberta direto pelo endereço, não há para onde voltar.
           onClick={() => (key === 'default' ? navigate('/', { replace: true }) : navigate(-1))}
-          className="button button-quiet -ml-3 self-start"
+          className="button self-start pr-5 pl-3.5"
         >
           <X size={20} aria-hidden />
           Sair do foco
@@ -45,26 +47,26 @@ export function Component() {
         </p>
         {tasks && !task && (
           <div className="my-auto">
-            <h1 className="text-4xl leading-none font-extrabold tracking-[-0.03em] md:text-5xl">{id ? 'Tarefa concluída' : 'Nada para fazer agora'}</h1>
-            <p className="mt-3 text-lg text-muted">{id ? 'Bom trabalho.' : 'Todas as suas tarefas estão feitas.'}</p>
+            <h1 className="text-[clamp(2.25rem,9vw,4rem)] leading-[1.02] font-extrabold tracking-[-0.045em] text-balance">{id ? 'Tarefa concluída' : 'Nada para fazer agora'}</h1>
+            <p className="mt-4 text-lg font-medium">{id ? 'Bom trabalho.' : 'Todas as suas tarefas estão feitas.'}</p>
           </div>
         )}
         {task && (
           <div className="my-auto py-8">
-            {!id && <p className="text-lg text-muted">{reason(task, today, skipped.length === 0)}</p>}
-            <h1 className="mt-3 text-[clamp(2.25rem,9vw,4rem)] leading-[1.02] font-extrabold tracking-[-0.03em] text-balance wrap-anywhere">{task.title}</h1>
-            <div className="mt-4 -ml-1.5">
+            {!id && <p className="text-lg font-medium">{reason(task, today, skipped.length === 0)}</p>}
+            <h1 className="mt-3 text-[clamp(2.25rem,9vw,4rem)] leading-[1.02] font-extrabold tracking-[-0.045em] text-balance wrap-anywhere">{task.title}</h1>
+            <div className="mt-4 font-medium">
               <TaskMeta task={task} today={today} />
             </div>
             {task.description && <p className="mt-6 max-w-prose text-lg whitespace-pre-wrap wrap-anywhere">{task.description}</p>}
             {task.subtasks.length > 0 && (
-              <ul aria-label="Subtarefas" className="mt-5 grid gap-1">
+              <ul aria-label="Subtarefas" className="mt-6 grid gap-1 text-lg font-medium">
                 {task.subtasks.map((part, i) => (
                   <li key={part.id}>
                     <label className="flex min-h-11 items-center gap-3 wrap-anywhere">
                       <input
                         type="checkbox"
-                        className="sheet-check shrink-0"
+                        className="check"
                         checked={part.done}
                         onChange={() =>
                           save(updateTask(task.id, { subtasks: task.subtasks.with(i, { ...part, done: !part.done }) }))
@@ -77,11 +79,11 @@ export function Component() {
               </ul>
             )}
             <div className="mt-8 flex flex-wrap gap-2">
-              <button type="button" onClick={() => complete(task.id)} className="button button-primary min-h-13 px-8 text-lg">
+              <button type="button" onClick={() => complete(task.id)} className="button button-primary button-large px-9">
                 Concluir
               </button>
               {!id && options!.length > 1 && (
-                <button type="button" onClick={another} className="button min-h-13 px-6 text-lg">
+                <button type="button" onClick={another} className="button button-large">
                   Outra
                 </button>
               )}

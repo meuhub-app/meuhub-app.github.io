@@ -8,7 +8,7 @@ import { SettingsPage } from './SettingsPage.tsx'
 vi.mock('virtual:pwa-register/react', () => ({ useRegisterSW: () => ({ needRefresh: [false] }) }))
 vi.stubGlobal('matchMedia', () => ({ matches: false }))
 
-test('Configurações abre com o menu, o tema escuro e o azul como padrão', () => {
+test('Configurações abre com o menu, o tema claro e o coral como padrão', () => {
   const html = renderToString(
     <MemoryRouter initialEntries={['/configuracoes']}>
       <Routes>
@@ -20,5 +20,5 @@ test('Configurações abre com o menu, o tema escuro e o azul como padrão', () 
   )
   expect(html).toContain('aria-current="page"')
   const checked = [...html.matchAll(/<input[^>]*>/g)].map(([input]) => input).filter((input) => input.includes('checked'))
-  expect(checked.map((input) => input.match(/value="(\w+)"/)?.[1])).toEqual(['dark', 'blue'])
+  expect(checked.map((input) => input.match(/value="(\w+)"/)?.[1])).toEqual(['light', 'orange'])
 })

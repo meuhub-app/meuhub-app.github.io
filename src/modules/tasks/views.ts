@@ -1,6 +1,6 @@
 import { nextMonday as followingMonday, parseISO } from 'date-fns'
 import type { Task } from '../../shared/db/db.ts'
-import { dayOf, plusDays } from '../../shared/dates.ts'
+import { dayOf, formatDay, plusDays } from '../../shared/dates.ts'
 
 export const views = {
   todas: { name: 'Todas', empty: 'Nenhuma tarefa ainda' },
@@ -25,6 +25,24 @@ export function filterTasks(tasks: Task[], view: ViewId, today: string) {
   // A concluída hoje continua à vista até o fim do dia, para dar para desmarcar.
   const visible = found.filter((task) => task.status === 'todo' || dayOf(task.completedAt!) === today)
   return view === 'todas' ? visible : visible.toSorted(byUrgency)
+}
+
+/** A linha do dia: sem hora primeiro, depois pela hora. O primeiro grupo é até agora; o segundo, o que ainda vem. */
+export function splitDay(tasks: Task[], today: string, now: string) {
+  // A prioridade do dia pode ter prazo em outro dia: a hora dela não vale para hoje.
+  const time = ({ dueDate, dueTime }: Task) => (dueDate === today && dueTime) || ''
+  const inOrder = tasks.toSorted((a, b) => compare(time(a), time(b)) || byUrgency(a, b))
+  const next = inOrder.findIndex((task) => time(task) > now)
+  const cut = next < 0 ? inOrder.length : next
+  return [inOrder.slice(0, cut), inOrder.slice(cut)]
+}
+
+/** O prazo por extenso, sem repetir o que já está escrito ao lado da tarefa (`when`). */
+export function dueText({ dueDate, dueTime, status }: Task, today: string, when?: string) {
+  if (!dueDate) return ''
+  if (when || (when === '' && dueDate === today)) return dueTime && dueTime !== when ? `às ${dueTime}` : ''
+  const late = status === 'todo' && dueDate < today ? 'Atrasada: ' : ''
+  return `${late}${formatDay(dueDate, today)}${dueTime ? `, ${dueTime}` : ''}`
 }
 
 export function nextDays(tasks: Task[], today: string, days: number) {

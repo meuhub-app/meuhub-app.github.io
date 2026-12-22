@@ -2,13 +2,12 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef } from 'react'
 import { Link, useMatch, useNavigate, useSearchParams } from 'react-router'
 import type { List, Task } from '../../shared/db/db.ts'
-import { useToday } from '../../shared/dates.ts'
+import { shortDay, useToday } from '../../shared/dates.ts'
 import { Screen } from '../../shared/Screen.tsx'
-import { EmptySheet } from './EmptySheet.tsx'
+import { EmptyLine } from './EmptyLine.tsx'
 import { TaskDialog } from './TaskDialog.tsx'
 import { TaskList } from './TaskList.tsx'
 import { TaskRow } from './TaskRow.tsx'
-import './tasks.css'
 import { listTasks } from './tasks.ts'
 import { NewTask } from './NewTask.tsx'
 import { useOpenTask } from './useOpenTask.ts'
@@ -51,9 +50,9 @@ export function Component() {
           </Link>
         )
       }
-      tabs={<ViewTabs current={view} tasks={inList ?? []} today={today} />}
     >
-      <p role="alert" className="font-semibold text-danger not-empty:mb-4">
+      <ViewTabs current={view} tasks={inList ?? []} today={today} />
+      <p role="alert" className="font-semibold text-danger not-empty:mt-4">
         {error}
       </p>
 
@@ -70,25 +69,34 @@ export function Component() {
       <ListFilter lists={lists ?? []} current={list?.id ?? ''} />
 
       {!shown ? (
-        <div role="status" aria-label="Abrindo suas tarefas" className="mt-8 grid gap-4">
-          <div className="h-4 w-4/5 rounded bg-raised" />
-          <div className="h-4 w-3/5 rounded bg-raised" />
+        <div role="status" aria-label="Abrindo suas tarefas" className="mt-5 grid gap-3.5">
+          <div className="size-11.5 rounded-full bg-raised" />
+          <div className="size-11.5 rounded-full bg-raised" />
         </div>
       ) : shown.length > 0 ? (
         <TaskList
           key={`${view} ${list?.id}`}
           tasks={shown}
           row={(task) => (
-            <TaskRow key={task.id} task={task} today={today} onToggle={toggle} onOpen={openTask} onTrash={trash} />
+            <TaskRow
+              key={task.id}
+              task={task}
+              today={today}
+              // Nestas visões, a ordem é a da data: ela ganha uma coluna.
+              when={view === 'proximos' || view === 'atrasadas' ? shortDay(task.dueDate!, today) : undefined}
+              onToggle={toggle}
+              onOpen={openTask}
+              onTrash={trash}
+            />
           )}
         />
       ) : (
         !adding && (
           <div className="mt-6">
             <h2 className="heading">{views[view].empty}</h2>
-            <EmptySheet search={params.toString()}>
+            <EmptyLine search={params.toString()}>
               {view === 'todas' ? 'Anote a primeira coisa que você não quer esquecer' : 'Adicionar tarefa'}
-            </EmptySheet>
+            </EmptyLine>
           </div>
         )
       )}
@@ -115,7 +123,7 @@ function ViewTabs({ current, tasks, today }: ViewTabsProps) {
   }, [current])
 
   return (
-    <nav ref={nav} aria-label="Visões" className="screen tabs">
+    <nav ref={nav} aria-label="Visões" className="tabs">
       {(Object.keys(views) as ViewId[]).map((id) => {
         const count = id === 'hoje' || id === 'atrasadas' ? countOpen(tasks, id, today) : 0
         return (
@@ -127,7 +135,7 @@ function ViewTabs({ current, tasks, today }: ViewTabsProps) {
             className="tab"
           >
             {views[id].name}
-            {count > 0 && <span className="font-extrabold">{count}</span>}
+            {count > 0 && <span className="rounded-full bg-fill px-2 text-sm font-bold text-on-bright">{count}</span>}
           </Link>
         )
       })}
@@ -146,9 +154,9 @@ function ListFilter({ lists, current }: { lists: List[]; current: string }) {
   }
 
   return (
-    <div className="-ml-3 flex flex-wrap gap-2 has-[select]:ml-0 [form+&]:mt-6">
+    <div className="tabs [form+&]:mt-4">
       {lists.length > 0 && (
-        <select aria-label="Lista" value={current} onChange={(event) => choose(event.target.value)} className="field w-auto max-w-full min-w-0">
+        <select aria-label="Lista" value={current} onChange={(event) => choose(event.target.value)} className="button max-w-60 shrink-0 px-4">
           <option value="">Todas as listas</option>
           {lists.map(({ id, name }) => (
             <option key={id} value={id}>

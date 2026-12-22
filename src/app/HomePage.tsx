@@ -4,39 +4,24 @@ import { useClock } from '../shared/dates.ts'
 import { Screen } from '../shared/Screen.tsx'
 import { modules } from './modules.ts'
 
-const longDate = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })
 const weekday = new Intl.DateTimeFormat('pt-BR', { weekday: 'long' })
-const month = new Intl.DateTimeFormat('pt-BR', { month: 'long' })
+const dayAndMonth = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long' })
 
 export function HomePage() {
   const now = parseISO(useClock("yyyy-MM-dd'T'HH"))
   return (
     <Screen
-      title={greeting(now.getHours())}
-      quiet
-      top={
-        <div className="mt-3 lg:flex lg:items-end lg:gap-14">
-          <p className="flex items-end gap-3">
-            <span className="sr-only">{longDate.format(now)}</span>
-            <span aria-hidden className="text-[6.5rem] leading-[0.76] font-extrabold tracking-[-0.035em]">
-              {now.getDate()}
-            </span>
-            <span aria-hidden className="text-lg leading-tight font-semibold">
-              <span className="block first-letter:uppercase">{weekday.format(now)}</span>
-              <span className="text-muted">de {month.format(now)}</span>
-            </span>
-          </p>
-          {modules.map(
-            ({ id, HomeTop }) =>
-              HomeTop && (
-                // Guarda o lugar, para a folha não pular quando o módulo carregar.
-                <Suspense key={id} fallback={<div className="h-37.25 lg:h-15" />}>
-                  <HomeTop />
-                </Suspense>
-              ),
-          )}
-        </div>
-      }
+      wide
+      greeting={greeting(now.getHours())}
+      title={`${weekday.format(now).replace('-feira', '')}, ${dayAndMonth.format(now)}`}
+      action={modules.map(
+        ({ id, HomeAction }) =>
+          HomeAction && (
+            <Suspense key={id} fallback={null}>
+              <HomeAction />
+            </Suspense>
+          ),
+      )}
     >
       {modules.map(
         ({ id, Home }) =>

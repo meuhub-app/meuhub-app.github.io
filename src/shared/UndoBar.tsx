@@ -17,13 +17,13 @@ export function UndoBar({ text, focus, onUndo, onTimeout }: UndoBarProps) {
   }, [])
 
   return (
-    <div className="fixed inset-x-3 bottom-24 z-10 flex items-center justify-between gap-3 rounded-2xl bg-ink p-1.5 pl-5 text-page md:right-6 md:bottom-6 md:left-auto md:max-w-md md:min-w-80">
+    <div className="fixed inset-x-5 bottom-26 z-10 flex min-h-13.5 items-center justify-between gap-3 rounded-[1.125rem] bg-ink p-1 pl-5 font-medium text-page md:right-6 md:bottom-6 md:left-auto md:max-w-md md:min-w-80">
       {text}
       <button
         type="button"
         autoFocus={focus}
         onClick={onUndo}
-        className="min-h-11 rounded-xl px-4 font-semibold underline underline-offset-3 -outline-offset-3! outline-page!"
+        className="min-h-11 rounded-2xl px-4 font-bold underline underline-offset-3 -outline-offset-3! outline-page!"
       >
         Desfazer
       </button>

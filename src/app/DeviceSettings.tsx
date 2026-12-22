@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useInstallPrompt } from './installPrompt.ts'
 
 const button = 'button mt-4'
-const heading = 'heading mt-10'
+const card = 'card mt-3.5'
 
 export function InstallSettings() {
   const install = useInstallPrompt()
@@ -16,8 +16,8 @@ export function InstallSettings() {
   }, [])
 
   return (
-    <section className="max-w-prose">
-      <h2 className={heading}>Aplicativo</h2>
+    <section className={card}>
+      <h2 className="heading">Aplicativo</h2>
       <p className="mt-2">
         {offline ? 'Pronto para abrir sem internet.' : 'Ainda não está pronto para abrir sem internet.'}
       </p>
@@ -53,8 +53,8 @@ export function StorageSettings() {
   }
 
   return (
-    <section className="max-w-prose">
-      <h2 className={heading}>Armazenamento</h2>
+    <section className={card}>
+      <h2 className="heading">Armazenamento</h2>
       {storage ? (
         <>
           {storage.usage !== undefined && <p className="mt-2">Espaço usado: {formatSize(storage.usage)}</p>}

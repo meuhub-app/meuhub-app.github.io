@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 
 // Data de calendário é sempre texto AAAA-MM-DD, no horário local.
 const weekday = new Intl.DateTimeFormat('pt-BR', { weekday: 'long' })
+const shortWeekday = new Intl.DateTimeFormat('pt-BR', { weekday: 'short' })
 const short = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short' })
 const shortWithYear = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' })
 
@@ -24,6 +25,14 @@ export function formatDay(day: string, today: string) {
   if (distance === -1) return 'ontem'
   if (distance > 1 && distance < 7) return weekday.format(date)
   return (day.slice(0, 4) === today.slice(0, 4) ? short : shortWithYear).format(date)
+}
+
+/** Para caber em uma coluna estreita: "qua" (até 6 dias à frente) ou "25/12". Vazio se for de outro ano. */
+export function shortDay(day: string, today: string) {
+  const date = parseISO(day)
+  const distance = differenceInCalendarDays(date, parseISO(today))
+  if (distance >= 0 && distance < 7) return shortWeekday.format(date).replace('.', '')
+  return day.slice(0, 4) === today.slice(0, 4) ? format(date, 'dd/MM') : ''
 }
 
 /** O dia de hoje, que muda sozinho se o app ficar aberto na virada do dia. */

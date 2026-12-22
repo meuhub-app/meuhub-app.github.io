@@ -7,6 +7,7 @@ import { paintSystemBar } from '../shared/preference.ts'
 
 listenForInstallPrompt()
 paintSystemBar()
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintSystemBar)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

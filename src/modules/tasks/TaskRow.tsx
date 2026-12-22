@@ -1,11 +1,15 @@
 import { Trash2 } from 'lucide-react'
 import { memo, type ReactNode } from 'react'
 import type { Task } from '../../shared/db/db.ts'
+import { taskColor } from './color.ts'
 import { TaskMeta } from './TaskMeta.tsx'
+import './tasks.css'
 
 interface TaskRowProps {
   task: Task
   today: string
+  /** Hora ou dia, em uma coluna ao lado da cápsula. Sem ele, não há coluna. */
+  when?: string
   onToggle: (id: string, done: boolean) => void
   onOpen: (id: string) => void
   onTrash: (id: string) => void
@@ -16,33 +20,32 @@ interface TaskRowProps {
 // A lista é relida a cada letra salva. Só refaz a linha da tarefa que mudou.
 export const TaskRow = memo(
   TaskRowContent,
-  (old, next) => old.task.id === next.task.id && old.task.updatedAt === next.task.updatedAt && old.today === next.today,
+  (old, next) =>
+    old.task.id === next.task.id &&
+    old.task.updatedAt === next.task.updatedAt &&
+    old.today === next.today &&
+    old.when === next.when,
 )
 
-function TaskRowContent({ task, today, onToggle, onOpen, onTrash, children }: TaskRowProps) {
+function TaskRowContent({ task, today, when, onToggle, onOpen, onTrash, children }: TaskRowProps) {
   const done = task.status === 'done'
 
   return (
-    <li className="group flex min-h-14 border-b border-line">
-      <label className="grid w-13 shrink-0 place-items-center">
-        <input
-          type="checkbox"
-          className="sheet-check"
-          checked={done}
-          onChange={() => onToggle(task.id, !done)}
-          aria-label={`Concluir: ${task.title}`}
-        />
-      </label>
-      <div className="grid min-w-0 flex-1">
-        <button
-          type="button"
-          onClick={() => onOpen(task.id)}
-          className="px-2 py-3 text-left wrap-anywhere -outline-offset-3! @2xl:flex @2xl:items-baseline @2xl:justify-between @2xl:gap-6"
-        >
-          <span className="marker" data-done={done}>
+    <li className={`task group ${task.priorityDay === today && !done ? 'task-tall' : ''}`}>
+      {when !== undefined && <span className="task-when">{when}</span>}
+      <input
+        type="checkbox"
+        className={`capsule ${taskColor(task)}`}
+        checked={done}
+        onChange={() => onToggle(task.id, !done)}
+        aria-label={`Concluir: ${task.title}`}
+      />
+      <div className="min-w-0 flex-1">
+        <button type="button" onClick={() => onOpen(task.id)} className="task-text">
+          <span className={`text-[1.0625rem] leading-snug font-semibold tracking-[-0.015em] wrap-anywhere ${done ? 'text-muted line-through' : ''}`}>
             {task.title}
           </span>
-          <TaskMeta task={task} today={today} />
+          <TaskMeta task={task} today={today} when={when} />
         </button>
         {children}
       </div>
@@ -52,7 +55,7 @@ function TaskRowContent({ task, today, onToggle, onOpen, onTrash, children }: Ta
         aria-label={`Excluir: ${task.title}`}
         title="Excluir"
         // No celular, excluir fica dentro da tarefa. No PC, aparece ao passar o mouse ou com o Tab.
-        className="grid w-12 shrink-0 place-items-center text-muted opacity-0 group-hover:opacity-100 hover:text-ink focus-visible:opacity-100 -outline-offset-3! max-md:hidden [@media(hover:none)]:opacity-100"
+        className="grid size-11.5 shrink-0 place-items-center rounded-full text-muted opacity-0 group-hover:opacity-100 hover:bg-raised hover:text-ink focus-visible:opacity-100 max-md:hidden [@media(hover:none)]:opacity-100"
       >
         <Trash2 size={20} aria-hidden />
       </button>

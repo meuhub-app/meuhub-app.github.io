@@ -1,149 +1,106 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/atkinson-hyperlegible-next';
 
-/* light-dark(claro, escuro): quem escolhe o lado é o color-scheme, logo abaixo.
-   O papel leva um pouco da cor da capa (--hue). */
-@theme static {
-  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
-
-  --color-page: light-dark(oklch(1 0 0), oklch(0.205 0.028 var(--hue)));
-  --color-surface: light-dark(oklch(0.968 0.01 var(--hue)), oklch(0.255 0.032 var(--hue)));
-  --color-raised: light-dark(oklch(0.93 0.018 var(--hue)), oklch(0.31 0.038 var(--hue)));
-  --color-line: light-dark(oklch(0.89 0.02 var(--hue)), oklch(0.35 0.035 var(--hue)));
-  --color-control: light-dark(oklch(0.6 0.035 var(--hue)), oklch(0.6 0.045 var(--hue)));
-  --color-ink: light-dark(oklch(0.22 0.04 var(--hue)), oklch(0.965 0.008 var(--hue)));
-  --color-muted: light-dark(oklch(0.47 0.035 var(--hue)), oklch(0.79 0.025 var(--hue)));
-  --color-danger: light-dark(#b3261e, #ffa49a);
+/* Só as letras latinas: bastam para o português. O resto usa a letra do sistema. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
 }
 
-/* Cada cor é um par: a caneta (cover, accent, fill) e o marca-texto (mark; soft é ele já seco).
-   O marca-texto só aparece no que está feito, no botão principal da capa e nos avisos. */
+/* light-dark(claro, escuro): quem escolhe o lado é o color-scheme, no fim deste arquivo. */
+@theme static {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+
+  --color-page: light-dark(#f3f5fb, #12141f);
+  --color-surface: light-dark(#ffffff, #1d2030);
+  --color-raised: light-dark(#e4e8f5, #2b2f44);
+  --color-line: light-dark(#dadef0, #343950);
+  --color-control: light-dark(#7b819b, #7f86a5);
+  --color-ink: light-dark(#1a1d2e, #f3f5fb);
+  --color-muted: light-dark(#555b71, #adb3ca);
+  --color-danger: light-dark(#b3261e, #ffaba1);
+  --color-danger-soft: light-dark(#ffe3df, #45232a);
+
+  /* Cores vivas, iguais nos dois temas. O que vai em cima delas é sempre on-bright. */
+  --color-on-bright: #1a1d2e;
+  --color-done: #2cc592;
+  --color-blue: #5b8dff;
+  --color-violet: #a58cff;
+  --color-pink: #ff7db4;
+  --color-amber: #ffb52e;
+  --color-cyan: #3fc6ea;
+}
+
+/* Cada cor de destaque: fill é a cor viva, accent a versão para textos e soft a de fundo. */
 :root,
+[data-accent='orange'] {
+  --fill: #ff5b4d;
+  --accent: light-dark(#bf2f1f, #ff9c91);
+  --soft: light-dark(#ffe6e2, #46262b);
+}
 [data-accent='blue'] {
-  --hue: 266;
-  --cover: #2447c5;
-  --cover-muted: #d3ddff;
-  --mark: #ffe45c;
-  --on-mark: #1d2340;
-  --accent: light-dark(#2447c5, #a3bbff);
-  --fill: light-dark(#2447c5, #a3bbff);
-  --on-fill: light-dark(#ffffff, #101b3d);
-  --soft: light-dark(#fff1a3, #4b4522);
+  --fill: #5b8dff;
+  --accent: light-dark(#2453d0, #a6bfff);
+  --soft: light-dark(#e1e9ff, #25305a);
 }
 [data-accent='green'] {
-  --hue: 170;
-  --cover: #17614a;
-  --cover-muted: #cdeede;
-  --mark: #ffbfd6;
-  --on-mark: #3a1424;
-  --accent: light-dark(#17614a, #83d9b7);
-  --fill: light-dark(#17614a, #83d9b7);
-  --on-fill: light-dark(#ffffff, #0b2c20);
-  --soft: light-dark(#ffdbe8, #523140);
-}
-[data-accent='orange'] {
-  --hue: 50;
-  --cover: #b0440a;
-  --cover-muted: #ffe3d2;
-  --mark: #a8ebf4;
-  --on-mark: #0b3239;
-  --accent: light-dark(#a53f06, #ffb585);
-  --fill: light-dark(#a53f06, #ffb585);
-  --on-fill: light-dark(#ffffff, #3b1804);
-  --soft: light-dark(#cdf2f7, #204850);
-}
-:root {
-  /* A cor da folha, para quem está em cima da capa. */
-  --paper: var(--color-page);
-  --paper-ink: var(--color-ink);
+  --fill: #2cc592;
+  --accent: light-dark(#0b6d4c, #72e0b7);
+  --soft: light-dark(#d6f5e9, #183e36);
 }
 
 @theme inline {
   --color-accent: var(--accent);
   --color-fill: var(--fill);
-  --color-on-fill: var(--on-fill);
-  --color-cover: var(--cover);
+  --color-soft: var(--soft);
 }
 
 @layer components {
-  /* Tudo dentro da capa usa as mesmas classes da folha, com outras cores. */
-  .on-cover {
-    --color-page: var(--cover);
-    --color-surface: rgb(0 0 0 / 20%);
-    --color-raised: rgb(0 0 0 / 20%);
-    --color-line: rgb(255 255 255 / 25%);
-    --color-control: var(--cover-muted);
-    --color-ink: #ffffff;
-    --color-muted: var(--cover-muted);
-    --color-danger: #ffffff;
-    --accent: #ffffff;
-    --fill: var(--mark);
-    --on-fill: var(--on-mark);
-    @apply bg-page text-ink;
-  }
-  /* Aviso: um papel de recado colado na capa. */
-  .notice {
-    --color-raised: rgb(0 0 0 / 10%);
-    --color-ink: var(--on-mark);
-    --accent: var(--on-mark);
-    --fill: var(--on-mark);
-    --on-fill: var(--mark);
-    @apply mx-auto mt-4 w-[calc(100%-2.5rem)] max-w-[59rem] rounded-2xl p-3 pl-4 text-ink md:w-[calc(100%-5rem)];
-    background: var(--mark);
+  /* Área pintada com uma cor viva: as mesmas classes, com outras cores. */
+  .on-bright {
+    --color-page: #ffffff;
+    --color-raised: rgb(26 29 46 / 14%);
+    --color-ink: var(--color-on-bright);
+    --color-muted: var(--color-on-bright);
+    --color-control: var(--color-on-bright);
+    --color-danger: var(--color-on-bright);
+    --accent: var(--color-on-bright);
+    @apply text-ink;
   }
 
-  /* A mesma margem para a capa e a folha. */
   .screen {
-    @apply mx-auto w-full max-w-5xl px-5 md:px-10;
+    @apply mx-auto w-full max-w-3xl px-5 md:px-10;
   }
-  .paper {
-    @apply flex-1 rounded-t-3xl bg-page pt-6 pb-32 md:rounded-tr-none md:pt-8 md:pb-16;
+  .screen-wide {
+    @apply max-w-5xl;
   }
-  .paper-tabs {
-    @apply max-md:rounded-none;
+  .title {
+    @apply text-[clamp(1.625rem,7.6vw,2.5rem)] leading-[1.08] lg:text-[2.75rem] font-extrabold tracking-[-0.04em];
   }
-
-  /* Abas: as divisórias do caderno. A aberta é da cor da folha e gruda nela. */
-  .tabs {
-    @apply -mb-px flex gap-1 overflow-x-auto;
-    scrollbar-width: none;
-  }
-  .tab {
-    @apply relative inline-flex min-h-11 shrink-0 items-center gap-2 rounded-t-xl bg-raised px-4 font-semibold -outline-offset-4!;
-  }
-  .tab[aria-current] {
-    @apply z-1;
-    --accent: var(--paper-ink);
-    background: var(--paper);
-    color: var(--paper-ink);
-  }
-  .tab[aria-current]::before,
-  .tab[aria-current]::after {
-    @apply absolute bottom-0 size-3;
-    content: '';
-    background: radial-gradient(circle at 0 0, transparent 0.72rem, var(--paper) 0.75rem);
-  }
-  .tab[aria-current]::before {
-    right: 100%;
-  }
-  .tab[aria-current]::after {
-    left: 100%;
-    scale: -1 1;
-  }
-
   .heading {
-    @apply text-xl leading-snug font-bold tracking-tight;
+    @apply text-xl leading-snug font-bold tracking-[-0.02em];
+  }
+  .card {
+    @apply rounded-3xl bg-surface p-4 md:p-5;
+  }
+  .notice {
+    @apply rounded-3xl bg-soft p-3 pl-5;
+    --color-raised: var(--color-surface);
   }
 
   .button {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-raised px-5 font-semibold disabled:opacity-60;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-raised px-5 font-semibold disabled:opacity-60;
     transition: scale 0.12s ease-out;
   }
   .button:active {
-    scale: 0.97;
+    scale: 0.96;
   }
   .button-primary {
-    @apply bg-fill text-on-fill;
+    @apply bg-ink font-bold text-page;
+  }
+  .button-large {
+    @apply min-h-13.5 rounded-[1.125rem] px-7 text-[1.0625rem];
   }
   .button-quiet {
     @apply bg-transparent px-3 hover:bg-raised;
@@ -155,34 +112,39 @@
     outline: 3px solid var(--accent);
     outline-offset: 2px;
   }
+
   .field {
-    @apply min-h-11 w-full rounded-xl border border-control bg-page px-3.5 -outline-offset-1! disabled:opacity-60 aria-invalid:border-2 aria-invalid:border-danger;
+    @apply min-h-12 w-full rounded-2xl border border-control bg-page px-4 -outline-offset-1! disabled:opacity-60 aria-invalid:border-2 aria-invalid:border-danger;
   }
-  /* Título: escrito direto na pauta. O foco engrossa a linha. */
-  .field-line {
-    @apply min-h-12 w-full border-b-2 border-control bg-transparent py-2 text-xl font-bold outline-none!;
-  }
-  .field-line:focus {
-    border-color: var(--accent);
-    box-shadow: 0 2px var(--accent);
-  }
-  .field-line[aria-invalid='true'] {
-    @apply border-danger;
+  .field-title {
+    @apply min-h-14 py-3 text-xl leading-tight font-bold tracking-[-0.02em];
   }
   .toggle {
-    @apply min-h-11 rounded-xl bg-raised text-sm;
+    @apply min-h-11 rounded-2xl bg-raised text-sm;
   }
   .toggle[aria-pressed='true'] {
-    @apply bg-fill font-semibold text-on-fill;
+    @apply bg-fill font-bold text-on-bright;
+  }
+
+  /* Opções lado a lado. No celular, a fila desliza até a borda da tela. */
+  .tabs {
+    @apply -mx-5 flex gap-1.5 overflow-x-auto px-5 py-1.5 md:-mx-1.5 md:px-1.5;
+    scrollbar-width: none;
+  }
+  .tab {
+    @apply inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 font-semibold text-muted hover:text-ink aria-[current]:bg-ink aria-[current]:text-page;
   }
 
   /* Janela por cima da tela: ocupa a base no celular e o centro no PC. */
   .dialog {
-    @apply m-auto max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-3xl bg-surface text-ink max-md:mb-0 max-md:max-w-none max-md:rounded-b-none;
-    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 35%);
+    @apply m-auto max-h-[88dvh] w-full max-w-xl flex-col overflow-hidden rounded-[1.75rem] bg-surface text-ink max-md:mb-0 max-md:max-w-none max-md:rounded-b-none;
+    box-shadow: 0 1.5rem 4rem rgb(12 14 30 / 35%);
+  }
+  .dialog[open] {
+    display: flex;
   }
   .dialog::backdrop {
-    background: rgb(8 12 24 / 60%);
+    background: rgb(12 14 30 / 55%);
   }
   body:has(.dialog[open]) {
     overflow: hidden;
@@ -201,11 +163,10 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
-    background: var(--cover);
-  }
-  :root[data-theme='light'] {
     color-scheme: light;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
   }
   :root[data-theme='system'] {
     color-scheme: light dark;

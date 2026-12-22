@@ -1,23 +1,24 @@
-import { Flag, ListChecks, Repeat2 } from 'lucide-react'
+import { Flag, ListChecks, Repeat2, Star } from 'lucide-react'
 import type { Task } from '../../shared/db/db.ts'
-import { formatDay } from '../../shared/dates.ts'
 import { repeatText } from './repeat.ts'
+import { dueText } from './views.ts'
 
 const priorities = { high: 'Alta', medium: 'Média', low: 'Baixa' }
 
 /** Prazo, repetição, prioridade, subtarefas e etiquetas, em uma linha. Não ocupa espaço se não houver nada. */
-export function TaskMeta({ task, today }: { task: Task; today: string }) {
+export function TaskMeta({ task, today, when }: { task: Task; today: string; when?: string }) {
+  const due = dueText(task, today, when)
   const late = task.status === 'todo' && task.dueDate !== null && task.dueDate < today
   const now = task.status === 'todo' && task.dueDate === today
   return (
-    <span className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 pl-1.5 text-sm font-normal text-muted empty:hidden @2xl:mt-0 @2xl:max-w-1/2 @2xl:shrink-0 @2xl:justify-end">
-      {task.dueDate && (
-        <span className={late ? 'font-semibold text-danger' : now ? 'font-semibold text-accent' : ''}>
-          {late && 'Atrasada: '}
-          {formatDay(task.dueDate, today)}
-          {task.dueTime && `, ${task.dueTime}`}
+    <span className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-sm text-muted empty:hidden">
+      {task.priorityDay === today && (
+        <span className="inline-flex items-center gap-1 font-semibold">
+          <Star size={14} aria-hidden fill="currentColor" />
+          Prioridade do dia
         </span>
       )}
+      {due && <span className={late ? 'font-semibold text-danger' : now ? 'font-semibold text-accent' : ''}>{due}</span>}
       {task.repeat && (
         <span className="inline-flex items-center gap-1">
           <Repeat2 size={14} aria-hidden />

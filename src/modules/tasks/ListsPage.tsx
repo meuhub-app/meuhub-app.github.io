@@ -5,6 +5,7 @@ import type { List } from '../../shared/db/db.ts'
 import { Screen } from '../../shared/Screen.tsx'
 import { useSave, type Save } from '../../shared/useSave.ts'
 import { useUndo } from '../../shared/useUndo.tsx'
+import { colorOf } from './color.ts'
 import { createList, listLists, renameList } from './lists.ts'
 
 export function Component() {
@@ -22,7 +23,7 @@ export function Component() {
     <Screen
       back={{ to: '/tarefas', label: 'Tarefas' }}
       title="Listas"
-      text="Cada tarefa pode ficar em uma lista. Excluir uma lista não exclui as tarefas dela."
+      text="As tarefas da mesma lista ficam da mesma cor. Excluir uma lista não exclui as tarefas dela."
     >
       <p role="alert" className="font-semibold text-danger not-empty:mb-4">
         {error}
@@ -46,16 +47,17 @@ export function Component() {
         </div>
       </form>
       {lists && lists.length > 0 && (
-        <ul aria-label="Suas listas" className="mt-6 grid max-w-xl gap-2">
+        <ul aria-label="Suas listas" className="mt-7 grid max-w-xl gap-2.5">
           {lists.map((list) => (
-            <li key={list.id} className="flex gap-1">
+            <li key={list.id} className="flex items-center gap-2">
+              <span aria-hidden className={`mr-1.5 size-8 shrink-0 rounded-full ${colorOf(list.id)}`} />
               <ListName list={list} save={save} />
               <button
                 type="button"
                 onClick={() => trash(list.id, 'Lista na lixeira')}
                 aria-label={`Excluir lista: ${list.name}`}
                 title="Excluir"
-                className="grid size-11 shrink-0 place-items-center text-muted hover:text-ink"
+                className="grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink"
               >
                 <Trash2 size={20} aria-hidden />
               </button>

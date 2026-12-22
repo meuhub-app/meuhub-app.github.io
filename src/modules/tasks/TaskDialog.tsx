@@ -7,6 +7,7 @@ import { dayOf } from '../../shared/dates.ts'
 import { db, type List, type Repeat, type Subtask, type Task } from '../../shared/db/db.ts'
 import { Field } from '../../shared/Field.tsx'
 import { useSave } from '../../shared/useSave.ts'
+import { taskColor } from './color.ts'
 import { listLists } from './lists.ts'
 import { ListOptions, PriorityOptions } from './options.tsx'
 import { MAX_EVERY, repeatText, shortWeekday } from './repeat.ts'
@@ -44,6 +45,7 @@ interface TaskFormProps {
 function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const lastSave = useRef(Promise.resolve(true))
+  const trashing = useRef(false)
   const [save, error] = useSave()
   // Cópia do que está na tela. Depois de aberta, a janela não é mudada por fora.
   const [title, setTitle] = useState(task.title)
@@ -81,10 +83,15 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
         event.preventDefault()
         close()
       }}
-      onClose={(event) => !event.currentTarget.open && onClosed()}
+      onClose={(event) => {
+        if (event.currentTarget.open) return
+        onClosed()
+        // Só agora, com a janela já fora do endereço: senão "Desfazer" abriria ela de novo.
+        if (trashing.current) onTrash()
+      }}
       onMouseDown={(event) => event.target === event.currentTarget && close()}
     >
-      <div className="grid gap-6 p-5 md:p-7">
+      <div className={`on-bright p-5 pt-6 md:px-7 ${taskColor({ ...task, listId: listId || null })}`}>
         <Field label="Título">
           {(id) => (
             <textarea
@@ -104,10 +111,12 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
                 event.preventDefault()
                 close()
               }}
-              className="field-line field-sizing-content resize-none text-2xl leading-tight tracking-tight"
+              className="field field-title field-sizing-content max-h-[30dvh] resize-none bg-transparent text-2xl font-extrabold tracking-[-0.035em]"
             />
           )}
         </Field>
+      </div>
+      <div className="grid min-h-0 gap-6 overflow-y-auto p-5 md:p-7">
         <Field label="Descrição">
           {(id) => (
             <textarea
@@ -118,7 +127,7 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
                 setDescription(event.target.value)
                 change({ description: event.target.value })
               }}
-              className="field field-sizing-content min-h-24 resize-none py-2.5"
+              className="field field-sizing-content min-h-24 resize-none py-3"
             />
           )}
         </Field>
@@ -225,7 +234,7 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
           )}
         </Field>
       </div>
-      <div className="sticky bottom-0 border-t border-line bg-surface p-3 md:px-7">
+      <div className="border-t border-line p-3.5 md:px-7">
         <p role="alert" className="font-semibold text-danger not-empty:mb-3">
           {error}
         </p>
@@ -233,9 +242,8 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
           <button
             type="button"
             onClick={() => {
-              // Fecha antes: senão "Desfazer" abriria a janela de novo.
+              trashing.current = true
               dialog.current?.close()
-              onTrash()
             }}
             className="button button-quiet"
           >
@@ -362,13 +370,13 @@ function Subtasks({ initial, onChange }: { initial: Subtask[]; onChange: (subtas
     <fieldset>
       <legend className="font-semibold">Subtarefas</legend>
       {parts.length > 0 && (
-        <ul className="mt-1.5 grid gap-1">
+        <ul className="mt-1.5 grid gap-2">
           {parts.map((part, i) => (
             <li key={part.id} className="flex items-center">
               <label className="grid size-11 shrink-0 place-items-center">
                 <input
                   type="checkbox"
-                  className="sheet-check"
+                  className="check"
                   checked={part.done}
                   onChange={() => update(parts.with(i, { ...part, done: !part.done }))}
                   aria-label={`Concluir: ${part.title || 'subtarefa sem título'}`}
@@ -393,7 +401,7 @@ function Subtasks({ initial, onChange }: { initial: Subtask[]; onChange: (subtas
                 onClick={() => update(parts.toSpliced(i, 1))}
                 aria-label={`Tirar subtarefa: ${part.title || i + 1}`}
                 title="Tirar"
-                className="grid size-11 shrink-0 place-items-center text-muted hover:text-ink"
+                className="grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink"
               >
                 <X size={20} aria-hidden />
               </button>

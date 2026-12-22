@@ -1,13 +1,14 @@
 # Mudanças
 
-## Visual novo (22/12/2026)
-- Capa colorida em cima e folha embaixo, em todas as telas.
-- Cada cor ganhou um marca-texto: azul com amarelo, verde com rosa, laranja com azul-claro.
-- Início com o dia em destaque e os próximos 7 dias, com um ponto por tarefa.
-- As visões de Tarefas viraram abas.
-- Modo foco em tela cheia, com letra grande.
+## Visual novo: linha do dia (22/12/2026)
+- Início com o dia em uma linha do tempo, um traço na hora atual e a semana em cima, com um ponto por tarefa.
+- Cada tarefa tem uma cápsula colorida: tocar nela conclui. Tarefas da mesma lista têm a mesma cor.
+- A janela da tarefa e o modo foco ficam da cor da tarefa.
+- Tema claro e cor coral como padrão. Escuro, azul e verde continuam em Configurações.
+- Letra Inter.
 - No celular, o botão de excluir fica dentro da tarefa. No PC, ele aparece ao passar o mouse.
-- A prioridade do dia não aparece mais repetida nas listas do Início.
+- Corrigido: "Desfazer" uma exclusão podia abrir de novo a janela da tarefa.
+- Corrigido: a tecla N não funcionava logo depois de concluir uma tarefa.
 
 ## Fase 2a
 - Tarefas com descrição, prazo, hora, prioridade e etiquetas. Toque na tarefa para abrir.
@@ -34,4 +35,4 @@
 - Importar backup com prévia: mesclar ou substituir, e voltar atrás.
 - Botão "+" e tela Mais no celular.
 - Listas com milhares de tarefas continuam rápidas ao editar.
-- Letra Atkinson Hyperlegible Next e ícone do lápis.
+- Ícone do lápis.

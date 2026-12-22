@@ -1,7 +1,7 @@
 /** Opções de aparência. A primeira de cada lista é a padrão (igual ao index.css). */
 export const appearance = {
-  theme: ['dark', 'light', 'system'],
-  accent: ['blue', 'green', 'orange'],
+  theme: ['light', 'dark', 'system'],
+  accent: ['orange', 'blue', 'green'],
 } as const
 export type AppearanceName = keyof typeof appearance
 
@@ -11,10 +11,9 @@ export function applyAppearance(name: AppearanceName, value: string) {
   paintSystemBar()
 }
 
-/** No celular, a barra do sistema fica da cor da capa. */
+/** No celular, a barra do sistema fica da cor do fundo da tela. */
 export function paintSystemBar() {
-  const cover = getComputedStyle(document.documentElement).getPropertyValue('--cover').trim()
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', cover)
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(document.body).backgroundColor)
 }
 
 // Aparência e rascunhos ficam no localStorage, e não no banco: a aparência é

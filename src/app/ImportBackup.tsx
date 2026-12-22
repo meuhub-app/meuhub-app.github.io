@@ -59,27 +59,29 @@ export function ImportBackup() {
 
   return (
     <>
-      <h2 className="heading mt-10">Importar</h2>
-      <p className="mt-2 text-muted">Escolha um backup. Você vê o que muda antes de gravar.</p>
-      <label className="button mt-4">
-        Escolher arquivo
-        <input type="file" accept=".zip,application/zip" onChange={choose} className="sr-only" />
-      </label>
-      <p role="alert" className="font-semibold text-danger not-empty:mt-4">
-        {invalid || saveError}
-      </p>
-      <p role="status" className="not-empty:mt-4">
-        {message}
-      </p>
-      {backup && (
-        <Preview
-          backup={backup}
-          busy={busy}
-          onMerge={() => run(() => mergeBackup(backup.data), 'Backup mesclado com o que estava aqui.')}
-          onReplace={() => run(() => replace(backup), 'Pronto: agora este aparelho está igual ao backup.')}
-          onCancel={() => setBackup(undefined)}
-        />
-      )}
+      <section className="card mt-3.5">
+        <h2 className="heading">Importar</h2>
+        <p className="mt-2 text-muted">Escolha um backup. Você vê o que muda antes de gravar.</p>
+        <label className="button mt-4">
+          Escolher arquivo
+          <input type="file" accept=".zip,application/zip" onChange={choose} className="sr-only" />
+        </label>
+        <p role="alert" className="font-semibold text-danger not-empty:mt-4">
+          {invalid || saveError}
+        </p>
+        <p role="status" className="not-empty:mt-4">
+          {message}
+        </p>
+        {backup && (
+          <Preview
+            backup={backup}
+            busy={busy}
+            onMerge={() => run(() => mergeBackup(backup.data), 'Backup mesclado com o que estava aqui.')}
+            onReplace={() => run(() => replace(backup), 'Pronto: agora este aparelho está igual ao backup.')}
+            onCancel={() => setBackup(undefined)}
+          />
+        )}
+      </section>
       <Snapshots
         busy={busy}
         onRestore={(id) => run(() => restoreSnapshot(id), 'Pronto. O que estava aqui antes também ficou guardado.')}
@@ -103,13 +105,13 @@ function Preview({ backup, busy, onMerge, onReplace, onCancel }: PreviewProps) {
   const changed = conflicts.filter(({ winner }) => winner === 'backup').length
 
   return (
-    <section aria-label="O que vai mudar" className="mt-6 max-w-2xl rounded-2xl bg-surface p-5">
+    <section aria-label="O que vai mudar" className="mt-6 rounded-2xl bg-page p-4 md:p-5">
       <p className="font-semibold">Backup de {dateTime.format(new Date(backup.exportedAt))}</p>
       <p className="mt-1">
         No backup: {count(backup.data)}. Aqui: {count(here)}.
       </p>
 
-      <h3 className="mt-6 text-lg font-semibold">Mesclar</h3>
+      <h3 className="mt-6 text-lg font-bold">Mesclar</h3>
       <p className="mt-1 text-muted">Junta os dois. O que só existe aqui fica.</p>
       <ul className="mt-2 list-disc pl-5">
         {added > 0 && <li>{plural(added, 'tarefa nova entra', 'tarefas novas entram')}</li>}
@@ -123,7 +125,7 @@ function Preview({ backup, busy, onMerge, onReplace, onCancel }: PreviewProps) {
         Mesclar
       </button>
 
-      <h3 className="mt-8 text-lg font-semibold">Substituir tudo</h3>
+      <h3 className="mt-8 text-lg font-bold">Substituir tudo</h3>
       <p className="mt-1 text-muted">
         Tira o que está aqui e deixa só o que está no backup, com o tema e a cor dele. Antes, o app baixa um backup do que
         está aqui.
@@ -152,9 +154,9 @@ function Conflicts({ conflicts }: { conflicts: Conflict[] }) {
         {plural(conflicts.length, 'item está diferente', 'itens estão diferentes')} aqui e no backup. Fica a mudança mais
         recente:
       </p>
-      <ul className="mt-2 border-t border-line">
+      <ul className="mt-2 divide-y divide-line">
         {conflicts.slice(0, SHOWN_CONFLICTS).map(({ id, here, backup, winner }) => (
-          <li key={id} className="grid gap-1 border-b border-line py-2 wrap-anywhere">
+          <li key={id} className="grid gap-1 py-2.5 wrap-anywhere">
             <ConflictSide label="Aqui" version={here} wins={winner === 'here'} />
             <ConflictSide label="No backup" version={backup} wins={winner === 'backup'} />
             <Differences here={here} backup={backup} />
@@ -223,14 +225,14 @@ function Snapshots({ busy, onRestore }: { busy: boolean; onRestore: (id: number)
   const snapshots = useLiveQuery(listSnapshots)
   if (!snapshots?.length) return null
   return (
-    <>
-      <h2 className="heading mt-10">Voltar atrás</h2>
+    <section className="card mt-3.5">
+      <h2 className="heading">Voltar atrás</h2>
       <p className="mt-2 max-w-prose text-muted">
         O app guarda até 3 cópias internas antes de mudanças grandes. Elas ficam só neste aparelho e não substituem o backup.
       </p>
-      <ul className="mt-4 border-t border-line">
+      <ul className="mt-3 divide-y divide-line">
         {snapshots.map(({ id, createdAt, reason, data }) => (
-          <li key={id} className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-3">
+          <li key={id} className="flex flex-wrap items-center justify-between gap-3 py-3">
             <div>
               <p>
                 {dateTime.format(new Date(createdAt))}, {reasons[reason]}
@@ -249,7 +251,7 @@ function Snapshots({ busy, onRestore }: { busy: boolean; onRestore: (id: number)
           </li>
         ))}
       </ul>
-    </>
+    </section>
   )
 }
 

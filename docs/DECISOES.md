@@ -14,8 +14,8 @@
 - **Código público no GitHub, publicado pelo GitHub Pages.** É grátis, não pede cartão e aceita a partir de 13 anos. O site só é publicado se lint, testes e build passarem.
 - **O caminho do site vem do GitHub na hora do build.** Mudar de endereço não exige mexer no código.
 - **Endereço definitivo: https://meuhub-app.github.io/**, em uma organização do GitHub só do app. O banco pertence ao endereço, e outro site na mesma conta dividiria o armazenamento. Por isso: não renomear a organização, não mudar o nome do repositório e não publicar outros sites nela.
-- **Visual de caderno, com Azul caneta como cor principal** (evoluiu para "capa e folha", no fim deste arquivo). O azul não se confunde com cores de aviso. Verde e laranja continuam disponíveis em Configurações. Ícone: o lápis que marca, em azul.
-- **Letra Atkinson Hyperlegible Next.** Diferencia bem 1, l e I, e 0 e O. Vai dentro do app.
+- **Visual de caderno, com Azul caneta como cor principal** (substituído pela "linha do dia", no fim deste arquivo). O azul não se confunde com cores de aviso. Verde e laranja continuam disponíveis em Configurações. Ícone: o lápis que marca, em azul.
+- **Letra Atkinson Hyperlegible Next** (substituída pela Inter, no fim deste arquivo).
 - **Um teste mede o contraste de todas as cores.** Mudar uma cor para um tom ilegível impede a publicação.
 - **Tema, cor e menu recolhido ficam no localStorage, não no banco.** Precisam ser lidos antes de a tela aparecer, senão ela pisca na cor errada.
 - **Endereços internos com `#`** (ex.: `/#/configuracoes`). O GitHub Pages não sabe abrir rotas internas direto e mostraria erro ao recarregar.
@@ -50,11 +50,15 @@
 - **Repetição conta sempre a partir da data original (âncora)**, para o dia 31 voltar depois de um mês curto. Mudar o prazo na mão muda a âncora.
 - **A próxima cópia tem um id calculado da série e da data.** Se dois aparelhos concluírem a mesma tarefa, mesclar não duplica a próxima.
 
-## Visual novo: capa e folha
-- **Toda tela é uma capa colorida em cima e uma folha embaixo** (`src/shared/Screen.tsx`). A capa tem a mesma cor nos dois temas; só a folha fica clara ou escura.
-- **Cada cor é um par, caneta e marca-texto:** azul com amarelo, verde com rosa, laranja com azul-claro. O marca-texto só aparece no que está feito, no botão principal da capa e nos avisos.
-- **As visões são abas de caderno** coladas na folha, para ficar claro o que cada uma muda.
-- **O dia de hoje é o maior elemento do Início**, com os próximos 7 dias ao lado e um ponto por tarefa.
-- **A prioridade do dia não se repete nas listas do Início.**
+## Visual: linha do dia
+Escolhido pelo usuário em 22/12/2026, entre três desenhos feitos a partir das fotos da pesquisa. Substitui os visuais anteriores (caderno e "capa e folha"), de que ele não gostou.
+- **O dia é uma linha do tempo.** Tarefas sem hora primeiro, depois pela hora, com um traço no momento atual.
+- **A cápsula colorida é o botão de concluir.** Verde quer dizer sempre "feito", e por isso não é cor de tarefa. A prioridade do dia é a cápsula alta.
+- **A cor da tarefa vem da lista dela**; sem lista, é da própria tarefa e não muda. É calculada: nada novo no banco. A janela da tarefa e o modo foco usam a mesma cor.
+- **Em cima de cor viva, o texto é sempre escuro.** Branco não teria contraste suficiente (WCAG AA) nessas cores.
+- **O tema claro passou a ser o padrão**, e o coral a cor padrão, porque é o desenho que o usuário escolheu. O SPEC dizia escuro. Quem já tinha escolhido tema ou cor continua com a sua escolha.
+- **A cor coral é guardada com o nome antigo, `orange`**, para os backups já feitos continuarem valendo.
+- **Letra Inter**, só com as letras latinas (48 KB). Substitui a Atkinson Hyperlegible Next.
+- **No celular, "O que faço agora?" fica fixo em cima do menu**, ao alcance do polegar.
 - **No celular, excluir fica dentro da tarefa**, e não em cada linha: menos toque errado. No PC, a lixeira aparece com o mouse ou com o Tab.
-- **Continua uma letra só**, agora com pesos maiores nos títulos. Nenhuma biblioteca nova.
+- **O ícone do app continua o lápis azul**, que o usuário escolheu.

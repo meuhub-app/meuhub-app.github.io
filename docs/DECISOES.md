@@ -27,3 +27,7 @@
 - **Banco na versão 2: lixeira, registros mínimos, cópias internas e dados do aparelho.** A cópia de antes da migração é feita dentro da própria migração: se algo falhar, tudo volta ao que era.
 - **O "Desfazer" some em 10 segundos**, mas a tarefa continua na Lixeira por 30 dias.
 - **O registro mínimo guarda o momento da exclusão, não o da limpeza.** Assim, uma edição feita depois da exclusão em outro aparelho ainda vence.
+- **vite-plugin-pwa (com Workbox) guarda o app inteiro no aparelho.** Versão nova espera o toque em "Atualizar" e nunca recarrega sozinha.
+- **O app pede armazenamento protegido ao abrir.** O navegador decide; o resultado aparece em Configurações.
+- **O `npm audit` aponta 4 alertas moderados no Workbox**, que só roda no build. No que vai para o app são zero. Não usar `npm audit fix --force`: ele instala uma versão incompatível.
+- **O navegador embutido do Claude não aceita service worker.** Testar instalação e uso offline no Edge ou no Chrome.

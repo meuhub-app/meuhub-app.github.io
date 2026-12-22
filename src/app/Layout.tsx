@@ -4,6 +4,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { readPreference, savePreference } from '../shared/preference.ts'
 import { appLinks } from './links.ts'
 import { modules } from './modules.ts'
+import { UpdateNotice } from './UpdateNotice.tsx'
 
 const sidebarLinks = [
   ...modules.map(({ path, name, icon }) => ({ to: path, label: name, icon })),
@@ -54,6 +55,7 @@ export function Layout() {
 
       <main className="min-w-0 flex-1 px-5 pt-8 pb-28 md:px-10 md:pb-10">
         <div className="max-w-2xl">
+          <UpdateNotice />
           <Outlet />
         </div>
       </main>

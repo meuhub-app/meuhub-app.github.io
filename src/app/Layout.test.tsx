@@ -1,8 +1,12 @@
 import { renderToString } from 'react-dom/server'
 import { MemoryRouter, Route, Routes } from 'react-router'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { Layout } from './Layout.tsx'
 import { SettingsPage } from './SettingsPage.tsx'
+
+// Só existem no navegador.
+vi.mock('virtual:pwa-register/react', () => ({ useRegisterSW: () => ({ needRefresh: [false] }) }))
+vi.stubGlobal('matchMedia', () => ({ matches: false }))
 
 test('Configurações abre com o menu, o tema escuro e o azul como padrão', () => {
   const html = renderToString(

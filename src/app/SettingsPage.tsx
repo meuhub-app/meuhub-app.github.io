@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { readPreference, savePreference } from '../shared/preference.ts'
+import { InstallSettings, StorageSettings } from './DeviceSettings.tsx'
 
 type Options = Record<string, string>
 
@@ -14,6 +15,8 @@ export function SettingsPage() {
       <h2 className="mt-8 text-[1.375rem] leading-snug font-bold">Aparência</h2>
       <AppearanceChoice name="theme" legend="Tema" options={themes} />
       <AppearanceChoice name="accent" legend="Cor de destaque" options={accents} />
+      <InstallSettings />
+      <StorageSettings />
     </>
   )
 }

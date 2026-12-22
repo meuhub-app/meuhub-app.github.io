@@ -31,3 +31,6 @@
 - **O app pede armazenamento protegido ao abrir.** O navegador decide; o resultado aparece em Configurações.
 - **O `npm audit` aponta 4 alertas moderados no Workbox**, que só roda no build. No que vai para o app são zero. Não usar `npm audit fix --force`: ele instala uma versão incompatível.
 - **O navegador embutido do Claude não aceita service worker.** Testar instalação e uso offline no Edge ou no Chrome.
+- **O backup leva tarefas, lixeira, registros mínimos, tema e cor.** Ficam de fora o que é só do aparelho (data do último backup, menu recolhido) e o rascunho de tarefa ainda não salva.
+- **O arquivo de backup não tem senha**, e a tela avisa isso.
+- **O lembrete conta desde a primeira tarefa** e pode ser adiado por um dia.

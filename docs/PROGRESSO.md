@@ -1,6 +1,6 @@
 # Progresso
 
-**Fase atual:** 1 (Base) · **Último passo concluído:** 7 · **Atualizado em:** 22/12/2026
+**Fase atual:** 1 (Base) · **Último passo concluído:** 8 · **Atualizado em:** 22/12/2026
 
 ## Fase 1
 - [x] 1. Projeto e documentos
@@ -10,7 +10,7 @@
 - [x] 5. Tarefa mínima com salvamento automático (falta o usuário testar no celular)
 - [x] 6. Lixeira e desfazer
 - [x] 7. App instalável, offline, aviso "Atualizar" e espaço usado (falta o usuário instalar no celular)
-- [ ] 8. Exportar backup e lembrete
+- [x] 8. Exportar backup e lembrete
 - [ ] 9. Importar backup (mesclar, substituir, voltar atrás)
 - [ ] 10. Revisão final
 
@@ -18,7 +18,7 @@
 - Qual é o celular (Android ou iPhone) e o navegador do PC. O app cobre os dois, mas a orientação de instalar muda.
 
 ## Para o próximo passo
-- **Passo 8:** incluir no backup o tema e a cor, que ficam no localStorage.
+- **Fase 6:** o lembrete de backup passa de semanal para mensal quando a sincronização funcionar.
 - **Fase 2:** ao criar projetos, excluir o item pai leva os filhos (`deletedWith`); hoje nada tem filhos.
 - **Fase 2:** com 5.000 tarefas, cada letra digitada leva até 49 ms no PC. Medir no celular.
 

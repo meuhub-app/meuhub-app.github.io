@@ -9,5 +9,6 @@
 - Excluir com "Desfazer" e Lixeira de 30 dias.
 - App instalável, que abre e funciona sem internet, com aviso "Atualizar" quando há versão nova.
 - Configurações mostra o espaço usado e se os dados estão protegidos.
+- Exportar backup em um arquivo `.zip` e lembrete semanal.
 - Botão "+" e tela Mais no celular.
 - Letra Atkinson Hyperlegible Next e ícone do lápis.

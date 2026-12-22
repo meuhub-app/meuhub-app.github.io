@@ -17,6 +17,7 @@ const router = createHashRouter([
       ...modules.flatMap((module) => module.routes),
       { path: '/mais', element: <MorePage /> },
       { path: '/lixeira', lazy: () => import('./TrashPage.tsx') },
+      { path: '/backup', lazy: () => import('./BackupPage.tsx') },
       { path: '/configuracoes', element: <SettingsPage /> },
       { path: '*', element: <Navigate to={modules[0].path} replace /> },
     ],

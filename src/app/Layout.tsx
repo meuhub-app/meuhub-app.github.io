@@ -2,6 +2,7 @@ import { Ellipsis, PanelLeft, Plus, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { readPreference, savePreference } from '../shared/preference.ts'
+import { BackupNotice } from './BackupNotice.tsx'
 import { appLinks } from './links.ts'
 import { modules } from './modules.ts'
 import { UpdateNotice } from './UpdateNotice.tsx'
@@ -56,6 +57,7 @@ export function Layout() {
       <main className="min-w-0 flex-1 px-5 pt-8 pb-28 md:px-10 md:pb-10">
         <div className="max-w-2xl">
           <UpdateNotice />
+          <BackupNotice />
           <Outlet />
         </div>
       </main>

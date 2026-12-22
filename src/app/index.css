@@ -22,6 +22,10 @@
   --color-danger: light-dark(#b3261e, #ffaba1);
   --color-danger-soft: light-dark(#ffe3df, #45232a);
 
+  --color-code-text: light-dark(#0b6d4c, #72e0b7);
+  --color-code-number: light-dark(#8a4b00, #ffc56b);
+  --color-code-keyword: light-dark(#6a3fd6, #c3b0ff);
+
   /* Cores vivas, iguais nos dois temas. O que vai em cima delas é sempre on-bright. */
   --color-on-bright: #1a1d2e;
   --color-done: #2cc592;

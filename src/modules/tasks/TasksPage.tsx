@@ -9,7 +9,7 @@ import { TaskDialog } from './TaskDialog.tsx'
 import { TaskList } from './TaskList.tsx'
 import { TaskRow } from './TaskRow.tsx'
 import { listTasks } from './tasks.ts'
-import type { AddOption } from '../../shared/module.ts'
+import type { AppModule } from '../../shared/module.ts'
 import { DRAFT, NewTask } from './NewTask.tsx'
 import { RECEIVED } from './received.ts'
 import { useOpenTask } from './useOpenTask.ts'
@@ -20,7 +20,7 @@ import { countOpen, filterTasks, views, type ViewId } from './views.ts'
 export function Component() {
   const tasks = useLiveQuery(listTasks)
   const adding = useMatch('/tarefas/nova')
-  const adds = useOutletContext<AddOption[]>()
+  const adds = useOutletContext<AppModule[]>().flatMap(({ adds: options = [] }) => options)
   const lists = useLiveQuery(listLists)
   const { save, error, undoBar, toggle, trash } = useTaskActions()
   const today = useToday()
@@ -59,7 +59,7 @@ export function Component() {
       {adding && adds.length > 1 && (
         <nav aria-label="Adicionar outra coisa" className="tabs mt-3">
           {adds.map(({ label, path }) => (
-            <Link key={path} to={path} replace aria-current={path === '/tarefas/nova' ? 'page' : undefined} className="tab bg-raised">
+            <Link key={path} to={path} replace aria-current={path === '/tarefas/nova' ? 'page' : undefined} className={`tab ${path === '/tarefas/nova' ? '' : 'bg-raised'}`}>
               {label}
             </Link>
           ))}
@@ -74,6 +74,7 @@ export function Component() {
         <NewTask
           lists={lists}
           today={today}
+          others={adds.filter(({ path }) => path !== '/tarefas/nova')}
           draft={params.has('recebido') ? RECEIVED : DRAFT}
           defaults={{ dueDate: view === 'hoje' ? today : null, listId: list?.id ?? null }}
           save={save}

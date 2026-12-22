@@ -36,7 +36,10 @@ export interface AppModule {
 export interface AddOption {
   label: string
   path: string
+  /** Se a frase digitada em Adicionar é deste tipo, os campos que o app entendeu. A pessoa confere antes de salvar. */
+  understand?: (text: string, today: string) => Understood | Promise<Understood>
 }
+type Understood = Record<string, unknown> | null
 
 export interface CalendarItem {
   id: string

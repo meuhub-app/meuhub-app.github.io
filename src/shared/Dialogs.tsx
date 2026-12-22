@@ -6,6 +6,7 @@ import { backgrounds, colorNames, colorOf, type Color } from './colors.ts'
 import { db, type Item } from './db/db.ts'
 import { createItem, updateItem, useItems, type Fields, type Kind } from './db/items.ts'
 import { kinds } from './db/kinds.ts'
+import { Favorite } from './Favorite.tsx'
 import { formatMoney, formatNumber, parseMoney, parseNumber } from './money.ts'
 import { Parts } from './Parts.tsx'
 import { readStored, savePreference } from './preference.ts'
@@ -79,7 +80,10 @@ export function Dialogs({ forms }: { forms: Forms }) {
         {error}
       </p>
       {creating && <ItemForm key={kind} form={creating} kind={kind as Kind} initial={state?.initial} onClosed={close} />}
-      {editing && <ItemForm key={id} form={editing} kind={item!.kind} item={item} onClosed={close} onTrash={() => trash(item!.id, 'Foi para a lixeira')} />}
+      {editing && <ItemForm key={id} form={editing} kind={item!.kind} item={item} onClosed={close} onTrash={async () => {
+            const inside = await db.items.where('parentId').equals(id!).filter(({ deletedAt }) => !deletedAt).count()
+            trash(id!, inside > 0 ? 'Foi para a lixeira, com o que tinha dentro' : 'Foi para a lixeira')
+          }} />}
       {undoBar}
     </>
   )
@@ -173,7 +177,10 @@ function ItemForm({ form, kind, item, initial, onClosed, onTrash }: ItemFormProp
       <form onSubmit={submit} className="flex min-h-0 flex-col">
         <div className={`on-bright p-5 pt-6 md:px-7 ${backgrounds[color]}`}>
           {!item && <p className="mb-3 text-xl font-extrabold tracking-[-0.03em]">{form.create}</p>}
-          {input(first, true)}
+          <div className="flex items-end gap-2">
+            <div className="min-w-0 flex-1">{input(first, true)}</div>
+            {item && <Favorite on={item.favorite} onChange={(favorite) => save(updateItem(item.id, { favorite }))} />}
+          </div>
         </div>
         <div className="grid min-h-0 grid-cols-2 gap-x-3 gap-y-5 overflow-y-auto p-5 md:p-7">
           {others.map((field) => (

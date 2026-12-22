@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 
 export type Save = (action: Promise<unknown>) => Promise<boolean>
 
@@ -6,7 +6,7 @@ export type Save = (action: Promise<unknown>) => Promise<boolean>
 export function useSave(): [save: Save, error: string] {
   const [error, setError] = useState('')
 
-  async function save(action: Promise<unknown>) {
+  const save = useCallback(async (action: Promise<unknown>) => {
     try {
       await action
       setError('')
@@ -15,7 +15,7 @@ export function useSave(): [save: Save, error: string] {
       setError(saveErrorMessage(reason))
       return false
     }
-  }
+  }, [])
 
   return [save, error]
 }

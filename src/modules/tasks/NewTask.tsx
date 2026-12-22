@@ -1,8 +1,10 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router'
 import type { List, Task } from '../../shared/db/db.ts'
 import { formatDay } from '../../shared/dates.ts'
 import { Field } from '../../shared/Field.tsx'
 import { readStored, savePreference } from '../../shared/preference.ts'
+import type { AddOption } from '../../shared/module.ts'
 import type { Save } from '../../shared/useSave.ts'
 import { ListOptions, PriorityOptions } from './options.tsx'
 import { parsePhrase, type PhraseFields } from '../../shared/phrase.ts'
@@ -20,16 +22,30 @@ interface NewTaskProps {
   defaults: { dueDate: string | null; listId: string | null }
   /** Onde o rascunho fica guardado. O que vem de outro app não apaga o que a pessoa já estava escrevendo. */
   draft: string
+  /** O que os outros módulos criam: a frase pode ser de um deles. */
+  others: AddOption[]
   save: Save
   onClose: (created?: Task) => void
 }
 
-export function NewTask({ lists, today, defaults, draft, save, onClose }: NewTaskProps) {
+export function NewTask({ lists, today, defaults, draft, others, save, onClose }: NewTaskProps) {
   const input = useRef<HTMLInputElement>(null)
   // Tudo fica guardado a cada mudança, para não se perder se o app fechar.
   const [phrase, setPhrase] = useState(() => readStored(draft) ?? '')
   const [edits, setEdits] = useState(() => readEdits(draft))
   const [empty, setEmpty] = useState(false)
+  const [match, setMatch] = useState<Match | null>(null)
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    let current = true
+    findMatch(phrase, today, others).then((found) => current && setMatch(found))
+    return () => {
+      current = false
+    }
+    // `others` é uma lista nova a cada tela, com o mesmo conteúdo.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [phrase, today])
 
   const understood = parsePhrase(phrase, today)
   const fields = { ...understood, dueDate: understood.dueDate ?? defaults.dueDate, listId: defaults.listId, ...edits }
@@ -53,8 +69,21 @@ export function NewTask({ lists, today, defaults, draft, save, onClose }: NewTas
     onClose(created)
   }
 
+  /** Abre o formulário do outro módulo já preenchido, para conferir e salvar. */
+  function follow({ option, initial }: Match) {
+    type('')
+    navigate(option.path, { replace: true, state: { initial } })
+  }
+
   async function submit(event: FormEvent) {
     event.preventDefault()
+    // Procura de novo: quem digita rápido e aperta Enter chega antes da resposta.
+    const found = await findMatch(phrase, today, others)
+    if (found) return follow(found)
+    await saveTask()
+  }
+
+  async function saveTask() {
     if (!phrase.trim()) {
       setEmpty(true)
       input.current?.focus()
@@ -90,7 +119,18 @@ export function NewTask({ lists, today, defaults, draft, save, onClose }: NewTas
       <p id="new-task-error" role="alert" className="font-semibold text-danger not-empty:mt-1.5">
         {empty && 'Escreva um título para salvar.'}
       </p>
-      {phrase.trim() && (
+      {match && (
+        <div className="mt-5 flex flex-wrap items-center gap-2 rounded-2xl bg-soft p-4">
+          <p className="w-full font-semibold">Parece ser: {match.option.label.toLowerCase()}.</p>
+          <button type="submit" className="button button-primary">
+            Conferir e salvar
+          </button>
+          <button type="button" onClick={saveTask} className="button bg-surface">
+            Salvar como tarefa
+          </button>
+        </div>
+      )}
+      {phrase.trim() && !match && (
         <fieldset className="mt-6">
           <legend className="heading float-left pb-3">O app entendeu assim</legend>
           <div className="clear-both grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-x-3 gap-y-4">
@@ -190,15 +230,31 @@ export function NewTask({ lists, today, defaults, draft, save, onClose }: NewTas
         </fieldset>
       )}
       <div className="mt-5 flex gap-2">
-        <button type="submit" className="button button-primary">
-          Adicionar
-        </button>
+        {!match && (
+          <button type="submit" className="button button-primary">
+            Adicionar
+          </button>
+        )}
         <button type="button" onClick={() => close()} className="button">
           Cancelar
         </button>
       </div>
     </form>
   )
+}
+
+interface Match {
+  option: AddOption
+  initial: object
+}
+
+async function findMatch(phrase: string, today: string, options: AddOption[]): Promise<Match | null> {
+  if (!phrase.trim()) return null
+  for (const option of options) {
+    const initial = await option.understand?.(phrase, today)
+    if (initial) return { option, initial }
+  }
+  return null
 }
 
 function readEdits(draft: string): Edits {

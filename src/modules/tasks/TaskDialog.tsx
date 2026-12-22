@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { getDay, parseISO } from 'date-fns'
 import { dayOf } from '../../shared/dates.ts'
 import { db, type List, type Repeat, type Task } from '../../shared/db/db.ts'
+import { Favorite } from '../../shared/Favorite.tsx'
 import { Field } from '../../shared/Field.tsx'
 import { Parts } from '../../shared/Parts.tsx'
 import { Share } from '../../shared/Share.tsx'
@@ -94,30 +95,33 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
       }}
       onMouseDown={(event) => event.target === event.currentTarget && close()}
     >
-      <div className={`on-bright p-5 pt-6 md:px-7 ${taskColor({ ...task, listId: listId || null })}`}>
-        <Field label="Título">
-          {(id) => (
-            <textarea
-              id={id}
-              rows={1}
-              // No celular, abrir o teclado já de cara esconderia os outros campos.
-              autoFocus={matchMedia('(pointer: fine)').matches}
-              value={title}
-              onChange={(event) => {
-                const text = event.target.value.replaceAll('\n', ' ')
-                setTitle(text)
-                // Título vazio não vale: se ficar assim, volta o que estava antes de editar.
-                change({ title: text.trim() ? text : original })
-              }}
-              onKeyDown={(event) => {
-                if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
-                event.preventDefault()
-                close()
-              }}
-              className="field field-title field-sizing-content max-h-[30dvh] resize-none bg-transparent text-2xl font-extrabold tracking-[-0.035em]"
-            />
-          )}
-        </Field>
+      <div className={`on-bright flex items-end gap-2 p-5 pt-6 md:px-7 ${taskColor({ ...task, listId: listId || null })}`}>
+        <div className="min-w-0 flex-1">
+          <Field label="Título">
+            {(id) => (
+              <textarea
+                id={id}
+                rows={1}
+                // No celular, abrir o teclado já de cara esconderia os outros campos.
+                autoFocus={matchMedia('(pointer: fine)').matches}
+                value={title}
+                onChange={(event) => {
+                  const text = event.target.value.replaceAll('\n', ' ')
+                  setTitle(text)
+                  // Título vazio não vale: se ficar assim, volta o que estava antes de editar.
+                  change({ title: text.trim() ? text : original })
+                }}
+                onKeyDown={(event) => {
+                  if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+                  event.preventDefault()
+                  close()
+                }}
+                className="field field-title field-sizing-content max-h-[30dvh] resize-none bg-transparent text-2xl font-extrabold tracking-[-0.035em]"
+              />
+            )}
+          </Field>
+        </div>
+        <Favorite on={task.favorite} onChange={(favorite) => change({ favorite })} />
       </div>
       <div className="grid min-h-0 gap-6 overflow-y-auto p-5 md:p-7">
         <Field label="Descrição">

@@ -74,3 +74,9 @@ Escolhido pelo usuário em 22/12/2026, entre três desenhos feitos a partir das 
 - **A extensão só pede a permissão do menu do botão direito** e só aparece no WhatsApp Web e no Teams.
 - **Teams tem botão de copiar**, e não de abrir a conversa: o Teams novo ignora o texto que vem pronto no link.
 - **Desligar módulo, ordem e tamanho dos cartões do Início ficam em cada aparelho**, fora do backup, como o tema.
+- **Notas são texto comum com sinais simples (Markdown)**, com botões que escrevem os sinais. Um editor visual exigiria uma biblioteca grande. A tela "Ver" monta elementos do React, nunca HTML: nada digitado ou importado é executado.
+- **Só endereços `http` e `https` viram link.**
+- **Os links `[[nome]]` mudam quando a pessoa termina de editar o título**, e não a cada letra. Se outra nota ainda tem o nome antigo, os links continuam com ela.
+- **Fotos são reduzidas para até 1600 px (WebP)** e o áudio é gravado em 32 kbps, com até 30 minutos, para caber no aparelho e no backup.
+- **Nota aberta e deixada em branco some sozinha** depois de 10 minutos.
+- **A frase do botão "+" pode ser de outro módulo.** O app avisa o que entendeu e abre o formulário preenchido; nada é salvo sem a pessoa confirmar.

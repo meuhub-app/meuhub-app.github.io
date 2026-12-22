@@ -1,5 +1,14 @@
 # Mudanças
 
+## Pacote 2: notas (22/12/2026)
+- Notas com títulos, listas, caixas de marcar, tabelas e código colorido, salvas enquanto você escreve.
+- Pastas, etiquetas, favoritos e modelos: resumo de aula, reunião de grupo e ideia de jogo.
+- Links entre notas com `[[nome]]`. Renomear uma nota atualiza os links, e cada nota mostra quem aponta para ela.
+- Diário com uma página por dia e "neste dia, em outros anos".
+- Anexos: fotos (diminuídas para não encher o aparelho), desenho à mão e áudio.
+- Escrever `nota: ideia para o jogo` no botão "+" cria uma nota.
+- Estrela de favorito nas tarefas.
+
 ## Pacote 1: WhatsApp, Teams e pets (22/12/2026)
 - Imagens novas, desenhadas para o app: capas coloridas nas telas, tela Mais ilustrada e uma paisagem no Início que muda com a hora do dia.
 - Pets: gato, cachorro, capivara e dragão. Crescem com tarefas concluídas, ficam na paisagem do Início, e o adulto libera o próximo.

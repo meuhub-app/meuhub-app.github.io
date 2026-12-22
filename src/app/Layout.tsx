@@ -87,7 +87,7 @@ export function Layout() {
           <BackupNotice />
         </div>
         {/* As telas de adicionar mostram também o que os outros módulos criam. */}
-        <Outlet context={active.flatMap(({ adds = [] }) => adds)} />
+        <Outlet context={active} />
       </main>
 
       <nav

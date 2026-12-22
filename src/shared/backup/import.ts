@@ -36,7 +36,7 @@ const dataSchema = z.strictObject({
       repeat: z
         .strictObject({
           unit: z.enum(['day', 'week', 'month', 'year']),
-          every: z.int().positive(),
+          every: z.int().min(1).max(999),
           weekdays: z.array(z.int().min(0).max(6)),
           anchor: day,
         })

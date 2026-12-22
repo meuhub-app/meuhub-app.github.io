@@ -1,10 +1,14 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Trash2 } from 'lucide-react'
+import { Plus, Trash2, X } from 'lucide-react'
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
-import { db, type Task } from '../../shared/db/db.ts'
+import { getDay, parseISO } from 'date-fns'
+import { dayOf } from '../../shared/dates.ts'
+import { db, type List, type Repeat, type Subtask, type Task } from '../../shared/db/db.ts'
 import { useSave } from '../../shared/useSave.ts'
-import { updateTask, type TaskChanges } from './tasks.ts'
+import { listLists } from './lists.ts'
+import { MAX_EVERY, repeatText, shortWeekday } from './repeat.ts'
+import { moveRepeat, updateTask, type TaskChanges } from './tasks.ts'
 import { TASK_PARAM } from './useOpenTask.ts'
 
 export function TaskDialog({ onTrash }: { onTrash: (id: string) => void }) {
@@ -14,7 +18,8 @@ export function TaskDialog({ onTrash }: { onTrash: (id: string) => void }) {
   const id = params.get(TASK_PARAM)
   // Lê do banco, e não da lista: ela pode estar atrasada em relação ao que acabou de ser salvo.
   const task = useLiveQuery(async () => (id ? db.tasks.get(id) : undefined), [id])
-  if (!task || task.id !== id || task.deletedAt) return null
+  const lists = useLiveQuery(listLists)
+  if (!task || !lists || task.id !== id || task.deletedAt) return null
 
   function close() {
     if (state?.openedHere) return navigate(-1)
@@ -23,17 +28,18 @@ export function TaskDialog({ onTrash }: { onTrash: (id: string) => void }) {
     setParams(next, { replace: true })
   }
 
-  return <TaskForm key={task.id} task={task} onClosed={close} onTrash={() => onTrash(task.id)} />
+  return <TaskForm key={task.id} task={task} lists={lists} onClosed={close} onTrash={() => onTrash(task.id)} />
 }
 
 interface TaskFormProps {
   task: Task
+  lists: List[]
   onClosed: () => void
   onTrash: () => void
 }
 
 /** Salva a cada mudança: não existe botão "Salvar". */
-function TaskForm({ task, onClosed, onTrash }: TaskFormProps) {
+function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const lastSave = useRef(Promise.resolve(true))
   const [save, error] = useSave()
@@ -43,8 +49,10 @@ function TaskForm({ task, onClosed, onTrash }: TaskFormProps) {
   const [description, setDescription] = useState(task.description)
   const [dueDate, setDueDate] = useState(task.dueDate ?? '')
   const [dueTime, setDueTime] = useState(task.dueTime ?? '')
+  const [repeat, setRepeat] = useState(task.repeat)
   const [priority, setPriority] = useState(task.priority ?? '')
   const [tags, setTags] = useState(task.tags.join(' '))
+  const [listId, setListId] = useState(lists.some(({ id }) => id === task.listId) ? task.listId! : '')
 
   useLayoutEffect(() => {
     const element = dialog.current
@@ -112,6 +120,7 @@ function TaskForm({ task, onClosed, onTrash }: TaskFormProps) {
             />
           )}
         </Field>
+        <Subtasks initial={task.subtasks} onChange={(subtasks) => change({ subtasks })} />
         <div>
           <div className="grid grid-cols-[3fr_2fr] gap-3">
             <Field label="Prazo">
@@ -122,9 +131,11 @@ function TaskForm({ task, onClosed, onTrash }: TaskFormProps) {
                   max="9999-12-31"
                   value={dueDate}
                   onChange={(event) => {
-                    setDueDate(event.target.value)
-                    if (!event.target.value) setDueTime('')
-                    change({ dueDate: event.target.value || null })
+                    const day = event.target.value
+                    setDueDate(day)
+                    if (!day) setDueTime('')
+                    if (repeat) setRepeat(day ? moveRepeat(repeat, day) : null)
+                    change({ dueDate: day || null })
                   }}
                   className="field"
                 />
@@ -151,6 +162,17 @@ function TaskForm({ task, onClosed, onTrash }: TaskFormProps) {
             {dueDate ? 'A hora aparece na tarefa, mas o app ainda não toca alarme.' : 'Escolha um prazo para poder pôr a hora.'}
           </p>
         </div>
+        <RepeatFields
+          repeat={repeat}
+          dueDate={dueDate}
+          onChange={(next) => {
+            setRepeat(next)
+            // Repetir precisa de uma data para começar. Se já tem prazo, ele não muda.
+            if (!next || dueDate) return change({ repeat: next })
+            setDueDate(next.anchor)
+            change({ repeat: next, dueDate: next.anchor })
+          }}
+        />
         <Field label="Prioridade">
           {(id) => (
             <select
@@ -170,6 +192,28 @@ function TaskForm({ task, onClosed, onTrash }: TaskFormProps) {
             </select>
           )}
         </Field>
+        {lists.length > 0 && (
+          <Field label="Lista">
+            {(id) => (
+              <select
+                id={id}
+                value={listId}
+                onChange={(event) => {
+                  setListId(event.target.value)
+                  change({ listId: event.target.value || null })
+                }}
+                className="field"
+              >
+                <option value="">Sem lista</option>
+                {lists.map(({ id, name }) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            )}
+          </Field>
+        )}
         <Field label="Etiquetas" hint="Separe com espaço. Exemplo: escola química">
           {(id) => (
             <input
@@ -210,6 +254,159 @@ function TaskForm({ task, onClosed, onTrash }: TaskFormProps) {
         </div>
       </div>
     </dialog>
+  )
+}
+
+const unitNames = { day: 'dias', week: 'semanas', month: 'meses', year: 'anos' }
+
+interface RepeatFieldsProps {
+  repeat: Repeat | null
+  dueDate: string
+  onChange: (repeat: Repeat | null) => void
+}
+
+function RepeatFields({ repeat, dueDate, onChange }: RepeatFieldsProps) {
+  const [every, setEvery] = useState(String(repeat?.every ?? 1))
+  const anchor = dueDate || dayOf()
+
+  function chooseUnit(unit: Repeat['unit'] | '') {
+    const weekdays = unit === 'week' ? [getDay(parseISO(anchor))] : []
+    setEvery('1')
+    onChange(unit ? { unit, every: 1, weekdays, anchor } : null)
+  }
+
+  return (
+    <div>
+      <Field label="Repetir">
+        {(id) => (
+          <select
+            id={id}
+            value={repeat?.unit ?? ''}
+            onChange={(event) => chooseUnit(event.target.value as Repeat['unit'] | '')}
+            className="field"
+          >
+            <option value="">Não repetir</option>
+            <option value="day">Por dia</option>
+            <option value="week">Por semana</option>
+            <option value="month">Por mês</option>
+            <option value="year">Por ano</option>
+          </select>
+        )}
+      </Field>
+      {repeat && (
+        <div className="mt-3 grid gap-3">
+          <label className="flex items-center gap-2">
+            A cada
+            <input
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={MAX_EVERY}
+              value={every}
+              onChange={(event) => {
+                setEvery(event.target.value)
+                const amount = Number(event.target.value)
+                if (Number.isInteger(amount) && amount >= 1 && amount <= MAX_EVERY) onChange({ ...repeat, every: amount })
+              }}
+              onBlur={() => setEvery(String(repeat.every))}
+              className="field w-20 text-center"
+            />
+            {unitNames[repeat.unit]}
+          </label>
+          {repeat.unit === 'week' && (
+            <fieldset>
+              <legend className="sr-only">Dias da semana</legend>
+              <div className="grid grid-cols-7 gap-0.5">
+                {[0, 1, 2, 3, 4, 5, 6].map((day) => {
+                  const on = repeat.weekdays.includes(day)
+                  const weekdays = on ? repeat.weekdays.filter((other) => other !== day) : [...repeat.weekdays, day]
+                  return (
+                    <button
+                      key={day}
+                      type="button"
+                      aria-pressed={on}
+                      // Pelo menos um dia precisa ficar marcado.
+                      onClick={() => weekdays.length > 0 && onChange({ ...repeat, weekdays })}
+                      className="toggle"
+                    >
+                      {shortWeekday(day)}
+                    </button>
+                  )
+                })}
+              </div>
+            </fieldset>
+          )}
+          <p className="text-sm text-muted">{repeatText(repeat)}. Ao concluir, o app cria só a próxima.</p>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** A subtarefa nova já nasce como uma linha, para cada letra ser salva como nos outros campos. */
+function Subtasks({ initial, onChange }: { initial: Subtask[]; onChange: (subtasks: Subtask[]) => void }) {
+  const [parts, setParts] = useState(initial)
+  const [focused, setFocused] = useState('')
+
+  function update(next: Subtask[]) {
+    setParts(next)
+    onChange(next)
+  }
+
+  function add(position: number) {
+    const part = { id: crypto.randomUUID(), title: '', done: false }
+    setFocused(part.id)
+    setParts(parts.toSpliced(position, 0, part))
+  }
+
+  return (
+    <fieldset>
+      <legend className="font-semibold">Subtarefas</legend>
+      {parts.length > 0 && (
+        <ul className="mt-1.5 grid gap-1">
+          {parts.map((part, i) => (
+            <li key={part.id} className="flex items-center">
+              <label className="grid size-11 shrink-0 place-items-center">
+                <input
+                  type="checkbox"
+                  className="sheet-check"
+                  checked={part.done}
+                  onChange={() => update(parts.with(i, { ...part, done: !part.done }))}
+                  aria-label={`Concluir: ${part.title || 'subtarefa sem título'}`}
+                />
+              </label>
+              <input
+                value={part.title}
+                autoFocus={part.id === focused}
+                autoComplete="off"
+                enterKeyHint="next"
+                onChange={(event) => update(parts.with(i, { ...part, title: event.target.value }))}
+                onKeyDown={(event) => {
+                  if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+                  event.preventDefault()
+                  if (part.title.trim()) add(i + 1)
+                }}
+                aria-label={`Subtarefa ${i + 1}`}
+                className="field"
+              />
+              <button
+                type="button"
+                onClick={() => update(parts.toSpliced(i, 1))}
+                aria-label={`Tirar subtarefa: ${part.title || i + 1}`}
+                title="Tirar"
+                className="grid size-11 shrink-0 place-items-center text-muted hover:text-ink"
+              >
+                <X size={20} aria-hidden />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <button type="button" onClick={() => add(parts.length)} className="button button-quiet mt-1 -ml-3">
+        <Plus size={20} aria-hidden />
+        Adicionar subtarefa
+      </button>
+    </fieldset>
   )
 }
 

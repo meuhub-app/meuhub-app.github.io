@@ -6,6 +6,9 @@ export const tasksModule: AppModule = {
   name: 'Tarefas',
   icon: ListChecks,
   path: '/tarefas',
-  routes: [{ path: '/tarefas/nova?', lazy: () => import('./TasksPage.tsx') }],
+  routes: [
+    { path: '/tarefas/nova?', lazy: () => import('./TasksPage.tsx') },
+    { path: '/tarefas/listas', lazy: () => import('./ListsPage.tsx') },
+  ],
   add: { label: 'Adicionar tarefa', path: '/tarefas/nova' },
 }

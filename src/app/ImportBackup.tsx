@@ -54,7 +54,7 @@ export function ImportBackup() {
 
   async function replace({ data, preferences }: Backup) {
     const here = await readAllData()
-    if (here.tasks.length > 0) await downloadBackup()
+    if (here.tasks.length + here.lists.length > 0) await downloadBackup()
     await replaceWithBackup(data)
     if (preferences.theme) applyAppearance('theme', preferences.theme)
     if (preferences.accent) applyAppearance('accent', preferences.accent)
@@ -104,7 +104,7 @@ interface PreviewProps {
 function Preview({ backup, busy, onMerge, onReplace, onCancel }: PreviewProps) {
   const here = useLiveQuery(readAllData)
   if (!here) return null
-  const { added, addedToTrash, conflicts } = mergeData(here, backup.data)
+  const { added, addedToTrash, addedLists, conflicts } = mergeData(here, backup.data)
   const changed = conflicts.filter(({ winner }) => winner === 'backup').length
 
   return (
@@ -115,12 +115,13 @@ function Preview({ backup, busy, onMerge, onReplace, onCancel }: PreviewProps) {
       </p>
 
       <h3 className="mt-6 text-lg font-semibold">Mesclar</h3>
-      <p className="mt-1 text-muted">Junta os dois. As tarefas que só existem aqui ficam.</p>
+      <p className="mt-1 text-muted">Junta os dois. O que só existe aqui fica.</p>
       <ul className="mt-2 list-disc pl-5">
         {added > 0 && <li>{plural(added, 'tarefa nova entra', 'tarefas novas entram')}</li>}
         {addedToTrash > 0 && <li>{plural(addedToTrash, 'tarefa entra', 'tarefas entram')} na lixeira</li>}
-        {changed > 0 && <li>{plural(changed, 'tarefa daqui muda', 'tarefas daqui mudam')} para a versão do backup</li>}
-        {added + addedToTrash + changed === 0 && <li>Nenhuma tarefa daqui muda</li>}
+        {addedLists > 0 && <li>{plural(addedLists, 'lista nova entra', 'listas novas entram')}</li>}
+        {changed > 0 && <li>{plural(changed, 'item daqui muda', 'itens daqui mudam')} para a versão do backup</li>}
+        {added + addedToTrash + addedLists + changed === 0 && <li>Nada daqui muda</li>}
       </ul>
       {conflicts.length > 0 && <Conflicts conflicts={conflicts} />}
       <button type="button" disabled={busy} onClick={onMerge} className={primary}>
@@ -153,7 +154,7 @@ function Conflicts({ conflicts }: { conflicts: Conflict[] }) {
   return (
     <>
       <p className="mt-4">
-        {plural(conflicts.length, 'tarefa está diferente', 'tarefas estão diferentes')} aqui e no backup. Fica a mudança mais
+        {plural(conflicts.length, 'item está diferente', 'itens estão diferentes')} aqui e no backup. Fica a mudança mais
         recente:
       </p>
       <ul className="mt-2 border-t border-line">
@@ -161,6 +162,7 @@ function Conflicts({ conflicts }: { conflicts: Conflict[] }) {
           <li key={id} className="grid gap-1 border-b border-line py-2 wrap-anywhere">
             <ConflictSide label="Aqui" version={here} wins={winner === 'here'} />
             <ConflictSide label="No backup" version={backup} wins={winner === 'backup'} />
+            <Differences here={here} backup={backup} />
           </li>
         ))}
       </ul>
@@ -170,15 +172,50 @@ function Conflicts({ conflicts }: { conflicts: Conflict[] }) {
 }
 
 function ConflictSide({ label, version, wins }: { label: string; version: Conflict['here']; wins: boolean }) {
-  const { task, when } = version
-  const state = !task ? 'apagada de vez' : task.deletedAt ? 'na lixeira' : task.status === 'done' ? 'concluída' : 'a fazer'
+  const { task, list, when } = version
+  const item = task ?? list
+  const name = task?.title ?? list?.name
+  const state = !item
+    ? 'apagada de vez'
+    : item.deletedAt
+      ? 'na lixeira'
+      : list
+        ? 'lista'
+        : task?.status === 'done'
+          ? 'concluída'
+          : 'a fazer'
   return (
     <p className={wins ? 'font-semibold' : 'text-muted'}>
-      {label}: {task && `“${task.title}”, `}
+      {label}: {name && `“${name}”, `}
       {state}, {shortTime.format(new Date(when))}
       {wins && ' (fica esta)'}
     </p>
   )
+}
+
+const fieldNames = {
+  title: 'título',
+  description: 'descrição',
+  dueDate: 'prazo',
+  dueTime: 'hora',
+  priority: 'prioridade',
+  tags: 'etiquetas',
+  listId: 'lista',
+  subtasks: 'subtarefas',
+  repeat: 'repetição',
+  priorityDay: 'prioridade do dia',
+}
+const andList = new Intl.ListFormat('pt-BR')
+
+/** Duas versões podem ter o mesmo título: diz em que campos elas diferem. */
+function Differences({ here, backup }: { here: Conflict['here']; backup: Conflict['here'] }) {
+  const [a, b] = [here.task, backup.task]
+  if (!a || !b) return null
+  const names = Object.entries(fieldNames).filter(
+    ([key]) => JSON.stringify(a[key as keyof typeof a]) !== JSON.stringify(b[key as keyof typeof b]),
+  )
+  if (names.length === 0) return null
+  return <p className="text-sm text-muted">Diferença: {andList.format(names.map(([, name]) => name))}</p>
 }
 
 const reasons = {
@@ -221,10 +258,13 @@ function Snapshots({ busy, onRestore }: { busy: boolean; onRestore: (id: number)
   )
 }
 
-function count({ tasks }: { tasks: { deletedAt: string | null }[] }) {
+function count({ tasks, lists = [] }: { tasks: { deletedAt: string | null }[]; lists?: { deletedAt: string | null }[] }) {
   const trashed = tasks.filter((task) => task.deletedAt).length
-  const total = plural(tasks.length - trashed, 'tarefa', 'tarefas')
-  return trashed ? `${total} e ${trashed} na lixeira` : total
+  const parts = [plural(tasks.length - trashed, 'tarefa', 'tarefas')]
+  const active = lists.filter((list) => !list.deletedAt).length
+  if (active) parts.push(plural(active, 'lista', 'listas'))
+  if (trashed) parts.push(`${trashed} na lixeira`)
+  return andList.format(parts)
 }
 
 function plural(amount: number, one: string, many: string) {

@@ -67,6 +67,12 @@
     @apply border-transparent;
     background: var(--soft);
   }
+  .toggle {
+    @apply min-h-11 rounded-lg border border-control text-sm;
+  }
+  .toggle[aria-pressed='true'] {
+    @apply border-transparent bg-fill font-semibold text-on-fill;
+  }
   /* Janela por cima da tela: ocupa a base no celular e o centro no PC. */
   .dialog {
     @apply m-auto max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-2xl border border-line bg-surface text-ink max-md:mb-0 max-md:max-w-none max-md:rounded-b-none;

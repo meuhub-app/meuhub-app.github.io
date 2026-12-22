@@ -1,16 +1,15 @@
-import { Flag, Trash2 } from 'lucide-react'
+import { Flag, ListChecks, Repeat2, Trash2 } from 'lucide-react'
 import { memo } from 'react'
 import type { Task } from '../../shared/db/db.ts'
 import { formatDay } from '../../shared/dates.ts'
-import type { Save } from '../../shared/useSave.ts'
-import { setTaskDone } from './tasks.ts'
+import { repeatText } from './repeat.ts'
 
 const priorities = { high: 'Alta', medium: 'Média', low: 'Baixa' }
 
 interface TaskRowProps {
   task: Task
   today: string
-  save: Save
+  onToggle: (id: string, done: boolean) => void
   onOpen: (id: string) => void
   onTrash: (id: string) => void
 }
@@ -21,7 +20,7 @@ export const TaskRow = memo(
   (old, next) => old.task.id === next.task.id && old.task.updatedAt === next.task.updatedAt && old.today === next.today,
 )
 
-function TaskRowContent({ task, today, save, onOpen, onTrash }: TaskRowProps) {
+function TaskRowContent({ task, today, onToggle, onOpen, onTrash }: TaskRowProps) {
   const done = task.status === 'done'
   const late = !done && task.dueDate !== null && task.dueDate < today
 
@@ -32,7 +31,7 @@ function TaskRowContent({ task, today, save, onOpen, onTrash }: TaskRowProps) {
           type="checkbox"
           className="sheet-check"
           checked={done}
-          onChange={() => save(setTaskDone(task.id, !done))}
+          onChange={() => onToggle(task.id, !done)}
           aria-label={`Concluir: ${task.title}`}
         />
       </label>
@@ -52,10 +51,23 @@ function TaskRowContent({ task, today, save, onOpen, onTrash }: TaskRowProps) {
               {task.dueTime && `, ${task.dueTime}`}
             </span>
           )}
+          {task.repeat && (
+            <span className="inline-flex items-center gap-1">
+              <Repeat2 size={14} aria-hidden />
+              {repeatText(task.repeat)}
+            </span>
+          )}
           {task.priority && (
             <span className="inline-flex items-center gap-1">
               <Flag size={14} aria-hidden fill={task.priority === 'high' ? 'currentColor' : 'none'} />
               <span className="sr-only">Prioridade</span> {priorities[task.priority]}
+            </span>
+          )}
+          {task.subtasks.length > 0 && (
+            <span className="inline-flex items-center gap-1">
+              <ListChecks size={14} aria-hidden />
+              {task.subtasks.filter((part) => part.done).length} de {task.subtasks.length}
+              <span className="sr-only">subtarefas</span>
             </span>
           )}
           {task.tags.map((tag) => (

@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto'
-import { beforeEach, expect, test, vi } from 'vitest'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { db, taskDefaults } from '../../shared/db/db.ts'
 import { moveToTrash } from '../../shared/db/trash.ts'
 import { createTask, listTasks, setTaskDone, updateTask } from './tasks.ts'
@@ -115,4 +115,108 @@ test('etiquetas ficam sem #, sem espaço e sem repetição', async () => {
   const [{ id }] = await listTasks()
   await updateTask(id, { tags: ['#escola', ' Escola ', 'química, prova', ''] })
   expect((await db.tasks.get(id))?.tags).toEqual(['escola', 'química', 'prova'])
+})
+
+test('subtarefa sem título não é gravada', async () => {
+  await createTask('Trabalho')
+  const [{ id }] = await listTasks()
+  const part = { id: crypto.randomUUID(), title: ' Capa ', done: false }
+  await updateTask(id, { subtasks: [part, { id: crypto.randomUUID(), title: '  ', done: false }] })
+  expect((await db.tasks.get(id))?.subtasks).toEqual([{ ...part, title: 'Capa' }])
+})
+
+test('concluir conclui também as subtarefas abertas, e desfazer devolve cada uma como estava', async () => {
+  await createTask('Trabalho')
+  const [{ id }] = await listTasks()
+  const subtasks = ['Capa', 'Texto', 'Fotos'].map((title, i) => ({ id: crypto.randomUUID(), title, done: i === 0 }))
+  await updateTask(id, { subtasks })
+  const result = await setTaskDone(id, true)
+  expect((await db.tasks.get(id))?.subtasks.every((part) => part.done)).toBe(true)
+  expect(result?.text).toBe('Tarefa e 2 subtarefas concluídas')
+  await result?.undo()
+  expect(await db.tasks.get(id)).toMatchObject({ status: 'todo', completedAt: null, subtasks })
+})
+
+test('sem subtarefa aberta, concluir não precisa de aviso', async () => {
+  await createTask('Simples')
+  const [{ id }] = await listTasks()
+  expect(await setTaskDone(id, true)).toBeUndefined()
+})
+
+describe('tarefa que se repete', () => {
+  const day = (date: string) => new Date(`${date}T12:00:00`).toISOString()
+  const all = async () => (await db.tasks.toArray()).toSorted((a, b) => a.dueDate!.localeCompare(b.dueDate!))
+
+  async function createDaily(dueDate: string) {
+    at(day(dueDate))
+    await createTask('Tomar remédio')
+    const [{ id }] = await listTasks()
+    await updateTask(id, { dueDate, tags: ['casa'], subtasks: [{ id: crypto.randomUUID(), title: 'Água', done: true }] })
+    await updateTask(id, { repeat: { unit: 'day', every: 1, weekdays: [], anchor: dueDate } })
+    return id
+  }
+
+  test('concluir cria só a próxima, com os mesmos dados e as subtarefas desmarcadas', async () => {
+    const id = await createDaily('2027-03-09')
+    const result = await setTaskDone(id, true)
+    const [first, second, ...others] = await all()
+    expect(others).toEqual([])
+    expect(first).toMatchObject({ id, status: 'done', seriesId: id })
+    expect(second).toMatchObject({ title: 'Tomar remédio', status: 'todo', dueDate: '2027-03-10', tags: ['casa'], seriesId: id })
+    expect(second.subtasks).toMatchObject([{ title: 'Água', done: false }])
+    expect(result?.text).toBe('Concluída. A próxima é amanhã.')
+  })
+
+  test('atrasada 3 dias volta uma vez só, amanhã', async () => {
+    const id = await createDaily('2027-03-06')
+    at(day('2027-03-09'))
+    await setTaskDone(id, true)
+    expect((await all()).map((task) => task.dueDate)).toEqual(['2027-03-06', '2027-03-10'])
+  })
+
+  test('desfazer ou desmarcar tira a próxima; concluir de novo não duplica', async () => {
+    const id = await createDaily('2027-03-09')
+    const result = await setTaskDone(id, true)
+    await result?.undo()
+    expect(await all()).toMatchObject([{ id, status: 'todo', subtasks: [{ done: true }] }])
+    await setTaskDone(id, true)
+    await setTaskDone(id, false)
+    expect(await all()).toHaveLength(1)
+    await setTaskDone(id, true)
+    expect(await all()).toHaveLength(2)
+    expect(await db.tombstones.count()).toBe(0)
+  })
+
+  test('se a próxima já foi mudada, desmarcar não a apaga, e concluir de novo não cria outra', async () => {
+    const id = await createDaily('2027-03-09')
+    await setTaskDone(id, true)
+    const [, next] = await all()
+    at('2027-03-09T18:00:00.000Z')
+    await updateTask(next.id, { title: 'Tomar remédio novo' })
+    await setTaskDone(id, false)
+    await setTaskDone(id, true)
+    expect((await all()).map((task) => task.title)).toEqual(['Tomar remédio', 'Tomar remédio novo'])
+  })
+
+  test('dois aparelhos que concluem a mesma tarefa criam a próxima com o mesmo id', async () => {
+    const id = await createDaily('2027-03-09')
+    const before = await db.tasks.get(id)
+    await setTaskDone(id, true)
+    const [, here] = await all()
+    await db.tasks.clear()
+    await db.tasks.add(before!)
+    at('2027-03-09T20:00:00.000Z')
+    await setTaskDone(id, true)
+    const [, there] = await all()
+    expect(there.id).toBe(here.id)
+  })
+
+  test('mudar o prazo muda o ritmo; tirar o prazo para a repetição', async () => {
+    const id = await createDaily('2027-03-09') // terça-feira
+    await updateTask(id, { repeat: { unit: 'week', every: 1, weekdays: [2], anchor: '2027-03-09' } })
+    await updateTask(id, { dueDate: '2027-03-11' })
+    expect((await db.tasks.get(id))?.repeat).toMatchObject({ weekdays: [4], anchor: '2027-03-11' })
+    await updateTask(id, { dueDate: null })
+    expect((await db.tasks.get(id))?.repeat).toBeNull()
+  })
 })

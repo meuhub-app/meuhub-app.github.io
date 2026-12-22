@@ -1,4 +1,7 @@
-import { db, newTask, type Task } from '../../shared/db/db.ts'
+import { getDay, parseISO } from 'date-fns'
+import { db, newTask, type Repeat, type Task } from '../../shared/db/db.ts'
+import { dayOf, formatDay } from '../../shared/dates.ts'
+import { nextOccurrence } from './repeat.ts'
 
 export function listTasks() {
   return db.tasks
@@ -12,14 +15,33 @@ export async function createTask(title: string) {
   await db.tasks.add(newTask(validTitle(title)))
 }
 
-export type TaskChanges = Partial<Pick<Task, 'title' | 'description' | 'dueDate' | 'dueTime' | 'priority' | 'tags'>>
+export interface Undoable {
+  text: string
+  undo: () => Promise<unknown>
+}
+
+export type TaskChanges = Partial<Pick<Task, 'title' | 'description' | 'dueDate' | 'dueTime' | 'priority' | 'tags' | 'listId' | 'subtasks' | 'repeat'>>
 
 export async function updateTask(id: string, changes: TaskChanges) {
   const clean = { ...changes }
   if (clean.title !== undefined) clean.title = validTitle(clean.title)
-  if (clean.dueDate === null) clean.dueTime = null
+  if (clean.dueDate === null) Object.assign(clean, { dueTime: null, repeat: null })
+  if (clean.dueDate && clean.repeat === undefined) {
+    const task = await db.tasks.get(id)
+    if (task?.repeat) clean.repeat = moveRepeat(task.repeat, clean.dueDate)
+  }
   if (clean.tags) clean.tags = cleanTags(clean.tags)
+  if (clean.subtasks) {
+    clean.subtasks = clean.subtasks.map((part) => ({ ...part, title: part.title.trim() })).filter((part) => part.title)
+  }
   await change(id, clean)
+}
+
+/** O prazo novo dá o ritmo. Quem repetia só no dia da semana do prazo acompanha a mudança. */
+export function moveRepeat(repeat: Repeat, dueDate: string): Repeat {
+  const [only, ...others] = repeat.weekdays
+  const follows = others.length === 0 && only === getDay(parseISO(repeat.anchor))
+  return { ...repeat, anchor: dueDate, weekdays: follows ? [getDay(parseISO(dueDate))] : repeat.weekdays }
 }
 
 /** Etiqueta é uma palavra só, sem #. Maiúsculas não criam outra etiqueta. */
@@ -28,8 +50,65 @@ function cleanTags(tags: string[]) {
   return [...new Map(words.toReversed().map((word) => [word.toLocaleLowerCase('pt-BR'), word])).values()].toReversed()
 }
 
-export async function setTaskDone(id: string, done: boolean) {
-  await change(id, done ? { status: 'done', completedAt: new Date().toISOString() } : { status: 'todo', completedAt: null })
+/** Quando concluir muda mais do que a própria tarefa, devolve o aviso e como desfazer. */
+export async function setTaskDone(id: string, done: boolean): Promise<Undoable | undefined> {
+  if (!done) return reopen(id)
+  const before = await db.tasks.get(id)
+  if (!before) throw new Error('Tarefa não encontrada')
+  if (before.status === 'done') return
+  const now = new Date().toISOString()
+  const today = dayOf(now)
+  const { subtasks, repeat } = before
+  const open = subtasks.filter((part) => !part.done).length
+  const seriesId = repeat ? (before.seriesId ?? id) : before.seriesId
+  // Calculada antes: a transação não pode esperar outra coisa que não seja o banco.
+  const next = repeat && { ...(await nextOccurrence(before, repeat, today)), createdAt: now, updatedAt: now }
+
+  await db.transaction('rw', db.tasks, db.tombstones, async () => {
+    await change(id, {
+      status: 'done',
+      completedAt: now,
+      seriesId,
+      ...(open && { subtasks: subtasks.map((part) => ({ ...part, done: true })) }),
+    })
+    if (!next || (await openInSeries(next.seriesId!)).length > 0) return
+    await db.tasks.put(next)
+    await db.tombstones.delete(next.id)
+  })
+
+  if (!next && !open) return
+  return {
+    text: next
+      ? `Concluída. A próxima é ${formatDay(next.dueDate!, today)}.`
+      : open === 1
+        ? 'Tarefa e 1 subtarefa concluídas'
+        : `Tarefa e ${open} subtarefas concluídas`,
+    undo: () => reopen(id, { subtasks }),
+  }
+}
+
+function openInSeries(seriesId: string) {
+  return db.tasks
+    .where('seriesId')
+    .equals(seriesId)
+    .filter((task) => task.status === 'todo' && !task.deletedAt)
+    .toArray()
+}
+
+/** Tira também a próxima cópia que a conclusão criou, se ninguém mexeu nela. */
+async function reopen(id: string, changes: Partial<Task> = {}): Promise<undefined> {
+  await db.transaction('rw', db.tasks, db.tombstones, async () => {
+    const task = await db.tasks.get(id)
+    if (task?.seriesId) {
+      const created = (await openInSeries(task.seriesId)).filter(
+        (next) => next.createdAt === task.completedAt && next.updatedAt === next.createdAt,
+      )
+      const deletedAt = new Date().toISOString()
+      await db.tasks.bulkDelete(created.map((next) => next.id))
+      await db.tombstones.bulkPut(created.map((next) => ({ id: next.id, deletedAt })))
+    }
+    await change(id, { status: 'todo', completedAt: null, ...changes })
+  })
 }
 
 async function change(id: string, changes: Partial<Task>) {

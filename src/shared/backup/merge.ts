@@ -18,6 +18,7 @@ export function mergeData(here: BackupData, backup: BackupData) {
   const conflicts: Conflict[] = []
   let added = 0
   let addedToTrash = 0
+  let addedLists = 0
 
   for (const incoming of versions(backup)) {
     const old = current.get(incoming.id)
@@ -28,6 +29,7 @@ export function mergeData(here: BackupData, backup: BackupData) {
       if (incoming.task.deletedAt) addedToTrash++
       else added++
     }
+    if (!old && incoming.list && !incoming.list.deletedAt) addedLists++
   }
   return {
     tasks: writes.flatMap(({ task }) => task ?? []),
@@ -36,6 +38,7 @@ export function mergeData(here: BackupData, backup: BackupData) {
     conflicts,
     added,
     addedToTrash,
+    addedLists,
   }
 }
 

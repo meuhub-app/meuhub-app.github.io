@@ -27,11 +27,11 @@ export function Component() {
       {items?.length === 0 && <p className="mt-8 border-t border-control pt-5 text-lg font-semibold">A lixeira está vazia</p>}
       {items && items.length > 0 && (
         <ul className="mt-5 border-t border-line">
-          {items.map(({ id, title, deletedAt }) => (
+          {items.map(({ id, kind, title, deletedAt }) => (
             <li key={id} className="flex min-h-16 items-center gap-3 border-b border-line py-2">
               <div className="min-w-0 flex-1">
                 <p className="wrap-anywhere">{title}</p>
-                <p className="text-sm text-muted">Será apagada {relativeDay.format(daysLeft(deletedAt!), 'day')}</p>
+                <p className="text-sm text-muted">{kind}. Será apagada {relativeDay.format(daysLeft(deletedAt), 'day')}</p>
               </div>
               <button
                 type="button"

@@ -3,6 +3,9 @@
 ## Fase 2a
 - Tarefas com descrição, prazo, hora, prioridade e etiquetas. Toque na tarefa para abrir.
 - Visões Hoje, Próximos, Atrasadas, Concluídas e Todas.
+- Listas e subtarefas. Concluir a tarefa conclui as subtarefas abertas, com "Desfazer".
+- Tarefas que se repetem por dia, semana, mês ou ano.
+- Importar backup diz em que campos duas versões da mesma tarefa diferem.
 
 ## Fase 1 (22/12/2026)
 - Base do projeto: React, TypeScript, Vite, Tailwind CSS e testes.

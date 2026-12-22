@@ -47,3 +47,5 @@
 - **Concluir uma tarefa conclui também as subtarefas abertas**, com "Desfazer".
 - **Clima fica para a 2c**, com os widgets: depende de internet e da cidade.
 - **date-fns faz as contas de data.** Já estava no SPEC.
+- **Repetição conta sempre a partir da data original (âncora)**, para o dia 31 voltar depois de um mês curto. Mudar o prazo na mão muda a âncora.
+- **A próxima cópia tem um id calculado da série e da data.** Se dois aparelhos concluírem a mesma tarefa, mesclar não duplica a próxima.

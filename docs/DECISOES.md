@@ -111,3 +111,4 @@ Escolhido pelo usuário em 22/12/2026, entre três desenhos feitos a partir das 
 - **O PIN fica embaralhado e só neste aparelho, fora do backup.** Esqueceu: depois de 5 minutos dá para tirar, sem apagar nada. É pouco tempo de propósito, porque o PIN só esconde; quem tem o aparelho na mão já consegue ler os dados de outro jeito.
 - **A cidade do estudo não é guardada:** é calculada das horas registradas, e nunca encolhe com o tempo.
 - **Os módulos são carregados antes da consulta dos avisos.** Esperar um `import` dentro da consulta ao vivo do banco faz ela parar de acompanhar mudanças.
+- **Trancar esconde o app, sem fechar a tela:** o que estava sendo digitado continua lá depois do PIN.

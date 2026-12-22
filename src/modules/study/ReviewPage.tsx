@@ -77,7 +77,7 @@ export function Component() {
   }
 
   const press = useEffectEvent((event: KeyboardEvent) => {
-    if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return
+    if (event.ctrlKey || event.altKey || event.metaKey || event.repeat || document.querySelector('dialog[open]')) return
     const choice = (Object.keys(answers) as Answer[])[Number(event.key) - 1]
     if (choice) answer(choice)
   })

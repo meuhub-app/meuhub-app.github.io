@@ -22,7 +22,7 @@
 
 **Não testado no Pacote 7:** arrastar os cartões do quadro com o mouse (mover pela lista do cartão foi testado, e o desfazer também), e baixar o arquivo de aniversários para um celular.
 
-**Não testado no Pacote 8a:** a notificação do sistema (o navegador do painel de testes bloqueia; o aviso dentro do app foi testado), o toque nela, enviar o backup para outro app, e trancar depois de 5 minutos fora.
+**Não testado no Pacote 8a:** a notificação do sistema (o navegador do painel de testes bloqueia; o aviso dentro do app foi testado), o toque nela, e enviar o backup para outro app. Trancar depois de 5 minutos fora foi testado simulando o relógio.
 
 **Conferido em 22/12/2026, em todas as telas (67):** 768 e 1440 px, e tema escuro em 1440 px, sem texto cortado, botão pequeno, contraste baixo nem erro no console. Com 5.000 tarefas, Início, Tarefas, Agenda e Busca abrem em menos de meio segundo neste PC.
 

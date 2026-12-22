@@ -1,10 +1,12 @@
 import { LockKeyhole } from 'lucide-react'
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { askReset, AWAY_LIMIT, cancelReset, checkPin, hasPin, removePin, resetTime } from './pin.ts'
 
-/** Tranca ao abrir e depois de cinco minutos fora. Trancado, nada do app fica na tela. */
+/** Tranca ao abrir e depois de cinco minutos fora. O app só fica escondido, para não perder o que estava sendo digitado. */
 export function LockGate({ children }: { children: ReactNode }) {
   const [locked, setLocked] = useState(hasPin)
+  // Trancado desde a abertura: nem monta o app.
+  const [started, setStarted] = useState(!locked)
   const left = useRef(0)
   useEffect(() => {
     function change() {
@@ -14,15 +16,35 @@ export function LockGate({ children }: { children: ReactNode }) {
     document.addEventListener('visibilitychange', change)
     return () => document.removeEventListener('visibilitychange', change)
   }, [])
-  return locked ? <LockScreen onOpen={() => setLocked(false)} /> : children
+  return (
+    <>
+      {started && <div className={locked ? 'hidden' : 'contents'}>{children}</div>}
+      {locked && (
+        <LockScreen
+          onOpen={() => {
+            setStarted(true)
+            setLocked(false)
+          }}
+        />
+      )}
+    </>
+  )
 }
 
 function LockScreen({ onOpen }: { onOpen: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null)
   const [pin, setPin] = useState('')
   const [wrong, setWrong] = useState(false)
   const [until, setUntil] = useState(resetTime)
   const [now, setNow] = useState(Date.now)
   const wait = until === null ? 0 : Math.max(0, Math.ceil((until - now) / 1000))
+
+  // Janela modal: fica por cima até de outra janela que estivesse aberta. Se o navegador forçar o fechamento, ela volta.
+  useLayoutEffect(() => {
+    const element = dialog.current
+    element?.showModal()
+    return () => element?.close()
+  }, [])
 
   useEffect(() => {
     if (until === null) return
@@ -41,7 +63,7 @@ function LockScreen({ onOpen }: { onOpen: () => void }) {
   }
 
   return (
-    <main className="grid min-h-dvh place-items-center p-5">
+    <dialog ref={dialog} aria-label="App trancado" onCancel={(event) => event.preventDefault()} onClose={() => dialog.current?.showModal()} className="m-0 h-dvh max-h-none w-screen max-w-none place-items-center bg-page p-5 text-ink open:grid">
       <form onSubmit={submit} className="card grid w-full max-w-sm gap-4 p-6!">
         <LockKeyhole size={32} aria-hidden />
         <h1 className="title">Meu Hub</h1>
@@ -86,6 +108,6 @@ function LockScreen({ onOpen }: { onOpen: () => void }) {
           </button>
         )}
       </form>
-    </main>
+    </dialog>
   )
 }

@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { downloadBackup, lastBackupAt } from '../shared/backup/export.ts'
+import { ImportBackup } from './ImportBackup.tsx'
 
 const dateTime = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeStyle: 'short' })
 
@@ -25,7 +26,8 @@ export function Component() {
     <>
       <h1 className="text-[1.75rem] leading-tight font-bold">Backup</h1>
       <p className="mt-1 text-muted">
-        Seus dados ficam só neste aparelho. Celular e PC têm dados separados, e um não vê o que está no outro.
+        Seus dados ficam só neste aparelho: celular e PC têm dados separados. Para levar de um para o outro, exporte em um e
+        mescle no outro.
       </p>
 
       <h2 className="mt-8 text-[1.375rem] leading-snug font-bold">Exportar</h2>
@@ -46,6 +48,8 @@ export function Component() {
       <p role="alert" className="font-semibold text-danger not-empty:mt-4">
         {error}
       </p>
+
+      <ImportBackup />
     </>
   )
 }

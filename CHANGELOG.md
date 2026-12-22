@@ -10,5 +10,6 @@
 - App instalável, que abre e funciona sem internet, com aviso "Atualizar" quando há versão nova.
 - Configurações mostra o espaço usado e se os dados estão protegidos.
 - Exportar backup em um arquivo `.zip` e lembrete semanal.
+- Importar backup com prévia: mesclar ou substituir, e voltar atrás.
 - Botão "+" e tela Mais no celular.
 - Letra Atkinson Hyperlegible Next e ícone do lápis.

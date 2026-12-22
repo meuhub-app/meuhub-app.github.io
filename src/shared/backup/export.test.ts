@@ -36,6 +36,7 @@ test('o arquivo leva tudo: tarefas, lixeira, registros mínimos e aparência', a
     schemaVersion: 2,
     exportedAt: '2027-03-01T12:00:00.000Z',
     counts: { tasks: 2, tombstones: 1 },
+    sha256: expect.stringMatching(/^[0-9a-f]{64}$/),
   })
   expect(read('data.json')).toEqual({
     tasks: await db.tasks.toArray(),

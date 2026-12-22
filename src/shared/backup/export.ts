@@ -4,6 +4,8 @@ import { readStored } from '../preference.ts'
 
 const DAY = 24 * 60 * 60 * 1000
 
+export type BackupData = Awaited<ReturnType<typeof readAllData>>
+
 /** Tudo o que um backup guarda do banco. Tabela nova com dados do usuário entra aqui. */
 export function readAllData() {
   return db.transaction('r', db.tasks, db.tombstones, async () => ({
@@ -15,20 +17,28 @@ export function readAllData() {
 export async function createBackup() {
   const now = new Date()
   const data = await readAllData()
+  const preferences = { theme: readStored('theme'), accent: readStored('accent') }
+  const content = strToU8(JSON.stringify({ ...data, preferences }))
   const manifest = {
     app: 'meu-hub',
     schemaVersion: db.verno,
     exportedAt: now.toISOString(),
     counts: { tasks: data.tasks.length, tombstones: data.tombstones.length },
+    sha256: await sha256(content),
   }
-  const preferences = { theme: readStored('theme'), accent: readStored('accent') }
   const bytes = zipSync({
     'manifest.json': strToU8(JSON.stringify(manifest, null, 2)),
-    'data.json': strToU8(JSON.stringify({ ...data, preferences })),
+    'data.json': content,
   })
   // O formato sueco é AAAA-MM-DD HH:MM, no horário local.
   const [day, time] = now.toLocaleString('sv-SE').split(' ')
   return { name: `meu-hub-${day}-${time.slice(0, 5).replace(':', 'h')}.zip`, bytes }
+}
+
+/** Impressão digital do conteúdo: muda se um único byte mudar. */
+export async function sha256(bytes: Uint8Array<ArrayBuffer>) {
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')
 }
 
 /** Gera o arquivo e entrega ao navegador, que não confirma se ele foi mesmo salvo. */

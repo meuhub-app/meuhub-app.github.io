@@ -1,34 +1,36 @@
 import { useState } from 'react'
-import { readPreference, savePreference } from '../shared/preference.ts'
+import { appearance, applyAppearance, readPreference, type AppearanceName } from '../shared/preference.ts'
 import { InstallSettings, StorageSettings } from './DeviceSettings.tsx'
 
-type Options = Record<string, string>
-
-// A primeira opção de cada lista é a padrão (igual ao index.css).
-const themes: Options = { dark: 'Escuro', light: 'Claro', system: 'Seguir o sistema' }
-const accents: Options = { blue: 'Azul caneta', green: 'Verde lousa', orange: 'Laranja lápis' }
+const labels = {
+  dark: 'Escuro',
+  light: 'Claro',
+  system: 'Seguir o sistema',
+  blue: 'Azul caneta',
+  green: 'Verde lousa',
+  orange: 'Laranja lápis',
+}
 
 export function SettingsPage() {
   return (
     <>
       <h1 className="text-[1.75rem] leading-tight font-bold">Configurações</h1>
       <h2 className="mt-8 text-[1.375rem] leading-snug font-bold">Aparência</h2>
-      <AppearanceChoice name="theme" legend="Tema" options={themes} />
-      <AppearanceChoice name="accent" legend="Cor de destaque" options={accents} />
+      <AppearanceChoice name="theme" legend="Tema" />
+      <AppearanceChoice name="accent" legend="Cor de destaque" />
       <InstallSettings />
       <StorageSettings />
     </>
   )
 }
 
-function AppearanceChoice({ name, legend, options }: { name: 'theme' | 'accent'; legend: string; options: Options }) {
-  const values = Object.keys(options)
+function AppearanceChoice({ name, legend }: { name: AppearanceName; legend: string }) {
+  const values: readonly (keyof typeof labels)[] = appearance[name]
   const [chosen, setChosen] = useState(() => readPreference(name, values, values[0]))
 
-  function choose(value: string) {
+  function choose(value: keyof typeof labels) {
     setChosen(value)
-    document.documentElement.dataset[name] = value
-    savePreference(name, value)
+    applyAppearance(name, value)
   }
 
   return (
@@ -49,7 +51,7 @@ function AppearanceChoice({ name, legend, options }: { name: 'theme' | 'accent';
               className="sr-only"
             />
             {name === 'accent' && <span data-accent={value} aria-hidden className="size-5 rounded-full bg-fill" />}
-            {options[value]}
+            {labels[value]}
           </label>
         ))}
       </div>

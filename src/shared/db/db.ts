@@ -28,7 +28,7 @@ export interface Tombstone {
 export interface Snapshot {
   id: number
   createdAt: string
-  reason: 'migration'
+  reason: 'migration' | 'import' | 'restore'
   schemaVersion: number
   data: { tasks: Task[]; tombstones?: Tombstone[] }
 }

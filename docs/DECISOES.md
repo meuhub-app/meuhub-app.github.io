@@ -34,3 +34,7 @@
 - **O backup leva tarefas, lixeira, registros mínimos, tema e cor.** Ficam de fora o que é só do aparelho (data do último backup, menu recolhido) e o rascunho de tarefa ainda não salva.
 - **O arquivo de backup não tem senha**, e a tela avisa isso.
 - **O lembrete conta desde a primeira tarefa** e pode ser adiado por um dia.
+- **Mesclar: vence a mudança mais recente, por item.** No empate a regra é fixa, para celular e PC chegarem ao mesmo resultado. Vale o relógio de cada aparelho: um relógio errado pode fazer vencer a versão errada, por isso a prévia mostra os conflitos.
+- **Importar e voltar atrás são tudo ou nada**, e sempre guardam antes uma cópia interna. Ficam as 3 mais novas.
+- **O backup leva uma impressão digital (SHA-256) do conteúdo.** Um arquivo que mudou depois de exportado é recusado.
+- **zod confere o arquivo importado.** Campo faltando, desconhecido ou inválido recusa o arquivo inteiro.

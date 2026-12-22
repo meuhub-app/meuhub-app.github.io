@@ -1,3 +1,15 @@
+/** Opções de aparência. A primeira de cada lista é a padrão (igual ao index.css). */
+export const appearance = {
+  theme: ['dark', 'light', 'system'],
+  accent: ['blue', 'green', 'orange'],
+} as const
+export type AppearanceName = keyof typeof appearance
+
+export function applyAppearance(name: AppearanceName, value: string) {
+  document.documentElement.dataset[name] = value
+  savePreference(name, value)
+}
+
 // Aparência e rascunhos ficam no localStorage, e não no banco: a aparência é
 // lida antes de a tela aparecer, e o rascunho precisa ser salvo na hora.
 export function readStored(key: string): string | null {

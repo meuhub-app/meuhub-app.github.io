@@ -1,6 +1,6 @@
 # Progresso
 
-**Fase atual:** 1 (Base) · **Último passo concluído:** 8 · **Atualizado em:** 22/12/2026
+**Fase atual:** 1 (Base) · **Último passo concluído:** 9 · **Atualizado em:** 22/12/2026
 
 ## Fase 1
 - [x] 1. Projeto e documentos
@@ -11,7 +11,7 @@
 - [x] 6. Lixeira e desfazer
 - [x] 7. App instalável, offline, aviso "Atualizar" e espaço usado (falta o usuário instalar no celular)
 - [x] 8. Exportar backup e lembrete
-- [ ] 9. Importar backup (mesclar, substituir, voltar atrás)
+- [x] 9. Importar backup (mesclar, substituir, voltar atrás)
 - [ ] 10. Revisão final
 
 ## Falta responder

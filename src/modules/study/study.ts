@@ -1,5 +1,4 @@
-import { startOfWeek } from 'date-fns'
-import { dayOf, plusDays } from '../../shared/dates.ts'
+import { plusDays, weekOf } from '../../shared/dates.ts'
 import type { Item } from '../../shared/db/items.ts'
 import { formatNumber } from '../../shared/money.ts'
 
@@ -15,7 +14,7 @@ export function formatMinutes(minutes: number) {
 
 /** Minutos das últimas semanas, a atual por último. */
 export function minutesByWeek(sessions: Session[], today: string, weeks: number, weekStartsOn: 0 | 1) {
-  const current = dayOf(startOfWeek(new Date(`${today}T12:00`), { weekStartsOn }))
+  const current = weekOf(today, weekStartsOn)
   return Array.from({ length: weeks }, (_, i) => {
     const from = plusDays(current, (i - weeks + 1) * 7)
     const to = plusDays(from, 6)

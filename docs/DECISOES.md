@@ -94,4 +94,9 @@ Escolhido pelo usuário em 22/12/2026, entre três desenhos feitos a partir das 
 - **O relógio do foco fica só neste aparelho**; o tempo estudado entra no backup.
 - **O plano de estudos não é gravado:** é refeito a partir de hoje, com o que ainda não foi marcado. Por isso nunca fica velho.
 - **Planilhas do Excel antigas** (Windows-1252) são reconhecidas, para "ã" não virar outro sinal.
+- **O XP não é guardado: é calculado dos registros.** Por isso desmarcar tira o XP, e marcar de novo não dá em dobro. Uma tarefa concluída que foi para a lixeira conta até ser apagada de vez.
+- **Conquista ganha fica guardada com a data**, mesmo se os registros forem apagados.
+- **As missões saem da data**, sem sorteio: são as mesmas no celular e no PC. Não dão XP a mais, porque o SPEC limita o XP a tarefas, hábitos e estudo.
+- **Marcação de hábito, remédio e rotina tem id calculado** (item + dia): marcar nos dois aparelhos não duplica ao juntar.
+- **Remédios não entram na Agenda**, para não encher todos os dias; vão direto para o arquivo do calendário, repetindo todo dia.
 - **Juntar PDFs precisa de uma biblioteca** (`pdf-lib`): o formato é complicado demais para escrever do zero com segurança. Espera o OK do usuário.

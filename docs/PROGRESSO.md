@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** pacotes de funções novas, com imagens novas (o usuário pediu todos em 22/12/2026) · **Último concluído:** Pacote 5 · **Atualizado em:** 22/12/2026
+**Agora:** pacotes de funções novas, com imagens novas (o usuário pediu todos em 22/12/2026) · **Último concluído:** Pacote 6 · **Atualizado em:** 22/12/2026
 
 ## Pacotes (a ordem está no fim da seção 10 do SPEC)
 - [x] 1. WhatsApp, Teams, extensão, pets, busca e imagens novas
@@ -8,7 +8,7 @@
 - [x] 3. Ferramentas (falta juntar PDFs, que precisa do OK para uma biblioteca)
 - [x] 4. Escola e agenda
 - [x] 5. Estudo
-- [ ] 6. Hábitos e saúde
+- [x] 6. Hábitos e saúde
 - [ ] 7. Dinheiro, lazer, pessoas, casa, projetos e lembranças
 - [ ] 8. Conexão entre aparelhos, notificações e IA
 

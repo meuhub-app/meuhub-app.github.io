@@ -1,4 +1,4 @@
-import { addDays, differenceInCalendarDays, format, parseISO } from 'date-fns'
+import { addDays, differenceInCalendarDays, format, parseISO, startOfWeek } from 'date-fns'
 import { useEffect, useState } from 'react'
 
 // Data de calendário é sempre texto AAAA-MM-DD, no horário local.
@@ -14,6 +14,11 @@ export function dayOf(moment: Date | string = new Date()) {
 
 export function plusDays(day: string, amount: number) {
   return dayOf(addDays(parseISO(day), amount))
+}
+
+/** O primeiro dia da semana daquele dia. */
+export function weekOf(day: string, weekStartsOn: 0 | 1) {
+  return dayOf(startOfWeek(parseISO(day), { weekStartsOn }))
 }
 
 /** "hoje", "amanhã", "sexta-feira" (até 6 dias) ou "12 de mar.". */

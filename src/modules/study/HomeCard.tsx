@@ -1,7 +1,6 @@
-import { startOfWeek } from 'date-fns'
 import { Brain } from 'lucide-react'
 import { useEffect } from 'react'
-import { dayOf, useClock, useToday } from '../../shared/dates.ts'
+import { useClock, useToday, weekOf } from '../../shared/dates.ts'
 import { useItems } from '../../shared/db/items.ts'
 import { readSettings } from '../../shared/db/settings.ts'
 import { HomeCard } from '../../shared/HomeCard.tsx'
@@ -16,7 +15,7 @@ export default function StudyCard() {
   const now = useClock("yyyy-MM-dd'T'HH:mm")
   const weekStartsOn = useWeekStart()
   const due = useItems('card')?.filter((card) => isDue(card, today)).length ?? 0
-  const from = dayOf(startOfWeek(new Date(`${today}T12:00`), { weekStartsOn }))
+  const from = weekOf(today, weekStartsOn)
   const week = total(useItems('session')?.filter(({ day }) => day >= from) ?? [])
   const timer = readTimer()
   const left = timer?.start ? Math.ceil(remaining(timer, new Date(now).getTime()) / 60_000) : 0

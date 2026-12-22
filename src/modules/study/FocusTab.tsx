@@ -1,6 +1,5 @@
-import { startOfWeek } from 'date-fns'
 import { useState } from 'react'
-import { dayOf, formatDay, plusDays, useToday } from '../../shared/dates.ts'
+import { formatDay, plusDays, useToday, weekOf } from '../../shared/dates.ts'
 import { useItems } from '../../shared/db/items.ts'
 import { useSettings } from '../../shared/db/settings.ts'
 import { Bars, Pills, Row, Rows, Section, Stat, Stats } from '../../shared/ui.tsx'
@@ -24,7 +23,7 @@ export function FocusTab() {
   const [period, setPeriod] = useState<keyof typeof periods>('week')
   if (!settings || !sessions || !subjects) return null
 
-  const weekStart = dayOf(startOfWeek(new Date(`${today}T12:00`), { weekStartsOn }))
+  const weekStart = weekOf(today, weekStartsOn)
   const from = { week: weekStart, month: plusDays(today, -29), all: '' }[period]
   const weeks = minutesByWeek(sessions, today, 8, weekStartsOn)
   // Sem as semanas vazias de antes do primeiro registro.

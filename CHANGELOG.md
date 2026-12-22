@@ -1,5 +1,14 @@
 # Mudanças
 
+## Pacote 6: hábitos e saúde (22/12/2026)
+- Hábitos diários ou algumas vezes por semana, com sequência. Nos diários, os dias de folga da semana não quebram a sequência.
+- XP por tarefa, hábito e estudo, com limite por dia. Níveis, conquistas, três missões por dia e uma por semana.
+- Calendário de calor e retrospectiva do mês e do ano.
+- Água com meta, sono (inclusive atravessando a meia-noite) e atividade física.
+- Pausa de tela guiada, de 3 minutos.
+- Consultas (aparecem na Agenda) e remédios com os horários do dia. Os horários podem ir para o calendário do celular, que toca o aviso.
+- Rotinas de manhã e de noite, que voltam limpas todo dia.
+
 ## Pacote 5: estudo (22/12/2026)
 - Baralhos de cartões com revisão espaçada: Errei, Difícil, Bom e Fácil dizem quando o cartão volta. Teclas 1 a 4 no PC, e "Desfazer a última resposta".
 - Importar cartões de uma planilha (CSV) ou colando, sempre com prévia.

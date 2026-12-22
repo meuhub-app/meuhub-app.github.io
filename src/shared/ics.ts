@@ -6,9 +6,9 @@ import type { CalendarItem } from './module.ts'
  * Arquivo .ics, que os calendários do celular e do PC abrem. Quem toca o aviso é o calendário:
  * um app web fechado não consegue tocar alarme na hora certa.
  */
-export function makeIcs(items: Pick<CalendarItem, 'id' | 'day' | 'time' | 'end' | 'title' | 'label'>[], now = new Date()) {
+export function makeIcs(items: (Pick<CalendarItem, 'id' | 'day' | 'time' | 'end' | 'title' | 'label'> & { daily?: boolean })[], now = new Date()) {
   const stamp = `${now.toISOString().replace(/[-:]|\.\d+/g, '')}`
-  const events = items.flatMap(({ id, day, time, end, title, label }) => {
+  const events = items.flatMap(({ id, day, time, end, title, label, daily }) => {
     const start = parseISO(`${day}T${time ?? '00:00'}`)
     const finish = end && time && end > time ? parseISO(`${day}T${end}`) : addMinutes(start, 30)
     return [
@@ -18,12 +18,14 @@ export function makeIcs(items: Pick<CalendarItem, 'id' | 'day' | 'time' | 'end' 
       // Sem fuso: vale a hora local de quem abrir.
       time ? `DTSTART:${format(start, "yyyyMMdd'T'HHmmss")}` : `DTSTART;VALUE=DATE:${day.replaceAll('-', '')}`,
       time ? `DTEND:${format(finish, "yyyyMMdd'T'HHmmss")}` : `DTEND;VALUE=DATE:${plusDays(day, 1).replaceAll('-', '')}`,
+      // Todo dia, sem fim: remédio, por exemplo. O aviso toca na hora, e não antes.
+      ...(daily ? ['RRULE:FREQ=DAILY'] : []),
       `SUMMARY:${escape(`${label}: ${title}`)}`,
       'BEGIN:VALARM',
       'ACTION:DISPLAY',
       `DESCRIPTION:${escape(title)}`,
       // Com hora: 30 minutos antes. Dia inteiro: às 18h da véspera.
-      `TRIGGER:${time ? '-PT30M' : '-PT6H'}`,
+      `TRIGGER:${daily ? 'PT0M' : time ? '-PT30M' : '-PT6H'}`,
       'END:VALARM',
       'END:VEVENT',
     ]

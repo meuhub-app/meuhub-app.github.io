@@ -67,7 +67,7 @@ export function NewTask({ lists, today, defaults, save, onClose }: NewTaskProps)
   }
 
   return (
-    <form onSubmit={submit} className="mt-6">
+    <form onSubmit={submit} className="max-w-3xl">
       <label htmlFor="new-task" className="font-semibold">
         Nova tarefa
       </label>
@@ -81,7 +81,7 @@ export function NewTask({ lists, today, defaults, save, onClose }: NewTaskProps)
         onChange={(event) => type(event.target.value)}
         aria-invalid={empty}
         aria-describedby="new-task-hint new-task-error"
-        className="field mt-1.5"
+        className="field-line"
       />
       <p id="new-task-hint" className="mt-1.5 text-sm text-muted">
         Pode escrever tudo junto. Exemplo: entregar relatório sexta 14h !alta #escola
@@ -90,9 +90,9 @@ export function NewTask({ lists, today, defaults, save, onClose }: NewTaskProps)
         {empty && 'Escreva um título para salvar.'}
       </p>
       {phrase.trim() && (
-        <fieldset className="mt-4 rounded-lg border border-line bg-surface p-4 pt-2">
-          <legend className="px-1 font-semibold">O app entendeu assim</legend>
-          <div className="grid grid-cols-2 gap-3">
+        <fieldset className="mt-5 rounded-2xl bg-surface px-4 pb-4">
+          <legend className="heading float-left pt-4 pb-3">O app entendeu assim</legend>
+          <div className="clear-both grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-x-3 gap-y-4">
             <div className="col-span-2">
               <Field label="Título">
                 {(id) => (
@@ -173,7 +173,7 @@ export function NewTask({ lists, today, defaults, save, onClose }: NewTaskProps)
           </div>
         </fieldset>
       )}
-      <div className="mt-3 flex gap-2">
+      <div className="mt-5 flex gap-2">
         <button type="submit" className="button button-primary">
           Adicionar
         </button>

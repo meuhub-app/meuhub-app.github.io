@@ -1,5 +1,14 @@
 # Mudanças
 
+## Visual novo (22/12/2026)
+- Capa colorida em cima e folha embaixo, em todas as telas.
+- Cada cor ganhou um marca-texto: azul com amarelo, verde com rosa, laranja com azul-claro.
+- Início com o dia em destaque e os próximos 7 dias, com um ponto por tarefa.
+- As visões de Tarefas viraram abas.
+- Modo foco em tela cheia, com letra grande.
+- No celular, o botão de excluir fica dentro da tarefa. No PC, ele aparece ao passar o mouse.
+- A prioridade do dia não aparece mais repetida nas listas do Início.
+
 ## Fase 2a
 - Tarefas com descrição, prazo, hora, prioridade e etiquetas. Toque na tarefa para abrir.
 - Visões Hoje, Próximos, Atrasadas, Concluídas e Todas.

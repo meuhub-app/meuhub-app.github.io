@@ -23,7 +23,7 @@ function TaskRowContent({ task, today, onToggle, onOpen, onTrash, children }: Ta
   const done = task.status === 'done'
 
   return (
-    <li className="flex min-h-14 border-b border-line">
+    <li className="group flex min-h-14 border-b border-line">
       <label className="grid w-13 shrink-0 place-items-center">
         <input
           type="checkbox"
@@ -37,7 +37,7 @@ function TaskRowContent({ task, today, onToggle, onOpen, onTrash, children }: Ta
         <button
           type="button"
           onClick={() => onOpen(task.id)}
-          className="py-3 pr-2 pl-2 text-left wrap-anywhere -outline-offset-3!"
+          className="px-2 py-3 text-left wrap-anywhere -outline-offset-3! @2xl:flex @2xl:items-baseline @2xl:justify-between @2xl:gap-6"
         >
           <span className="marker" data-done={done}>
             {task.title}
@@ -51,7 +51,8 @@ function TaskRowContent({ task, today, onToggle, onOpen, onTrash, children }: Ta
         onClick={() => onTrash(task.id)}
         aria-label={`Excluir: ${task.title}`}
         title="Excluir"
-        className="grid w-12 shrink-0 place-items-center text-muted hover:text-ink -outline-offset-3!"
+        // No celular, excluir fica dentro da tarefa. No PC, aparece ao passar o mouse ou com o Tab.
+        className="grid w-12 shrink-0 place-items-center text-muted opacity-0 group-hover:opacity-100 hover:text-ink focus-visible:opacity-100 -outline-offset-3! max-md:hidden [@media(hover:none)]:opacity-100"
       >
         <Trash2 size={20} aria-hidden />
       </button>

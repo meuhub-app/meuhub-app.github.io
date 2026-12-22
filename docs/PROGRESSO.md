@@ -1,6 +1,6 @@
 # Progresso
 
-**Fase atual:** 2a (Tarefas, adicionar rápido e Início), em andamento · **Último passo concluído:** 9 da Fase 2a · **Atualizado em:** 22/12/2026
+**Fase atual:** 2a (Tarefas, adicionar rápido e Início), terminada, com visual novo; falta o OK do usuário · **Último passo concluído:** visual novo · **Atualizado em:** 22/12/2026
 
 ## Fase 1 (aprovada pelo usuário em 22/12/2026)
 - [x] 1. Projeto e documentos
@@ -28,9 +28,12 @@
 - [x] 9. Revisão final
 
 ## Depois da Fase 2a: visual novo (pedido do usuário em 22/12/2026)
-- [ ] 10 agentes pesquisam inspirações de design em muitos sites, cada um em uma área. Dizer quantos foram vistos de verdade.
-- [ ] Juntar as melhores ideias em um visual próprio, moderno e bonito, sem copiar nenhum site.
-- [ ] Aplicar no app inteiro, mantendo contraste, teclado, uso offline e rapidez.
+- [x] Pesquisa: 481 páginas de 325 sites. Parou antes do fim, a pedido do usuário (o navegador abria muitas janelas e o Avast bloqueou um site).
+- [x] Visual próprio, "capa e folha", sem copiar nenhum site. Motivos em `DECISOES.md`.
+- [x] Aplicado no app inteiro. Conferido em 360, 768 e 1440 px, com as 3 cores e os temas claro e escuro: contraste, teclado e rapidez.
+- [ ] O usuário aprovar no celular e no PC.
+
+**Testes neste PC:** não abrir navegador escondido (as janelas aparecem no Alt+Tab do usuário). Testar no painel do Claude, uma página por vez.
 
 ## Falta responder
 - Qual é o celular (Android ou iPhone) e o navegador do PC. O app cobre os dois, mas a orientação de instalar muda.

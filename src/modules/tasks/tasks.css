@@ -1,5 +1,7 @@
 /* Folha de caderno: a linha da margem separa a caixa do texto. */
 .sheet {
+  /* Com espaço de sobra, a linha põe os detalhes ao lado do título. */
+  container-type: inline-size;
   background: linear-gradient(var(--fill), var(--fill)) 3.1875rem 0 / 1px 100% no-repeat;
 }
 
@@ -16,41 +18,58 @@
   width: 1.5rem;
   height: 1.5rem;
   border: 2px solid var(--color-control);
-  border-radius: 0.375rem;
-  background: var(--color-surface);
+  border-radius: 0.5rem;
+  background: var(--color-page);
+}
+.sheet-check:hover {
+  border-color: var(--fill);
 }
 .sheet-check:checked {
   border-color: var(--fill);
   background: var(--fill);
 }
-.sheet-check:checked::after {
+.sheet-check::after {
   content: '';
-  width: 0.375rem;
+  width: 0.4375rem;
   height: 0.75rem;
   margin-top: -3px;
   border: solid var(--on-fill);
   border-width: 0 3px 3px 0;
-  transform: rotate(45deg);
+  rotate: 45deg;
+  scale: 0;
+}
+.sheet-check:checked::after {
+  scale: 1;
 }
 
-/* Marca-texto: passa por cima do título quando a tarefa é concluída. */
+/* Marca-texto: passa forte por cima do título quando a tarefa é concluída, e depois seca. */
+@property --stroke {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
 .marker {
+  --stroke: color-mix(in oklab, var(--mark) 60%, var(--soft));
   padding: 2px 6px;
-  border-radius: 3px;
+  border-radius: 4px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  background: linear-gradient(var(--soft), var(--soft)) 0 0 / 0% 100% no-repeat;
-  transition:
-    background-size 0.32s ease-out,
-    color 0.32s;
+  background: linear-gradient(var(--stroke), var(--stroke)) 0 0 / 0% 100% no-repeat;
 }
 .marker[data-done='true'] {
+  --stroke: var(--soft);
   background-size: 100% 100%;
   color: var(--color-muted);
   text-decoration: line-through;
 }
-@media (prefers-reduced-motion: reduce) {
-  .marker {
-    transition: none;
+@media (prefers-reduced-motion: no-preference) {
+  .sheet-check::after {
+    transition: scale 0.18s cubic-bezier(0.3, 1.6, 0.6, 1);
+  }
+  .marker[data-done='true'] {
+    transition:
+      background-size 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      --stroke 0.6s ease-out 0.3s,
+      color 0.3s 0.3s;
   }
 }

@@ -1,8 +1,8 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ArrowLeft, Trash2 } from 'lucide-react'
+import { Trash2 } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router'
 import type { List } from '../../shared/db/db.ts'
+import { Screen } from '../../shared/Screen.tsx'
 import { useSave, type Save } from '../../shared/useSave.ts'
 import { useUndo } from '../../shared/useUndo.tsx'
 import { createList, listLists, renameList } from './lists.ts'
@@ -19,17 +19,15 @@ export function Component() {
   }
 
   return (
-    <>
-      <Link to="/tarefas" className="button button-quiet -ml-3">
-        <ArrowLeft size={20} aria-hidden />
-        Tarefas
-      </Link>
-      <h1 className="mt-2 text-[1.75rem] leading-tight font-bold">Listas</h1>
-      <p className="mt-1 text-muted">Cada tarefa pode ficar em uma lista. Excluir uma lista não exclui as tarefas dela.</p>
-      <p role="alert" className="font-semibold text-danger not-empty:mt-4">
+    <Screen
+      back={{ to: '/tarefas', label: 'Tarefas' }}
+      title="Listas"
+      text="Cada tarefa pode ficar em uma lista. Excluir uma lista não exclui as tarefas dela."
+    >
+      <p role="alert" className="font-semibold text-danger not-empty:mb-4">
         {error}
       </p>
-      <form onSubmit={submit} className="mt-6">
+      <form onSubmit={submit} className="max-w-xl">
         <label htmlFor="new-list" className="font-semibold">
           Nova lista
         </label>
@@ -48,7 +46,7 @@ export function Component() {
         </div>
       </form>
       {lists && lists.length > 0 && (
-        <ul aria-label="Suas listas" className="mt-6 grid gap-2">
+        <ul aria-label="Suas listas" className="mt-6 grid max-w-xl gap-2">
           {lists.map((list) => (
             <li key={list.id} className="flex gap-1">
               <ListName list={list} save={save} />
@@ -66,7 +64,7 @@ export function Component() {
         </ul>
       )}
       {undoBar}
-    </>
+    </Screen>
   )
 }
 

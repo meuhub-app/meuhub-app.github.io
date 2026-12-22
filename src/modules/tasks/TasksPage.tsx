@@ -1,7 +1,10 @@
 import { useLiveQuery } from 'dexie-react-hooks'
+import { useEffect, useRef } from 'react'
 import { Link, useMatch, useNavigate, useSearchParams } from 'react-router'
 import type { List, Task } from '../../shared/db/db.ts'
 import { useToday } from '../../shared/dates.ts'
+import { Screen } from '../../shared/Screen.tsx'
+import { EmptySheet } from './EmptySheet.tsx'
 import { TaskDialog } from './TaskDialog.tsx'
 import { TaskList } from './TaskList.tsx'
 import { TaskRow } from './TaskRow.tsx'
@@ -12,7 +15,6 @@ import { useOpenTask } from './useOpenTask.ts'
 import { useTaskActions } from './useTaskActions.ts'
 import { listLists } from './lists.ts'
 import { countOpen, filterTasks, views, type ViewId } from './views.ts'
-
 
 export function Component() {
   const tasks = useLiveQuery(listTasks)
@@ -39,20 +41,19 @@ export function Component() {
   }
 
   return (
-    <>
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <h1 className="text-[1.75rem] leading-tight font-bold">Tarefas</h1>
-          <p className="mt-1 min-h-6 text-muted">{inList && summary(inList, today)}</p>
-        </div>
-        {!adding && (
+    <Screen
+      title="Tarefas"
+      text={inList && summary(inList, today)}
+      action={
+        !adding && (
           <Link to={{ pathname: '/tarefas/nova', search: params.toString() }} className="button button-primary max-md:hidden">
             Adicionar tarefa
           </Link>
-        )}
-      </div>
-
-      <p role="alert" className="font-semibold text-danger not-empty:mt-4">
+        )
+      }
+      tabs={<ViewTabs current={view} tasks={inList ?? []} today={today} />}
+    >
+      <p role="alert" className="font-semibold text-danger not-empty:mb-4">
         {error}
       </p>
 
@@ -66,7 +67,6 @@ export function Component() {
         />
       )}
 
-      <ViewLinks current={view} tasks={inList ?? []} today={today} />
       <ListFilter lists={lists ?? []} current={list?.id ?? ''} />
 
       {!shown ? (
@@ -84,33 +84,38 @@ export function Component() {
         />
       ) : (
         !adding && (
-          <div className="mt-8">
-            <h2 className="mb-4 text-lg font-semibold">{views[view].empty}</h2>
-            {view === 'todas' && <p className="-mt-2 mb-4 text-muted">Anote a primeira coisa que você não quer esquecer.</p>}
-            <Link to={{ pathname: '/tarefas/nova', search: params.toString() }} className="button button-primary">
-              Adicionar tarefa
-            </Link>
+          <div className="mt-6">
+            <h2 className="heading">{views[view].empty}</h2>
+            <EmptySheet search={params.toString()}>
+              {view === 'todas' ? 'Anote a primeira coisa que você não quer esquecer' : 'Adicionar tarefa'}
+            </EmptySheet>
           </div>
         )
       )}
 
       <TaskDialog onTrash={trash} />
-
       {undoBar}
-    </>
+    </Screen>
   )
 }
 
-interface ViewLinksProps {
+interface ViewTabsProps {
   current: ViewId
   tasks: Task[]
   today: string
 }
 
-function ViewLinks({ current, tasks, today }: ViewLinksProps) {
+function ViewTabs({ current, tasks, today }: ViewTabsProps) {
   const [params] = useSearchParams()
+  const nav = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    // No celular nem todas cabem: a aberta precisa estar à vista.
+    nav.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' })
+  }, [current])
+
   return (
-    <nav aria-label="Visões" className="chips mt-5">
+    <nav ref={nav} aria-label="Visões" className="screen tabs">
       {(Object.keys(views) as ViewId[]).map((id) => {
         const count = id === 'hoje' || id === 'atrasadas' ? countOpen(tasks, id, today) : 0
         return (
@@ -119,10 +124,10 @@ function ViewLinks({ current, tasks, today }: ViewLinksProps) {
             to={`/tarefas?${new URLSearchParams({ ...Object.fromEntries(params), visao: id })}`}
             replace
             aria-current={id === current ? 'page' : undefined}
-            className="chip"
+            className="tab"
           >
             {views[id].name}
-            {count > 0 && <span className={id === 'atrasadas' ? 'font-bold text-danger' : 'font-bold'}>{count}</span>}
+            {count > 0 && <span className="font-extrabold">{count}</span>}
           </Link>
         )
       })}
@@ -141,9 +146,9 @@ function ListFilter({ lists, current }: { lists: List[]; current: string }) {
   }
 
   return (
-    <div className="mt-2 -ml-3 flex flex-wrap gap-x-2 has-[select]:ml-0">
+    <div className="-ml-3 flex flex-wrap gap-2 has-[select]:ml-0 [form+&]:mt-6">
       {lists.length > 0 && (
-        <select aria-label="Lista" value={current} onChange={(event) => choose(event.target.value)} className="field w-auto min-w-0">
+        <select aria-label="Lista" value={current} onChange={(event) => choose(event.target.value)} className="field w-auto max-w-full min-w-0">
           <option value="">Todas as listas</option>
           {lists.map(({ id, name }) => (
             <option key={id} value={id}>

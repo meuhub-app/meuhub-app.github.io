@@ -14,5 +14,6 @@ export const tasksModule: AppModule = {
   ],
   fullScreenRoutes: [{ path: '/tarefas/foco/:id?', lazy: () => import('./FocusPage.tsx') }],
   Home: lazy(() => import('./HomeBlock.tsx')),
+  HomeTop: lazy(() => import('./HomeTop.tsx')),
   add: { label: 'Adicionar tarefa', path: '/tarefas/nova' },
 }

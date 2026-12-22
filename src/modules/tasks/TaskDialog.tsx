@@ -84,7 +84,7 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
       onClose={(event) => !event.currentTarget.open && onClosed()}
       onMouseDown={(event) => event.target === event.currentTarget && close()}
     >
-      <div className="grid gap-5 p-5">
+      <div className="grid gap-6 p-5 md:p-7">
         <Field label="Título">
           {(id) => (
             <textarea
@@ -104,7 +104,7 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
                 event.preventDefault()
                 close()
               }}
-              className="field field-sizing-content resize-none py-2.5 text-lg font-semibold"
+              className="field-line field-sizing-content resize-none text-2xl leading-tight tracking-tight"
             />
           )}
         </Field>
@@ -225,7 +225,7 @@ function TaskForm({ task, lists, onClosed, onTrash }: TaskFormProps) {
           )}
         </Field>
       </div>
-      <div className="sticky bottom-0 border-t border-line bg-surface p-3">
+      <div className="sticky bottom-0 border-t border-line bg-surface p-3 md:px-7">
         <p role="alert" className="font-semibold text-danger not-empty:mb-3">
           {error}
         </p>

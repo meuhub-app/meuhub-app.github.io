@@ -1,9 +1,9 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ArrowLeft } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { formatDay, plusDays, useToday } from '../../shared/dates.ts'
 import { db, type Task } from '../../shared/db/db.ts'
+import { Screen } from '../../shared/Screen.tsx'
 import { TaskDialog } from './TaskDialog.tsx'
 import { TaskList } from './TaskList.tsx'
 import { TaskRow } from './TaskRow.tsx'
@@ -66,7 +66,7 @@ export function Component() {
           onOpen={openTask}
           onTrash={trash}
         >
-          {decide && <DateButtons task={task} today={today} onChoose={setDueDate} />}
+          {decide && <DateButtons task={task} today={today} onChoose={setDueDate} onTrash={trash} />}
         </TaskRow>
       )}
     />
@@ -106,22 +106,28 @@ export function Component() {
   const step = steps[position]
 
   return (
-    <>
-      <Link to="/tarefas" className="button button-quiet -ml-3">
-        <ArrowLeft size={20} aria-hidden />
-        Tarefas
-      </Link>
-      <p className="mt-2 text-muted">
-        {step ? `Revisão semanal, etapa ${position + 1} de ${steps.length}` : 'Revisão semanal'}
-        {position === 0 && lastReview && `. A última foi ${formatDay(lastReview, today)}`}
-      </p>
-      <h1 ref={heading} tabIndex={-1} className="mt-1 text-[1.75rem] leading-tight font-bold outline-none!">
-        {step ? step.title : 'Revisão feita'}
-      </h1>
-      <p role="alert" className="font-semibold text-danger not-empty:mt-4">
+    <Screen
+      back={{ to: '/tarefas', label: 'Tarefas' }}
+      title={step ? step.title : 'Revisão feita'}
+      headingRef={heading}
+      text={
+        <>
+          {step ? `Revisão semanal, etapa ${position + 1} de ${steps.length}` : 'Revisão semanal'}
+          {position === 0 && lastReview && `. A última foi ${formatDay(lastReview, today)}`}
+        </>
+      }
+      top={
+        <div aria-hidden className="mt-4 flex max-w-md gap-1.5">
+          {steps.map(({ title }, i) => (
+            <span key={title} className={`h-2 flex-1 rounded-full ${i <= position ? 'bg-fill' : 'bg-raised'}`} />
+          ))}
+        </div>
+      }
+    >
+      <p role="alert" className="font-semibold text-danger not-empty:mb-4">
         {error}
       </p>
-      <p className="mt-2 text-muted">{step ? step.text : 'Sua semana está em ordem.'}</p>
+      <p className="text-lg">{step ? step.text : 'Sua semana está em ordem.'}</p>
       {step?.content}
       <div className="mt-6 flex gap-2">
         {step && position > 0 && (
@@ -145,7 +151,7 @@ export function Component() {
       </div>
       <TaskDialog onTrash={trash} />
       {undoBar}
-    </>
+    </Screen>
   )
 }
 
@@ -153,9 +159,10 @@ interface DateButtonsProps {
   task: Task
   today: string
   onChoose: (task: Task, dueDate: string) => void
+  onTrash: (id: string) => void
 }
 
-function DateButtons({ task, today, onChoose }: DateButtonsProps) {
+function DateButtons({ task, today, onChoose, onTrash }: DateButtonsProps) {
   const options = [
     ['Hoje', today],
     ['Amanhã', plusDays(today, 1)],
@@ -174,6 +181,15 @@ function DateButtons({ task, today, onChoose }: DateButtonsProps) {
           {label}
         </button>
       ))}
+      {/* No PC, a linha já tem o botão da lixeira. */}
+      <button
+        type="button"
+        onClick={() => onTrash(task.id)}
+        aria-label={`Excluir: ${task.title}`}
+        className="button px-3 text-sm md:hidden"
+      >
+        Excluir
+      </button>
     </div>
   )
 }

@@ -16,9 +16,6 @@ import { useSave } from '../shared/useSave.ts'
 
 const dateTime = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeStyle: 'short' })
 const shortTime = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
-const heading = 'mt-10 text-[1.375rem] leading-snug font-bold'
-const primary = 'mt-4 min-h-11 rounded-lg bg-fill px-5 font-semibold text-on-fill disabled:opacity-60'
-const secondary = 'min-h-11 rounded-lg border border-control px-5 font-semibold disabled:opacity-60'
 const SHOWN_CONFLICTS = 50
 
 export function ImportBackup() {
@@ -62,11 +59,9 @@ export function ImportBackup() {
 
   return (
     <>
-      <h2 className={heading}>Importar</h2>
+      <h2 className="heading mt-10">Importar</h2>
       <p className="mt-2 text-muted">Escolha um backup. Você vê o que muda antes de gravar.</p>
-      <label
-        className={`${secondary} mt-4 inline-flex cursor-pointer items-center has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent`}
-      >
+      <label className="button mt-4">
         Escolher arquivo
         <input type="file" accept=".zip,application/zip" onChange={choose} className="sr-only" />
       </label>
@@ -108,7 +103,7 @@ function Preview({ backup, busy, onMerge, onReplace, onCancel }: PreviewProps) {
   const changed = conflicts.filter(({ winner }) => winner === 'backup').length
 
   return (
-    <section aria-label="O que vai mudar" className="mt-6 rounded-lg border border-control bg-surface p-4">
+    <section aria-label="O que vai mudar" className="mt-6 max-w-2xl rounded-2xl bg-surface p-5">
       <p className="font-semibold">Backup de {dateTime.format(new Date(backup.exportedAt))}</p>
       <p className="mt-1">
         No backup: {count(backup.data)}. Aqui: {count(here)}.
@@ -124,7 +119,7 @@ function Preview({ backup, busy, onMerge, onReplace, onCancel }: PreviewProps) {
         {added + addedToTrash + addedLists + changed === 0 && <li>Nada daqui muda</li>}
       </ul>
       {conflicts.length > 0 && <Conflicts conflicts={conflicts} />}
-      <button type="button" disabled={busy} onClick={onMerge} className={primary}>
+      <button type="button" disabled={busy} onClick={onMerge} className="button button-primary mt-4">
         Mesclar
       </button>
 
@@ -138,11 +133,11 @@ function Preview({ backup, busy, onMerge, onReplace, onCancel }: PreviewProps) {
           type="button"
           disabled={busy}
           onClick={onReplace}
-          className="min-h-11 rounded-lg border border-danger px-5 font-semibold text-danger disabled:opacity-60"
+          className="button button-danger"
         >
           Substituir tudo
         </button>
-        <button type="button" disabled={busy} onClick={onCancel} className={secondary}>
+        <button type="button" disabled={busy} onClick={onCancel} className="button">
           Cancelar
         </button>
       </div>
@@ -229,8 +224,8 @@ function Snapshots({ busy, onRestore }: { busy: boolean; onRestore: (id: number)
   if (!snapshots?.length) return null
   return (
     <>
-      <h2 className={heading}>Voltar atrás</h2>
-      <p className="mt-2 text-muted">
+      <h2 className="heading mt-10">Voltar atrás</h2>
+      <p className="mt-2 max-w-prose text-muted">
         O app guarda até 3 cópias internas antes de mudanças grandes. Elas ficam só neste aparelho e não substituem o backup.
       </p>
       <ul className="mt-4 border-t border-line">
@@ -247,7 +242,7 @@ function Snapshots({ busy, onRestore }: { busy: boolean; onRestore: (id: number)
               disabled={busy}
               onClick={() => onRestore(id)}
               aria-label={`Voltar para esta cópia, de ${dateTime.format(new Date(createdAt))}, ${reasons[reason]}`}
-              className={secondary}
+              className="button"
             >
               Voltar para esta
             </button>

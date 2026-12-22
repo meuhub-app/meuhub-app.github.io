@@ -1,93 +1,208 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/atkinson-hyperlegible-next';
 
-/* light-dark(claro, escuro): quem escolhe o lado é o color-scheme, logo abaixo. */
+/* light-dark(claro, escuro): quem escolhe o lado é o color-scheme, logo abaixo.
+   O papel leva um pouco da cor da capa (--hue). */
 @theme static {
   --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
 
-  --color-page: light-dark(#f1f5f9, #1a212b);
-  --color-surface: light-dark(#ffffff, #232c38);
-  --color-raised: light-dark(#e4eaf1, #2d3846);
-  --color-line: light-dark(#d3dce5, #36424f);
-  --color-control: light-dark(#6f8093, #7d8fa4);
-  --color-ink: light-dark(#17202b, #eef2f6);
-  --color-muted: light-dark(#4a5a6b, #b4c0cd);
+  --color-page: light-dark(oklch(1 0 0), oklch(0.205 0.028 var(--hue)));
+  --color-surface: light-dark(oklch(0.968 0.01 var(--hue)), oklch(0.255 0.032 var(--hue)));
+  --color-raised: light-dark(oklch(0.93 0.018 var(--hue)), oklch(0.31 0.038 var(--hue)));
+  --color-line: light-dark(oklch(0.89 0.02 var(--hue)), oklch(0.35 0.035 var(--hue)));
+  --color-control: light-dark(oklch(0.6 0.035 var(--hue)), oklch(0.6 0.045 var(--hue)));
+  --color-ink: light-dark(oklch(0.22 0.04 var(--hue)), oklch(0.965 0.008 var(--hue)));
+  --color-muted: light-dark(oklch(0.47 0.035 var(--hue)), oklch(0.79 0.025 var(--hue)));
   --color-danger: light-dark(#b3261e, #ffa49a);
 }
 
-/* accent: textos e contornos. fill e on-fill: botões. soft: marca-texto. */
+/* Cada cor é um par: a caneta (cover, accent, fill) e o marca-texto (mark; soft é ele já seco).
+   O marca-texto só aparece no que está feito, no botão principal da capa e nos avisos. */
 :root,
 [data-accent='blue'] {
-  --accent: light-dark(#1f5fbf, #8ab8ff);
-  --fill: light-dark(#1f5fbf, #8ab8ff);
-  --on-fill: light-dark(#ffffff, #10243f);
-  --soft: light-dark(#cfe1fb, #2b4263);
+  --hue: 266;
+  --cover: #2447c5;
+  --cover-muted: #d3ddff;
+  --mark: #ffe45c;
+  --on-mark: #1d2340;
+  --accent: light-dark(#2447c5, #a3bbff);
+  --fill: light-dark(#2447c5, #a3bbff);
+  --on-fill: light-dark(#ffffff, #101b3d);
+  --soft: light-dark(#fff1a3, #4b4522);
 }
 [data-accent='green'] {
-  --accent: light-dark(#0e6f53, #6fd3ae);
-  --fill: light-dark(#0e6f53, #6fd3ae);
-  --on-fill: light-dark(#ffffff, #0c2b21);
-  --soft: light-dark(#c4ebdd, #214a3f);
+  --hue: 170;
+  --cover: #17614a;
+  --cover-muted: #cdeede;
+  --mark: #ffbfd6;
+  --on-mark: #3a1424;
+  --accent: light-dark(#17614a, #83d9b7);
+  --fill: light-dark(#17614a, #83d9b7);
+  --on-fill: light-dark(#ffffff, #0b2c20);
+  --soft: light-dark(#ffdbe8, #523140);
 }
 [data-accent='orange'] {
-  --accent: light-dark(#a84b00, #ffb27a);
-  --fill: light-dark(#e06a00, #ffb27a);
-  --on-fill: light-dark(#2a1303, #3a1c05);
-  --soft: light-dark(#ffddc2, #553a26);
+  --hue: 50;
+  --cover: #b0440a;
+  --cover-muted: #ffe3d2;
+  --mark: #a8ebf4;
+  --on-mark: #0b3239;
+  --accent: light-dark(#a53f06, #ffb585);
+  --fill: light-dark(#a53f06, #ffb585);
+  --on-fill: light-dark(#ffffff, #3b1804);
+  --soft: light-dark(#cdf2f7, #204850);
+}
+:root {
+  /* A cor da folha, para quem está em cima da capa. */
+  --paper: var(--color-page);
+  --paper-ink: var(--color-ink);
 }
 
 @theme inline {
   --color-accent: var(--accent);
   --color-fill: var(--fill);
   --color-on-fill: var(--on-fill);
+  --color-cover: var(--cover);
 }
 
 @layer components {
-  .button {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-control px-5 font-semibold disabled:opacity-60;
+  /* Tudo dentro da capa usa as mesmas classes da folha, com outras cores. */
+  .on-cover {
+    --color-page: var(--cover);
+    --color-surface: rgb(0 0 0 / 20%);
+    --color-raised: rgb(0 0 0 / 20%);
+    --color-line: rgb(255 255 255 / 25%);
+    --color-control: var(--cover-muted);
+    --color-ink: #ffffff;
+    --color-muted: var(--cover-muted);
+    --color-danger: #ffffff;
+    --accent: #ffffff;
+    --fill: var(--mark);
+    --on-fill: var(--on-mark);
+    @apply bg-page text-ink;
   }
-  .button-primary {
-    @apply border-transparent bg-fill text-on-fill;
+  /* Aviso: um papel de recado colado na capa. */
+  .notice {
+    --color-raised: rgb(0 0 0 / 10%);
+    --color-ink: var(--on-mark);
+    --accent: var(--on-mark);
+    --fill: var(--on-mark);
+    --on-fill: var(--mark);
+    @apply mx-auto mt-4 w-[calc(100%-2.5rem)] max-w-[59rem] rounded-2xl p-3 pl-4 text-ink md:w-[calc(100%-5rem)];
+    background: var(--mark);
   }
-  .button-quiet {
-    @apply border-transparent px-3;
+
+  /* A mesma margem para a capa e a folha. */
+  .screen {
+    @apply mx-auto w-full max-w-5xl px-5 md:px-10;
   }
-  .field {
-    @apply min-h-11 w-full rounded-lg border border-control bg-surface px-3 disabled:opacity-60 aria-invalid:border-2 aria-invalid:border-danger;
+  .paper {
+    @apply flex-1 rounded-t-3xl bg-page pt-6 pb-32 md:rounded-tr-none md:pt-8 md:pb-16;
   }
-  /* Opções em linha, que rolam para o lado quando não cabem. */
-  .chips {
-    @apply -mx-5 flex gap-2 overflow-x-auto px-5 py-1 md:mx-0 md:flex-wrap md:px-0;
+  .paper-tabs {
+    @apply max-md:rounded-none;
+  }
+
+  /* Abas: as divisórias do caderno. A aberta é da cor da folha e gruda nela. */
+  .tabs {
+    @apply -mb-px flex gap-1 overflow-x-auto;
     scrollbar-width: none;
   }
-  .chip {
-    @apply inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-control px-4 font-semibold;
+  .tab {
+    @apply relative inline-flex min-h-11 shrink-0 items-center gap-2 rounded-t-xl bg-raised px-4 font-semibold -outline-offset-4!;
   }
-  .chip[aria-current] {
-    @apply border-transparent;
-    background: var(--soft);
+  .tab[aria-current] {
+    @apply z-1;
+    --accent: var(--paper-ink);
+    background: var(--paper);
+    color: var(--paper-ink);
+  }
+  .tab[aria-current]::before,
+  .tab[aria-current]::after {
+    @apply absolute bottom-0 size-3;
+    content: '';
+    background: radial-gradient(circle at 0 0, transparent 0.72rem, var(--paper) 0.75rem);
+  }
+  .tab[aria-current]::before {
+    right: 100%;
+  }
+  .tab[aria-current]::after {
+    left: 100%;
+    scale: -1 1;
+  }
+
+  .heading {
+    @apply text-xl leading-snug font-bold tracking-tight;
+  }
+
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-raised px-5 font-semibold disabled:opacity-60;
+    transition: scale 0.12s ease-out;
+  }
+  .button:active {
+    scale: 0.97;
+  }
+  .button-primary {
+    @apply bg-fill text-on-fill;
+  }
+  .button-quiet {
+    @apply bg-transparent px-3 hover:bg-raised;
+  }
+  .button-danger {
+    @apply border-2 border-danger bg-transparent text-danger;
+  }
+  .button:has(:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-xl border border-control bg-page px-3.5 -outline-offset-1! disabled:opacity-60 aria-invalid:border-2 aria-invalid:border-danger;
+  }
+  /* Título: escrito direto na pauta. O foco engrossa a linha. */
+  .field-line {
+    @apply min-h-12 w-full border-b-2 border-control bg-transparent py-2 text-xl font-bold outline-none!;
+  }
+  .field-line:focus {
+    border-color: var(--accent);
+    box-shadow: 0 2px var(--accent);
+  }
+  .field-line[aria-invalid='true'] {
+    @apply border-danger;
   }
   .toggle {
-    @apply min-h-11 rounded-lg border border-control text-sm;
+    @apply min-h-11 rounded-xl bg-raised text-sm;
   }
   .toggle[aria-pressed='true'] {
-    @apply border-transparent bg-fill font-semibold text-on-fill;
+    @apply bg-fill font-semibold text-on-fill;
   }
+
   /* Janela por cima da tela: ocupa a base no celular e o centro no PC. */
   .dialog {
-    @apply m-auto max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-2xl border border-line bg-surface text-ink max-md:mb-0 max-md:max-w-none max-md:rounded-b-none;
+    @apply m-auto max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-3xl bg-surface text-ink max-md:mb-0 max-md:max-w-none max-md:rounded-b-none;
+    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 35%);
   }
   .dialog::backdrop {
-    background: rgb(10 15 22 / 60%);
+    background: rgb(8 12 24 / 60%);
   }
   body:has(.dialog[open]) {
     overflow: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .dialog {
+      transition: translate 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @starting-style {
+      .dialog[open] {
+        translate: 0 4rem;
+      }
+    }
   }
 }
 
 @layer base {
   :root {
     color-scheme: dark;
+    background: var(--cover);
   }
   :root[data-theme='light'] {
     color-scheme: light;

@@ -14,7 +14,7 @@
 - **Código público no GitHub, publicado pelo GitHub Pages.** É grátis, não pede cartão e aceita a partir de 13 anos. O site só é publicado se lint, testes e build passarem.
 - **O caminho do site vem do GitHub na hora do build.** Mudar de endereço não exige mexer no código.
 - **Endereço definitivo: https://meuhub-app.github.io/**, em uma organização do GitHub só do app. O banco pertence ao endereço, e outro site na mesma conta dividiria o armazenamento. Por isso: não renomear a organização, não mudar o nome do repositório e não publicar outros sites nela.
-- **Visual de caderno, com Azul caneta como cor principal.** O azul não se confunde com cores de aviso. Verde e laranja continuam disponíveis em Configurações. Ícone: o lápis que marca, em azul.
+- **Visual de caderno, com Azul caneta como cor principal** (evoluiu para "capa e folha", no fim deste arquivo). O azul não se confunde com cores de aviso. Verde e laranja continuam disponíveis em Configurações. Ícone: o lápis que marca, em azul.
 - **Letra Atkinson Hyperlegible Next.** Diferencia bem 1, l e I, e 0 e O. Vai dentro do app.
 - **Um teste mede o contraste de todas as cores.** Mudar uma cor para um tom ilegível impede a publicação.
 - **Tema, cor e menu recolhido ficam no localStorage, não no banco.** Precisam ser lidos antes de a tela aparecer, senão ela pisca na cor errada.
@@ -49,3 +49,12 @@
 - **date-fns faz as contas de data.** Já estava no SPEC.
 - **Repetição conta sempre a partir da data original (âncora)**, para o dia 31 voltar depois de um mês curto. Mudar o prazo na mão muda a âncora.
 - **A próxima cópia tem um id calculado da série e da data.** Se dois aparelhos concluírem a mesma tarefa, mesclar não duplica a próxima.
+
+## Visual novo: capa e folha
+- **Toda tela é uma capa colorida em cima e uma folha embaixo** (`src/shared/Screen.tsx`). A capa tem a mesma cor nos dois temas; só a folha fica clara ou escura.
+- **Cada cor é um par, caneta e marca-texto:** azul com amarelo, verde com rosa, laranja com azul-claro. O marca-texto só aparece no que está feito, no botão principal da capa e nos avisos.
+- **As visões são abas de caderno** coladas na folha, para ficar claro o que cada uma muda.
+- **O dia de hoje é o maior elemento do Início**, com os próximos 7 dias ao lado e um ponto por tarefa.
+- **A prioridade do dia não se repete nas listas do Início.**
+- **No celular, excluir fica dentro da tarefa**, e não em cada linha: menos toque errado. No PC, a lixeira aparece com o mouse ou com o Tab.
+- **Continua uma letra só**, agora com pesos maiores nos títulos. Nenhuma biblioteca nova.

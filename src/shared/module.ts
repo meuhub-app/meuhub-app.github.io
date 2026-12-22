@@ -15,6 +15,7 @@ export interface AppModule {
   fullScreenRoutes?: RouteObject[]
   /** O que o botão "+" abre. */
   add: { label: string; path: string }
-  /** Parte do módulo na tela Início. Use `lazy`. */
+  /** Parte do módulo na tela Início: na folha e na capa. Use `lazy`. */
   Home?: ComponentType
+  HomeTop?: ComponentType
 }

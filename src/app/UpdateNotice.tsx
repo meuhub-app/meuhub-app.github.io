@@ -17,12 +17,12 @@ export function UpdateNotice() {
   return (
     <div role="status">
       {needRefresh && (
-        <div className="mb-6 flex items-center justify-between gap-3 rounded-lg border border-accent bg-surface p-2 pl-4">
+        <div className="notice flex items-center justify-between gap-3 font-semibold">
           Há uma versão nova do app.
           <button
             type="button"
             onClick={() => updateServiceWorker()}
-            className="min-h-11 shrink-0 rounded-lg bg-fill px-5 font-semibold text-on-fill"
+            className="button button-primary shrink-0"
           >
             Atualizar
           </button>

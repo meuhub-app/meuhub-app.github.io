@@ -12,20 +12,20 @@ export function BackupNotice() {
   if (!reminder || pathname === '/backup') return null
 
   return (
-    <div className="mb-6 rounded-lg border border-control bg-surface p-4">
-      <p>
+    <div className="notice flex flex-wrap items-center justify-between gap-3">
+      <p className="font-semibold">
         {reminder.last
           ? `Seu último backup foi em ${day.format(new Date(reminder.last))}.`
           : 'Você ainda não fez nenhum backup neste aparelho.'}
       </p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <Link to="/backup" className="inline-flex min-h-11 items-center rounded-lg bg-fill px-5 font-semibold text-on-fill">
+      <div className="flex flex-wrap gap-2">
+        <Link to="/backup" className="button button-primary">
           Fazer backup
         </Link>
         <button
           type="button"
           onClick={() => snoozeReminder().catch(console.warn)}
-          className="min-h-11 rounded-lg border border-control px-5 font-semibold"
+          className="button"
         >
           Agora não
         </button>

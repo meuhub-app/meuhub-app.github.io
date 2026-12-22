@@ -3,8 +3,10 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import { App } from './App.tsx'
 import { listenForInstallPrompt } from './installPrompt.ts'
+import { paintSystemBar } from '../shared/preference.ts'
 
 listenForInstallPrompt()
+paintSystemBar()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

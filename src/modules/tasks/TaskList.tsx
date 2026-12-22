@@ -14,9 +14,9 @@ export function TaskList({ tasks, row }: TaskListProps) {
   const hidden = tasks.length - limit
   return (
     <>
-      <ul className="sheet mt-3 -mx-5 md:mx-0">{tasks.slice(0, limit).map(row)}</ul>
+      <ul className="sheet mt-3 -mx-5 border-t border-line md:mx-0">{tasks.slice(0, limit).map(row)}</ul>
       {hidden > 0 && (
-        <button type="button" onClick={() => setLimit(limit + PAGE)} className="button mt-4">
+        <button type="button" onClick={() => setLimit(limit + PAGE)} className="button mt-5 w-full sm:w-auto">
           Mostrar mais {Math.min(PAGE, hidden)} de {hidden.toLocaleString('pt-BR')}
         </button>
       )}

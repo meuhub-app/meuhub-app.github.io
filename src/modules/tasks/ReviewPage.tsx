@@ -5,6 +5,7 @@ import { Link } from 'react-router'
 import { formatDay, plusDays, useToday } from '../../shared/dates.ts'
 import { db, type Task } from '../../shared/db/db.ts'
 import { TaskDialog } from './TaskDialog.tsx'
+import { TaskList } from './TaskList.tsx'
 import { TaskRow } from './TaskRow.tsx'
 import './tasks.css'
 import { listTasks, updateTask } from './tasks.ts'
@@ -52,8 +53,10 @@ export function Component() {
   }
 
   const list = (items: Task[], decide = false) => (
-    <ul className="sheet mt-4 -mx-5 border-t border-line md:mx-0">
-      {items.map((task) => (
+    <TaskList
+      key={position}
+      tasks={items}
+      row={(task) => (
         <TaskRow
           key={task.id}
           task={task}
@@ -65,8 +68,8 @@ export function Component() {
         >
           {decide && <DateButtons task={task} today={today} onChoose={setDueDate} />}
         </TaskRow>
-      ))}
-    </ul>
+      )}
+    />
   )
   const done = doneSince(tasks, plusDays(today, -6), today)
   const late = filterTasks(tasks, 'atrasadas', today).filter((task) => task.status === 'todo')

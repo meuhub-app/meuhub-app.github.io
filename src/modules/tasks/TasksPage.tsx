@@ -3,6 +3,7 @@ import { Link, useMatch, useNavigate, useSearchParams } from 'react-router'
 import type { List, Task } from '../../shared/db/db.ts'
 import { useToday } from '../../shared/dates.ts'
 import { TaskDialog } from './TaskDialog.tsx'
+import { TaskList } from './TaskList.tsx'
 import { TaskRow } from './TaskRow.tsx'
 import './tasks.css'
 import { listTasks } from './tasks.ts'
@@ -74,11 +75,13 @@ export function Component() {
           <div className="h-4 w-3/5 rounded bg-raised" />
         </div>
       ) : shown.length > 0 ? (
-        <ul className="sheet mt-3 -mx-5 md:mx-0">
-          {shown.map((task) => (
+        <TaskList
+          key={`${view} ${list?.id}`}
+          tasks={shown}
+          row={(task) => (
             <TaskRow key={task.id} task={task} today={today} onToggle={toggle} onOpen={openTask} onTrash={trash} />
-          ))}
-        </ul>
+          )}
+        />
       ) : (
         !adding && (
           <div className="mt-8">

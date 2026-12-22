@@ -1,6 +1,6 @@
 # Progresso
 
-**Fase atual:** 2a (Tarefas, adicionar rápido e Início), em andamento · **Último passo concluído:** 8 da Fase 2a · **Atualizado em:** 22/12/2026
+**Fase atual:** 2a (Tarefas, adicionar rápido e Início), em andamento · **Último passo concluído:** 9 da Fase 2a · **Atualizado em:** 22/12/2026
 
 ## Fase 1 (aprovada pelo usuário em 22/12/2026)
 - [x] 1. Projeto e documentos
@@ -25,7 +25,7 @@
 - [x] 6. Tela Início
 - [x] 7. "O que faço agora?" e modo foco
 - [x] 8. Revisão semanal guiada
-- [ ] 9. Revisão final
+- [x] 9. Revisão final
 
 ## Depois da Fase 2a: visual novo (pedido do usuário em 22/12/2026)
 - [ ] 10 agentes pesquisam inspirações de design em muitos sites, cada um em uma área. Dizer quantos foram vistos de verdade.
@@ -37,8 +37,8 @@
 
 ## Para o próximo passo
 - **Fase 6:** o lembrete de backup passa de semanal para mensal quando a sincronização funcionar.
-- **Fase 2:** ao criar projetos, excluir o item pai leva os filhos (`deletedWith`); hoje nada tem filhos.
-- **Fase 2:** a lista inteira é relida a cada mudança. Com 5.000 tarefas e processador 4x mais lento, digitar não trava mais; medir em um celular real.
+- **Fase 5:** ao criar projetos, excluir o item pai leva os filhos (`deletedWith`); hoje nada tem filhos.
+- **Celular real:** com 5.000 tarefas e processador 4x mais lento, as telas abrem em cerca de 1 segundo no PC. Medir em um celular de verdade.
 
 ## Decidir antes da fase
 - **Fase 3:** faltas precisam de início, fim e feriados do período; essa entidade não está no SPEC.

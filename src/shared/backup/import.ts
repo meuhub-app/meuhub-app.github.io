@@ -22,7 +22,8 @@ const record = z.strictObject({
 })
 const dataSchema = z.strictObject({
   tasks: z.array(
-    record.extend({
+    record
+      .extend({
       title: filled,
       description: z.string(),
       dueDate: day.nullable(),
@@ -45,7 +46,8 @@ const dataSchema = z.strictObject({
       priorityDay: day.nullable(),
       status: z.enum(['todo', 'done']),
       completedAt: moment.nullable(),
-    }),
+    })
+      .refine((task) => (task.status === 'done') === (task.completedAt !== null)),
   ),
   lists: z.array(record.extend({ name: filled })),
   tombstones: z.array(z.strictObject({ id: z.uuid(), deletedAt: moment })),

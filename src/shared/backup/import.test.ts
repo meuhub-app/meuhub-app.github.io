@@ -119,6 +119,7 @@ test.each<[string, 'manifest.json' | 'data.json', (content: any) => void]>([
   ['campo desconhecido', 'data.json', (d) => (d.tasks[0].extra = 1)],
   ['data inválida', 'data.json', (d) => (d.tasks[0].createdAt = '22/12/2026')],
   ['prazo impossível', 'data.json', (d) => (d.tasks[0].dueDate = '2027-02-30')],
+  ['concluída sem data de conclusão', 'data.json', (d) => Object.assign(d.tasks[0], { status: 'done', completedAt: null })],
   ['hora impossível', 'data.json', (d) => (d.tasks[0].dueTime = '25:00')],
   ['id repetido', 'data.json', (d) => (d.tasks[1].id = d.tasks[0].id)],
   ['tema que não existe', 'data.json', (d) => (d.preferences.theme = 'roxo')],

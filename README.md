@@ -18,6 +18,8 @@ Abra o endereço que aparecer (normalmente http://localhost:5173). Para parar, a
 ## Usar no celular
 Abra https://meuhub-app.github.io/ e, em Mais, Configurações, siga a parte "Aplicativo" para instalar. Depois disso o app abre sem internet.
 
+No botão "+", escreva tudo em uma frase: `entregar relatório sexta 14h !alta #escola`. No PC, a tecla N faz o mesmo.
+
 Celular e PC têm dados separados. Para levar de um para o outro, use Backup: exporte em um e mescle no outro.
 
 ## Testar

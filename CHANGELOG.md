@@ -9,6 +9,7 @@
 - Tela Início: prioridade do dia, atrasadas, hoje e próximos 7 dias.
 - "O que faço agora?" sugere uma tarefa e explica o motivo. Modo foco: só uma tarefa na tela.
 - Revisão semanal em 4 etapas.
+- Listas grandes mostram 100 tarefas por vez.
 - Importar backup diz em que campos duas versões da mesma tarefa diferem.
 
 ## Fase 1 (22/12/2026)

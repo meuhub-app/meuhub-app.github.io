@@ -447,14 +447,15 @@ interface ParentSelectProps {
 }
 
 function ParentSelect({ kind, value, optional, onChange, shared }: ParentSelectProps) {
-  const parents = useItems(kind) ?? []
+  const parents = useItems(kind)
   const title = kinds[kind].title as (item: Item) => string
+  if (parents?.length === 0 && !optional) return <p className="font-semibold text-danger">Ainda não há nenhum item deste tipo. Crie primeiro: {kinds[kind].label.toLowerCase()}.</p>
   return (
-    <select {...shared} value={parents.some(({ id }) => id === value) ? value! : ''} onChange={(event) => onChange(event.target.value || null)}>
+    <select {...shared} value={parents?.some(({ id }) => id === value) ? value! : ''} onChange={(event) => onChange(event.target.value || null)}>
       <option value="" disabled={!optional}>
         {optional ? 'Nenhum' : 'Escolha'}
       </option>
-      {parents.map((parent) => (
+      {parents?.map((parent) => (
         <option key={parent.id} value={parent.id}>
           {title(parent as Item)}
         </option>

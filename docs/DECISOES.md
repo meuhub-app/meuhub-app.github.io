@@ -88,4 +88,10 @@ Escolhido pelo usuário em 22/12/2026, entre três desenhos feitos a partir das 
 - **A janela do evento tem "Salvar"**, ao contrário das outras: em um evento repetido é preciso escolher antes o que muda. Os dias trocados viram um evento separado, e a série guarda a exceção.
 - **Arrastar um evento repetido muda só aquele dia.** Para mudar a série, abra o evento.
 - **Avisos com hora marcada saem pelo calendário do celular** (arquivo `.ics`): um app web fechado não consegue tocar alarme sem um servidor.
+- **Revisão espaçada:** cartão novo ou recém-errado não perde facilidade de novo ao errar na mesma sessão; a perda conta uma vez por esquecimento. "Fácil" nunca volta antes de "Bom".
+- **Tempo de revisão entra nas horas de estudo**, com no máximo 1 minuto por cartão: deixar a tela aberta não conta.
+- **O foco é calculado pelo horário de início.** Terminado com o app fechado, é guardado na próxima vez que o Início ou o Estudo abrir. O id do registro vem do horário, para nunca contar em dobro.
+- **O relógio do foco fica só neste aparelho**; o tempo estudado entra no backup.
+- **O plano de estudos não é gravado:** é refeito a partir de hoje, com o que ainda não foi marcado. Por isso nunca fica velho.
+- **Planilhas do Excel antigas** (Windows-1252) são reconhecidas, para "ã" não virar outro sinal.
 - **Juntar PDFs precisa de uma biblioteca** (`pdf-lib`): o formato é complicado demais para escrever do zero com segurança. Espera o OK do usuário.

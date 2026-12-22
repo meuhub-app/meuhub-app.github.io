@@ -1,5 +1,15 @@
 # Mudanças
 
+## Pacote 5: estudo (22/12/2026)
+- Baralhos de cartões com revisão espaçada: Errei, Difícil, Bom e Fácil dizem quando o cartão volta. Teclas 1 a 4 no PC, e "Desfazer a última resposta".
+- Importar cartões de uma planilha (CSV) ou colando, sempre com prévia.
+- Foco (pomodoro) com tempos configuráveis, ligado a uma matéria. A conta continua com o app fechado.
+- Horas de estudo por semana e por matéria.
+- Quizzes seus, com explicação. O que você errar pode ir para o caderno de erros, e um erro pode virar cartão.
+- Plano: espalha os conteúdos da prova pelos dias, se refaz se você atrasar e avisa se não couber.
+- Redações com os 5 critérios do ENEM e a evolução das notas.
+- ENEM: conteúdos por área, simulados e porcentagem de acertos.
+
 ## Pacote 4: escola e agenda (22/12/2026)
 - Matérias com cor, sala e materiais, e a grade da semana.
 - Provas e trabalhos com peso, nota, conteúdos e grupo. A média pode ser simples, com pesos ou soma de pontos.

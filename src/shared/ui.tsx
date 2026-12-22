@@ -144,9 +144,8 @@ interface Bar {
   text: string
 }
 
-/** Gráfico de barras deitadas, com o valor escrito em cada uma. */
-export function Bars({ label, bars, color = 'blue' }: { label: string; bars: Bar[]; color?: Color }) {
-  const max = Math.max(...bars.map(({ value }) => value), 1)
+/** Gráfico de barras deitadas, com o valor escrito em cada uma. Sem `max`, a maior barra ocupa a largura toda. Em porcentagem, use 100. */
+export function Bars({ label, bars, color = 'blue', max = Math.max(...bars.map(({ value }) => value), 1) }: { label: string; bars: Bar[]; color?: Color; max?: number }) {
   return (
     <ul aria-label={label} className="grid gap-3">
       {bars.map((bar, i) => (

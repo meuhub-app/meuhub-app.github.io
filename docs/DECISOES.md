@@ -11,5 +11,8 @@
 - **Cópia interna antes de substituir dados ou migrar o banco.** O navegador não confirma se um arquivo baixado foi salvo.
 - **Fase 2 em três partes.** Era grande demais para entregar de uma vez.
 
+- **Código público no GitHub, publicado pelo GitHub Pages.** É grátis, não pede cartão e aceita a partir de 13 anos. O site só é publicado se lint, testes e build passarem.
+- **O caminho do site vem do GitHub na hora do build.** Mudar de endereço não exige mexer no código.
+
 ## Propostas aguardando resposta
-- **Endereço:** GitHub Pages em uma organização só do app (`nome.github.io`). O banco pertence ao endereço, e outro site na mesma conta dividiria o armazenamento.
+- **Endereço só do app:** mover para uma organização (`nome.github.io`). O banco pertence ao endereço, e outro site publicado na mesma conta dividiria o armazenamento com o Meu Hub.

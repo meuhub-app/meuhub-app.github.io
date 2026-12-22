@@ -43,7 +43,7 @@ Ao começar uma conversa nova, leia `CLAUDE.md` e `docs/PROGRESSO.md` antes de f
 
 | Tema | Resposta |
 |---|---|
-| Nome do app | Meu Hub (provisório) |
+| Nome do app | Meu Hub |
 | Celular (Android ou iPhone, e versão) | |
 | Navegador no PC | |
 | Cor de destaque | |
@@ -53,7 +53,7 @@ Ao começar uma conversa nova, leia `CLAUDE.md` e `docs/PROGRESSO.md` antes de f
 | Como a média é calculada (e se há recuperação) | |
 | Limite de faltas | |
 | Cidade para o clima | |
-| Já tenho conta no GitHub? | |
+| Já tenho conta no GitHub? | Sim |
 
 ## 2. VISÃO
 

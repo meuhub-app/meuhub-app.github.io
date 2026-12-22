@@ -1,10 +1,10 @@
 # Progresso
 
-**Fase atual:** 1 (Base) · **Último passo concluído:** 1 · **Atualizado em:** 22/12/2026
+**Fase atual:** 1 (Base) · **Último passo concluído:** 2 · **Atualizado em:** 22/12/2026
 
 ## Fase 1
 - [x] 1. Projeto e documentos
-- [ ] 2. Publicação no endereço definitivo
+- [x] 2. Publicação em https://villamarimluiz-boop.github.io/meu-hub/ (falta o usuário abrir no celular)
 - [ ] 3. Proposta visual (parar para aprovação)
 - [ ] 4. Layout e temas
 - [ ] 5. Tarefa mínima com salvamento automático
@@ -14,12 +14,8 @@
 - [ ] 9. Importar backup (mesclar, substituir, voltar atrás)
 - [ ] 10. Revisão final
 
-## Falta responder antes do passo 2
-- Nome definitivo do app (entra no endereço, que não pode mudar depois)
-- A conta do GitHub conectada neste PC é a certa?
-- O código pode ser público? (exigência do GitHub Pages grátis)
-
-## Falta responder depois
+## Falta responder
+- **Antes de guardar qualquer dado real:** o endereço atual é o definitivo, ou o app vai para uma organização só dele? Depois disso, trocar faz o app parecer vazio.
 - Cor de destaque (passo 3)
 - Celular e navegador do PC (passo 7)
 

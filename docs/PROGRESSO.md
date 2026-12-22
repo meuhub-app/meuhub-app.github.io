@@ -1,12 +1,12 @@
 # Progresso
 
-**Agora:** pacotes de funções novas, com imagens novas (o usuário pediu todos em 22/12/2026) · **Último concluído:** Pacote 3 · **Atualizado em:** 22/12/2026
+**Agora:** pacotes de funções novas, com imagens novas (o usuário pediu todos em 22/12/2026) · **Último concluído:** Pacote 4 · **Atualizado em:** 22/12/2026
 
 ## Pacotes (a ordem está no fim da seção 10 do SPEC)
 - [x] 1. WhatsApp, Teams, extensão, pets, busca e imagens novas
 - [x] 2. Notas
 - [x] 3. Ferramentas (falta juntar PDFs, que precisa do OK para uma biblioteca)
-- [ ] 4. Escola e agenda
+- [x] 4. Escola e agenda
 - [ ] 5. Estudo
 - [ ] 6. Hábitos e saúde
 - [ ] 7. Dinheiro, lazer, pessoas, casa, projetos e lembranças
@@ -15,6 +15,7 @@
 **Não testado no Pacote 1** (depende das contas e aparelhos do usuário): abrir o WhatsApp de verdade, compartilhar no Android, a extensão instalada no Chrome ou Edge.
 **Não testado no Pacote 2:** gravar áudio com um microfone de verdade e tirar foto pela câmera do celular.
 **Não testado no Pacote 3:** ler o QR code com a câmera de um celular.
+**Não testado no Pacote 4:** abrir o arquivo `.ics` no calendário de um celular, e arrastar itens da agenda com o mouse (a regra por trás tem teste; criar bloco arrastando foi testado).
 
 ## Fase 1 (aprovada pelo usuário em 22/12/2026)
 - [x] 1. Projeto e documentos

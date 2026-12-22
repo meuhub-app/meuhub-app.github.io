@@ -49,6 +49,13 @@ export function datesBetween(repeat: Repeat, from: string, to: string) {
   return dates
 }
 
+/** A data nova dá o ritmo. Quem repetia só no dia da semana da data acompanha a mudança. */
+export function moveRepeat(repeat: Repeat, day: string): Repeat {
+  const [only, ...others] = repeat.weekdays
+  const follows = others.length === 0 && only === getDay(parseISO(repeat.anchor))
+  return { ...repeat, anchor: day, weekdays: follows ? [getDay(parseISO(day))] : repeat.weekdays }
+}
+
 const weekdayName = new Intl.DateTimeFormat('pt-BR', { weekday: 'short' })
 const dayAndMonth = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short' })
 const andList = new Intl.ListFormat('pt-BR')

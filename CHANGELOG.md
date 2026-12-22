@@ -1,5 +1,17 @@
 # Mudanças
 
+## Pacote 4: escola e agenda (22/12/2026)
+- Matérias com cor, sala e materiais, e a grade da semana.
+- Provas e trabalhos com peso, nota, conteúdos e grupo. A média pode ser simples, com pesos ou soma de pontos.
+- "Quanto preciso tirar" no período e no ano. Nota que ainda não saiu não conta como zero.
+- Faltas com aviso ao chegar em 75% do limite, e "o que levar" no próximo dia de aula.
+- Agenda por dia, semana e mês, com aulas, provas, tarefas e eventos juntos.
+- Eventos que se repetem: mudar ou excluir só um dia, dele em diante ou todos, sempre com "Desfazer".
+- No PC, arrastar muda o dia e a hora, e arrastar no vazio cria um evento.
+- Baixar a agenda para o calendário do celular, que toca os avisos.
+- Escrever `prova de história sexta` no botão "+" cria a prova na matéria.
+- Corrigido: ao trocar de tela, ela podia abrir no meio em vez de no começo.
+
 ## Pacote 3: ferramentas (22/12/2026)
 - Calculadora simples e científica, com as últimas contas.
 - Conversor de comprimento, massa, temperatura, volume, área, velocidade, tempo, energia e dados.

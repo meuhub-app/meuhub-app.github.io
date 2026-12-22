@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { Repeat } from './db/db.ts'
-import { nextDate, repeatText } from './repeat.ts'
+import { datesBetween, nextDate, repeatText } from './repeat.ts'
 
 const repeat = (unit: Repeat['unit'], anchor: string, every = 1, weekdays: number[] = []): Repeat => ({
   unit,
@@ -58,4 +58,11 @@ test.each([
   [repeat('year', '2028-02-29'), 'Todo ano, 29 de fev.'],
 ])('explica a repetição em palavras (%#)', (rule, text) => {
   expect(repeatText(rule)).toBe(text)
+})
+
+test('todas as datas entre dois dias, com os limites incluídos', () => {
+  expect(datesBetween(repeat('week', '2027-03-01', 1, [1, 3]), '2027-03-01', '2027-03-10')).toEqual(['2027-03-01', '2027-03-03', '2027-03-08', '2027-03-10'])
+  expect(datesBetween(repeat('month', '2027-01-31'), '2027-02-28', '2027-03-31')).toEqual(['2027-02-28', '2027-03-31'])
+  expect(datesBetween(repeat('day', '2027-03-05'), '2027-03-01', '2027-03-06')).toEqual(['2027-03-05', '2027-03-06'])
+  expect(datesBetween(repeat('year', '2027-05-10'), '2027-01-01', '2027-02-01')).toEqual([])
 })

@@ -83,4 +83,9 @@ Escolhido pelo usuário em 22/12/2026, entre três desenhos feitos a partir das 
 - **O QR code é calculado pelo próprio app** (cerca de 200 linhas), sem biblioteca. O teste compara com valores conhecidos da norma e lê o código de volta com um leitor escrito à parte.
 - **Na calculadora, "200 + 10%" dá 220**, como na calculadora do celular.
 - **Sorteios e senhas usam o gerador seguro do navegador**, sem dar mais chance a nenhum resultado.
+- **Aulas previstas no ano:** contadas pelas datas do ano letivo ou, sem elas, 40 semanas de grade. A pessoa pode escrever o número certo.
+- **A nota necessária é sempre arredondada para cima** (6,66 vira 6,7). Recuperação ainda não entra na conta.
+- **A janela do evento tem "Salvar"**, ao contrário das outras: em um evento repetido é preciso escolher antes o que muda. Os dias trocados viram um evento separado, e a série guarda a exceção.
+- **Arrastar um evento repetido muda só aquele dia.** Para mudar a série, abra o evento.
+- **Avisos com hora marcada saem pelo calendário do celular** (arquivo `.ics`): um app web fechado não consegue tocar alarme sem um servidor.
 - **Juntar PDFs precisa de uma biblioteca** (`pdf-lib`): o formato é complicado demais para escrever do zero com segurança. Espera o OK do usuário.

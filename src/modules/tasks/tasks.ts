@@ -1,6 +1,6 @@
-import { getDay, parseISO } from 'date-fns'
-import { db, newTask, type Repeat, type Task } from '../../shared/db/db.ts'
+import { db, newTask, type Task } from '../../shared/db/db.ts'
 import { dayOf, formatDay } from '../../shared/dates.ts'
+import { moveRepeat } from '../../shared/repeat.ts'
 import { nextOccurrence } from './nextOccurrence.ts'
 
 export function listTasks() {
@@ -43,13 +43,6 @@ function cleanFields<T extends TaskChanges>(changes: T): T {
     clean.subtasks = clean.subtasks.map((part) => ({ ...part, title: part.title.trim() })).filter((part) => part.title)
   }
   return clean
-}
-
-/** O prazo novo dá o ritmo. Quem repetia só no dia da semana do prazo acompanha a mudança. */
-export function moveRepeat(repeat: Repeat, dueDate: string): Repeat {
-  const [only, ...others] = repeat.weekdays
-  const follows = others.length === 0 && only === getDay(parseISO(repeat.anchor))
-  return { ...repeat, anchor: dueDate, weekdays: follows ? [getDay(parseISO(dueDate))] : repeat.weekdays }
 }
 
 /** Etiqueta é uma palavra só, sem #. Maiúsculas não criam outra etiqueta. */

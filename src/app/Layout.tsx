@@ -1,6 +1,6 @@
 import { Ellipsis, House, PanelLeft, Plus, type LucideIcon } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router'
 import { readPreference, savePreference } from '../shared/preference.ts'
 import { BackupNotice } from './BackupNotice.tsx'
 import { appLinks } from './links.ts'
@@ -36,12 +36,20 @@ export function Layout() {
   const [sidebar, setSidebar] = useState(() => readPreference('sidebar', ['open', 'closed'], 'open'))
   const open = sidebar === 'open'
   const { pathname } = useLocation()
+  const navigation = useNavigationType()
   const active = useModules()
   const sidebarLinks = [homeLink, ...active.map(({ path, name, icon }) => ({ to: path, label: name, icon })), ...appLinks]
   // O quarto lugar da barra do celular: Estudo, ou o primeiro módulo ligado depois de Tarefas.
   const second = active.find(({ id }) => id === 'study') ?? active[1]
 
   useShortcuts()
+
+  useLayoutEffect(() => {
+    // Tela nova começa no topo. No "voltar", o navegador devolve a altura em que a pessoa estava.
+    if (navigation !== 'POP') scrollTo(0, 0)
+    // Só a troca de tela conta: abrir uma janela muda o endereço, mas não a tela.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname])
 
   function toggleSidebar() {
     const next = open ? 'closed' : 'open'

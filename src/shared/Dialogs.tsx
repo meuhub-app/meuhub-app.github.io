@@ -30,7 +30,7 @@ export interface FormField {
   noun?: string
   min?: number
   max?: number
-  /** Só números inteiros. */
+  /** Só números inteiros. Em `choice`, a opção é gravada como número. */
   whole?: boolean
   /** Ocupa meia largura. */
   half?: boolean
@@ -50,6 +50,8 @@ export interface FormDef<K extends Kind = Kind> {
   extra?: (item: Item<K>) => ReactNode
   /** Ajusta os valores antes de gravar, quando um campo depende de outro. */
   prepare?: (values: Fields[K]) => Fields[K]
+  /** O que está errado entre dois campos (fim antes do começo, por exemplo). Enquanto houver, nada é gravado. */
+  problem?: (values: Fields[K]) => string | false | undefined
 }
 export type Forms = { [K in Kind]?: FormDef<K> }
 
@@ -109,6 +111,7 @@ function ItemForm({ form, kind, item, initial, onClosed, onTrash }: ItemFormProp
   const [wrong, setWrong] = useState<string[]>([])
   const visible = form.fields.filter(({ when }) => !when || when(values))
   const [first, ...others] = visible
+  const problem = wrong.length === 0 && form.problem?.(clean(values, form) as never)
 
   useLayoutEffect(() => {
     const element = dialog.current
@@ -123,7 +126,7 @@ function ItemForm({ form, kind, item, initial, onClosed, onTrash }: ItemFormProp
     setWrong(bad && item ? [...new Set([...wrong, field.name])] : wrong.filter((name) => name !== field.name))
     if (!item) return savePreference(draft, JSON.stringify(next))
     // Campo inválido não é gravado: fica o último valor bom.
-    if (!bad) {
+    if (!bad && !form.problem?.(clean(next, form) as never)) {
       const prepared = form.prepare ? (form.prepare(clean(next, form) as never) as Values) : { [field.name]: cleanValue(field, value) }
       lastSave.current = save(updateItem(item.id, prepared))
     }
@@ -138,6 +141,7 @@ function ItemForm({ form, kind, item, initial, onClosed, onTrash }: ItemFormProp
     if (item) return close()
     const bad = visible.filter((field) => !isValid(field, values[field.name])).map(({ name }) => name)
     setWrong(bad)
+    if (form.problem?.(clean(values, form) as never)) return
     if (bad.length > 0) return document.getElementById(`${kind}-${bad[0]}`)?.focus()
     const { parentId, tags, ...rest } = clean(values, form)
     const ready = (form.prepare ? form.prepare(rest as never) : rest) as Fields[Kind]
@@ -192,7 +196,7 @@ function ItemForm({ form, kind, item, initial, onClosed, onTrash }: ItemFormProp
         </div>
         <div className="border-t border-line p-3.5 md:px-7">
           <p role="alert" className="font-semibold text-danger not-empty:mb-3">
-            {error || (wrong.length > 0 && 'Confira os campos marcados.')}
+            {error || problem || (wrong.length > 0 && 'Confira os campos marcados.')}
           </p>
           <div className="flex justify-between gap-2">
             {item ? (
@@ -233,6 +237,35 @@ function ItemForm({ form, kind, item, initial, onClosed, onTrash }: ItemFormProp
         </div>
       </form>
     </dialog>
+  )
+}
+
+/** Campos soltos em uma tela, salvos a cada mudança. Para os ajustes de um módulo. */
+export function AutoForm({ id, fields, initial, onSave }: { id: string; fields: FormField[]; initial: Values; onSave: (changes: any) => void }) {
+  const [values, setValues] = useState(initial)
+  const [wrong, setWrong] = useState<string[]>([])
+  return (
+    <div className="grid grid-cols-2 gap-x-3 gap-y-5">
+      {fields
+        .filter(({ when }) => !when || when(values))
+        .map((field) => (
+          <div key={field.name} className={field.half ? '' : 'col-span-2'}>
+            <Control
+              id={`${id}-${field.name}`}
+              field={field}
+              big={false}
+              values={values}
+              wrong={wrong.includes(field.name)}
+              onChange={(value) => {
+                setValues({ ...values, [field.name]: value })
+                const bad = !isValid(field, value)
+                setWrong(bad ? [...new Set([...wrong, field.name])] : wrong.filter((name) => name !== field.name))
+                if (!bad) onSave({ [field.name]: cleanValue(field, value) })
+              }}
+            />
+          </div>
+        ))}
+    </div>
   )
 }
 
@@ -319,7 +352,7 @@ function Control({ id, field, big, values, wrong, onChange }: ControlProps) {
     if (type === 'parent') return <ParentSelect kind={field.kind!} value={value} optional={optional} onChange={onChange} shared={shared} />
     if (type === 'choice') {
       return (
-        <select {...shared} value={value ?? ''} onChange={(event) => onChange(event.target.value || null)}>
+        <select {...shared} value={value ?? ''} onChange={(event) => onChange(event.target.value === '' ? null : field.whole ? Number(event.target.value) : event.target.value)}>
           {optional && <option value="">Nenhum</option>}
           {Object.entries(options!).map(([key, name]) => (
             <option key={key} value={key}>

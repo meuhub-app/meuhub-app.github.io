@@ -52,4 +52,6 @@ export interface CalendarItem {
   color: Color
   to: string
   done?: boolean
+  /** Muda o dia (e a hora, se vier uma). Devolve como desfazer. Sem ela, o item não pode ser arrastado. */
+  move?: (day: string, time?: string) => Promise<() => Promise<unknown>>
 }

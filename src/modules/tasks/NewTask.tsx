@@ -5,7 +5,7 @@ import { formatDay } from '../../shared/dates.ts'
 import { Field } from '../../shared/Field.tsx'
 import { readStored, savePreference } from '../../shared/preference.ts'
 import type { AddOption } from '../../shared/module.ts'
-import type { Save } from '../../shared/useSave.ts'
+import { useOnce, type Save } from '../../shared/useSave.ts'
 import { ListOptions, PriorityOptions } from './options.tsx'
 import { parsePhrase, type PhraseFields } from '../../shared/phrase.ts'
 import { createTask } from './tasks.ts'
@@ -47,6 +47,7 @@ export function NewTask({ lists, today, defaults, draft, others, save, onClose }
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [phrase, today])
 
+  const once = useOnce()
   const understood = parsePhrase(phrase, today)
   const fields = { ...understood, dueDate: understood.dueDate ?? defaults.dueDate, listId: defaults.listId, ...edits }
 
@@ -75,12 +76,14 @@ export function NewTask({ lists, today, defaults, draft, others, save, onClose }
     navigate(option.path, { replace: true, state: { initial } })
   }
 
-  async function submit(event: FormEvent) {
+  function submit(event: FormEvent) {
     event.preventDefault()
-    // Procura de novo: quem digita rápido e aperta Enter chega antes da resposta.
-    const found = await findMatch(phrase, today, others)
-    if (found) return follow(found)
-    await saveTask()
+    once(async () => {
+      // Procura de novo: quem digita rápido e aperta Enter chega antes da resposta.
+      const found = await findMatch(phrase, today, others)
+      if (found) return follow(found)
+      await saveTask()
+    })
   }
 
   async function saveTask() {
@@ -125,7 +128,7 @@ export function NewTask({ lists, today, defaults, draft, others, save, onClose }
           <button type="submit" className="button button-primary">
             Conferir e salvar
           </button>
-          <button type="button" onClick={saveTask} className="button bg-surface">
+          <button type="button" onClick={() => once(saveTask)} className="button bg-surface">
             Salvar como tarefa
           </button>
         </div>

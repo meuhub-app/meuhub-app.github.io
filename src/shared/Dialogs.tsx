@@ -10,7 +10,7 @@ import { Favorite } from './Favorite.tsx'
 import { formatMoney, formatNumber, parseMoney, parseNumber } from './money.ts'
 import { Parts } from './Parts.tsx'
 import { readStored, savePreference } from './preference.ts'
-import { useSave } from './useSave.ts'
+import { useOnce, useSave } from './useSave.ts'
 import { useUndo } from './useUndo.tsx'
 
 type Values = Record<string, any>
@@ -108,6 +108,7 @@ function ItemForm({ form, kind, item, initial, onClosed, onTrash }: ItemFormProp
   const lastSave = useRef(Promise.resolve(true))
   const after = useRef<() => void>(undefined)
   const [save, error] = useSave()
+  const once = useOnce()
   const draft = `draft-${kind}`
   const [values, setValues] = useState<Values>(() => item ?? { parentId: null, tags: [], ...form.start(), ...(initial ?? readDraft(draft)) })
   const [wrong, setWrong] = useState<string[]>([])
@@ -138,7 +139,7 @@ function ItemForm({ form, kind, item, initial, onClosed, onTrash }: ItemFormProp
     savePreference(draft, '')
   }
 
-  async function submit(event: FormEvent) {
+  function submit(event: FormEvent) {
     event.preventDefault()
     if (item) return close()
     const bad = visible.filter((field) => !isValid(field, values[field.name])).map(({ name }) => name)
@@ -147,10 +148,11 @@ function ItemForm({ form, kind, item, initial, onClosed, onTrash }: ItemFormProp
     if (bad.length > 0) return document.getElementById(`${kind}-${bad[0]}`)?.focus()
     const { parentId, tags, ...rest } = clean(values, form)
     const ready = (form.prepare ? form.prepare(rest as never) : rest) as Fields[Kind]
-    if (await save(createItem(kind, ready, { parentId, tags }))) {
+    once(async () => {
+      if (!(await save(createItem(kind, ready, { parentId, tags })))) return
       clearDraft()
       dialog.current?.close()
-    }
+    })
   }
 
   async function close() {

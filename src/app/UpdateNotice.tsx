@@ -14,6 +14,14 @@ export function UpdateNotice() {
     },
   })
 
+  async function update() {
+    const waiting = (await navigator.serviceWorker.getRegistration())?.waiting
+    if (!waiting) return location.reload()
+    // Na primeira visita, a biblioteca não recarrega a página sozinha.
+    waiting.addEventListener('statechange', () => waiting.state === 'activated' && location.reload())
+    updateServiceWorker()
+  }
+
   return (
     <div role="status">
       {needRefresh && (
@@ -21,7 +29,7 @@ export function UpdateNotice() {
           Há uma versão nova do app.
           <button
             type="button"
-            onClick={() => updateServiceWorker()}
+            onClick={update}
             className="button button-primary shrink-0"
           >
             Atualizar

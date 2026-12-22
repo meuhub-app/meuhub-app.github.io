@@ -26,6 +26,10 @@
 
 **Conferido em 22/12/2026, em todas as telas (67):** 768 e 1440 px, e tema escuro em 1440 px, sem texto cortado, botão pequeno, contraste baixo nem erro no console. Com 5.000 tarefas, Início, Tarefas, Agenda e Busca abrem em menos de meio segundo neste PC.
 
+**Atualização e modo sem internet, testados em 22/12/2026 com a versão pronta** (`npm run preview`; o painel do Claude não instala o service worker em sites de fora): Pacote 7 com dados, "Atualizar" para a versão nova sem perder nada, e o app abrindo com o servidor desligado.
+
+**Publicação:** o GitHub às vezes falha na entrega com "Fetching artifact metadata failed", depois de testes e build passarem. Repetir a publicação resolveu nas duas vezes.
+
 ## Fase 1 (aprovada pelo usuário em 22/12/2026)
 - [x] 1. Projeto e documentos
 - [x] 2. Publicação em https://meuhub-app.github.io/ (falta o usuário abrir no celular)
@@ -57,7 +61,7 @@
 - [x] Três desenhos novos a partir das fotos da pesquisa. O usuário escolheu o **Linha do dia**. Motivos em `DECISOES.md`.
 - [x] Aplicado no app inteiro. Conferido em 360, 768 e 1440 px, com as 3 cores e os temas claro e escuro: contraste, tamanho dos botões, teclado, telas vazias, importar backup e 5.000 tarefas.
 - [ ] O usuário ver no celular e no PC e dizer se aprova.
-- **Não testado:** celular de verdade, iPhone, Firefox, e abrir sem internet em um navegador comum depois desta mudança (só foi conferido que todos os arquivos entram na lista offline).
+- **Não testado:** celular de verdade, iPhone, Firefox, e abrir sem internet no navegador do usuário (no painel de testes funcionou).
 
 **Testes neste PC:** não abrir navegador escondido (as janelas aparecem no Alt+Tab do usuário). Testar no painel do Claude, uma página por vez.
 

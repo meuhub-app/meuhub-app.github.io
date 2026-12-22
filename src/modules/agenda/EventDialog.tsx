@@ -10,7 +10,7 @@ import { updateItem } from '../../shared/db/items.ts'
 import { readStored, savePreference } from '../../shared/preference.ts'
 import { RepeatFields } from '../../shared/RepeatFields.tsx'
 import { Pills } from '../../shared/ui.tsx'
-import { useSave } from '../../shared/useSave.ts'
+import { useOnce, useSave } from '../../shared/useSave.ts'
 import { removeEvent, saveEvent, type Event, type EventValues, type Scope } from './events.ts'
 
 const DRAFT = 'draft-event'
@@ -37,6 +37,7 @@ function EventForm({ event, day, initial, onClosed, onDone }: EventDialogProps &
   const dialog = useRef<HTMLDialogElement>(null)
   const after = useRef<() => void>(undefined)
   const [save, error] = useSave()
+  const once = useOnce()
   const [problem, setProblem] = useState('')
   const [scope, setScope] = useState<Scope>('one')
   const [values, setValues] = useState<EventValues>(() =>
@@ -62,17 +63,19 @@ function EventForm({ event, day, initial, onClosed, onDone }: EventDialogProps &
     dialog.current?.close()
   }
 
-  async function submit(submitted: FormEvent) {
+  function submit(submitted: FormEvent) {
     submitted.preventDefault()
     const { title, day: chosen, start, end, repeat, until } = values
     if (!title.trim()) return setProblem('Escreva o nome do evento.')
     if (!chosen) return setProblem('Escolha o dia.')
     if (start && end && end <= start) return setProblem('O fim precisa ser depois do começo.')
     if (repeat && until && until < chosen) return setProblem('A repetição termina antes do primeiro dia.')
-    let undo: () => Promise<unknown> = async () => {}
-    if (!(await save(saveEvent({ ...values, end: start ? end : null }, event, event && day, event?.repeat ? scope : 'all').then((back) => (undo = back))))) return
-    savePreference(DRAFT, '')
-    finish(event ? 'Evento mudado' : 'Evento criado', undo)
+    once(async () => {
+      let undo: () => Promise<unknown> = async () => {}
+      if (!(await save(saveEvent({ ...values, end: start ? end : null }, event, event && day, event?.repeat ? scope : 'all').then((back) => (undo = back))))) return
+      savePreference(DRAFT, '')
+      finish(event ? 'Evento mudado' : 'Evento criado', undo)
+    })
   }
 
   async function remove() {

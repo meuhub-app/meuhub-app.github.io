@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 
 export type Save = (action: Promise<unknown>) => Promise<boolean>
 
@@ -18,6 +18,20 @@ export function useSave(): [save: Save, error: string] {
   }, [])
 
   return [save, error]
+}
+
+/** Ignora o segundo toque enquanto o primeiro ainda está salvando, para não gravar em dobro. */
+export function useOnce() {
+  const busy = useRef(false)
+  return async (action: () => Promise<unknown>) => {
+    if (busy.current) return
+    busy.current = true
+    try {
+      await action()
+    } finally {
+      busy.current = false
+    }
+  }
 }
 
 function saveErrorMessage(error: unknown) {

@@ -8,6 +8,8 @@
 - Tour de quatro telas para quem abre o app pela primeira vez.
 - Configurações: ordem do menu e dia em que a semana começa.
 - Backup: "Enviar para outro app", nos aparelhos que aceitam.
+- Corrigido: "Atualizar" não fazia nada se a versão nova saísse durante a primeira visita ao site.
+- Corrigido: tocar duas vezes em "Salvar", muito rápido, podia gravar em dobro.
 
 ## Pacote 7: projetos e vida (22/12/2026)
 - **Projetos:** quadro com colunas editáveis, etapas, versões, bugs, ideias, código com botão de copiar, links, cores e fotos. As tarefas do quadro são as mesmas da tela Tarefas. Modelo "Jogo no Roblox", com mecânicas, itens, mapas e preços em Robux.

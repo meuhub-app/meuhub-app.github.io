@@ -5,6 +5,7 @@ import { useSettings } from '../../shared/db/settings.ts'
 import { Bars, Pills, Row, Rows, Section, Stat, Stats } from '../../shared/ui.tsx'
 import { useDialogs } from '../../shared/useDialogs.ts'
 import { useWeekStart } from '../../shared/weekStart.ts'
+import { City } from './City.tsx'
 import { Pomodoro } from './Pomodoro.tsx'
 import { pomodoroDefaults, SETTINGS_KEY } from './pomodoro.ts'
 import { formatMinutes, minutesBySubject, minutesByWeek, total } from './study.ts'
@@ -45,6 +46,7 @@ export function FocusTab() {
               <Stat label="Semana passada" value={formatMinutes(weeks.at(-2)!.minutes)} />
               <Stat label="Desde o começo" value={formatMinutes(total(sessions))} />
             </Stats>
+            <City minutes={total(sessions)} />
             <div className="mt-3 grid items-start gap-3 lg:grid-cols-2">
               <div className="card grid gap-4">
                 <h3 className="font-bold">Por semana</h3>

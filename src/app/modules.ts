@@ -13,7 +13,8 @@ import { projectsModule } from '../modules/projects/index.ts'
 import { schoolModule } from '../modules/school/index.ts'
 import { studyModule } from '../modules/study/index.ts'
 import { toolsModule } from '../modules/tools/index.ts'
+import { weatherModule } from '../modules/weather/index.ts'
 import type { AppModule } from '../shared/module.ts'
 
 // Módulo novo = uma linha aqui. O botão "+" abre o primeiro.
-export const modules: [AppModule, ...AppModule[]] = [tasksModule, agendaModule, schoolModule, studyModule, habitsModule, notesModule, projectsModule, moneyModule, healthModule, leisureModule, peopleModule, homeModule, memoriesModule, petsModule, toolsModule]
+export const modules: [AppModule, ...AppModule[]] = [tasksModule, agendaModule, schoolModule, studyModule, habitsModule, notesModule, projectsModule, moneyModule, healthModule, leisureModule, peopleModule, homeModule, memoriesModule, petsModule, weatherModule, toolsModule]

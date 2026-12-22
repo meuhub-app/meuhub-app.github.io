@@ -17,4 +17,5 @@ export const healthModule: AppModule = {
   ],
   HomeCard: lazy(() => import('./HomeCard.tsx')),
   calendar: () => import('./health.ts'),
+  reminders: () => import('./health.ts'),
 }

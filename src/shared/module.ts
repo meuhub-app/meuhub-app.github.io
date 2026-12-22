@@ -31,6 +31,19 @@ export interface AppModule {
   HomeCard?: ComponentType
   /** O que o módulo mostra no calendário, entre dois dias. */
   calendar?: () => Promise<{ calendar: (from: string, to: string) => Promise<CalendarItem[]> }>
+  /** O que avisa na hora, mas não aparece no calendário (remédios). */
+  reminders?: () => Promise<{ reminders: (day: string) => Promise<Reminder[]> }>
+}
+
+export interface Reminder {
+  id: string
+  time: string
+  title: string
+  label: string
+  to: string
+  /** Quantos minutos antes e depois da hora o aviso vale. */
+  before: number
+  after: number
 }
 
 export interface AddOption {
@@ -52,6 +65,8 @@ export interface CalendarItem {
   color: Color
   to: string
   done?: boolean
+  /** Não vira aviso: as aulas, que são muitas por dia. */
+  silent?: boolean
   /** Muda o dia (e a hora, se vier uma). Devolve como desfazer. Sem ela, o item não pode ser arrastado. */
   move?: (day: string, time?: string) => Promise<() => Promise<unknown>>
 }

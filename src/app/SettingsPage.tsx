@@ -1,9 +1,14 @@
 import { useState } from 'react'
-import { appearance, applyAppearance, readPreference, type AppearanceName } from '../shared/preference.ts'
+import { Link } from 'react-router'
+import { appearance, applyAppearance, readPreference, saveStoredList, type AppearanceName } from '../shared/preference.ts'
 import { Screen } from '../shared/Screen.tsx'
+import { Pills } from '../shared/ui.tsx'
+import { useWeekStart, WEEK_START } from '../shared/weekStart.ts'
 import { ConnectSettings } from './ConnectSettings.tsx'
 import { ModuleSettings } from './ModuleSettings.tsx'
 import { InstallSettings, StorageSettings } from './DeviceSettings.tsx'
+import { NoticeSettings } from './NoticeSettings.tsx'
+import { PinSettings } from './PinSettings.tsx'
 
 const labels = {
   dark: 'Escuro',
@@ -16,17 +21,25 @@ const labels = {
 }
 
 export function SettingsPage() {
+  const weekStart = useWeekStart()
   return (
     <Screen title="Configurações" cover={{ color: 'amber', art: 'settings' }}>
       <section className="card mt-4">
         <h2 className="heading">Aparência</h2>
         <AppearanceChoice name="theme" legend="Tema" />
         <AppearanceChoice name="accent" legend="Cor de destaque" />
+        <h3 className="mt-5 mb-2 font-semibold">A semana começa em</h3>
+        <Pills label="A semana começa em" options={{ d0: 'Domingo', d1: 'Segunda' }} value={weekStart === 1 ? 'd1' : 'd0'} onChange={(day) => saveStoredList(WEEK_START, [day.slice(1)])} />
       </section>
       <ModuleSettings />
+      <NoticeSettings />
+      <PinSettings />
       <ConnectSettings />
       <InstallSettings />
       <StorageSettings />
+      <Link to="/tour" className="button mt-5">
+        Ver como o app funciona
+      </Link>
     </Screen>
   )
 }

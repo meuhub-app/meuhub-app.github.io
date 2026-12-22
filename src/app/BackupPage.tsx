@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
-import { downloadBackup, lastBackupAt } from '../shared/backup/export.ts'
+import { canShareBackup, downloadBackup, lastBackupAt, shareBackup } from '../shared/backup/export.ts'
 import { Screen } from '../shared/Screen.tsx'
 import { ImportBackup } from './ImportBackup.tsx'
 
@@ -23,6 +23,19 @@ export function Component() {
     }
   }
 
+  async function share() {
+    setMessage('')
+    setError('')
+    try {
+      setMessage(`Arquivo enviado: ${await shareBackup()}. Confira se ele chegou.`)
+    } catch (reason) {
+      // Fechar o menu do sistema não é erro.
+      if ((reason as Error).name === 'AbortError') return
+      console.error(reason)
+      setError('O arquivo não foi enviado. Use “Exportar backup”.')
+    }
+  }
+
   return (
     <Screen
       cover={{ color: 'cyan', art: 'backup' }}
@@ -35,9 +48,16 @@ export function Component() {
           {last === undefined ? ' ' : last ? `Último backup: ${dateTime.format(new Date(last))}.` : 'Nenhum backup feito neste aparelho.'}
         </p>
         <p className="mt-2 max-w-prose text-muted">O arquivo leva tudo, inclusive a lixeira. Ele não tem senha: quem abrir consegue ler.</p>
-        <button type="button" onClick={exportBackup} className="button button-primary mt-4">
-          Exportar backup
-        </button>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button type="button" onClick={exportBackup} className="button button-primary">
+            Exportar backup
+          </button>
+          {canShareBackup() && (
+            <button type="button" onClick={share} className="button">
+              Enviar para outro app
+            </button>
+          )}
+        </div>
         <p role="status" className="wrap-anywhere not-empty:mt-4">
           {message}
         </p>

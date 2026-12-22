@@ -76,7 +76,7 @@ export async function calendar(from: string, to: string): Promise<CalendarItem[]
     for (const slot of classesOn(day, slots, settings)) {
       const subject = subjectOf(slot.parentId)
       if (!subject) continue
-      items.push({ id: `${slot.id} ${day}`, day, time: slot.start, end: slot.end, title: subject.name, label: 'Aula', color: subject.color, to: `/escola/${subject.id}` })
+      items.push({ id: `${slot.id} ${day}`, day, time: slot.start, end: slot.end, title: subject.name, label: 'Aula', color: subject.color, to: `/escola/${subject.id}`, silent: true })
     }
   }
   return items

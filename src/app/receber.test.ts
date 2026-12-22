@@ -2,7 +2,7 @@ import { expect, test, vi } from 'vitest'
 
 test('o texto compartilhado por outro app vai para depois do #, que não sai do aparelho', async () => {
   let listen = (_event: unknown) => {}
-  vi.stubGlobal('self', { addEventListener: (_name: string, listener: typeof listen) => (listen = listener), registration: { scope: 'https://exemplo.com/' } })
+  vi.stubGlobal('self', { addEventListener: (name: string, listener: typeof listen) => void (name === 'fetch' && (listen = listener)), registration: { scope: 'https://exemplo.com/' } })
   // @ts-expect-error: é um script comum do service worker, sem tipos.
   await import('../../public/receber.js')
 

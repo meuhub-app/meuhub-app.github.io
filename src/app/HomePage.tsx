@@ -6,6 +6,7 @@ import { useClock } from '../shared/dates.ts'
 import { useStoredList } from '../shared/preference.ts'
 import { HOME_HIDDEN, HOME_ORDER, HOME_WIDE, inOrder } from './homeCards.ts'
 import { Sky } from './Sky.tsx'
+import { TourInvite } from './TourInvite.tsx'
 import { useModules } from './useModules.ts'
 
 const weekday = new Intl.DateTimeFormat('pt-BR', { weekday: 'long' })
@@ -28,6 +29,7 @@ export function HomePage() {
         <h1 className="title first-letter:uppercase max-md:max-w-60">{`${weekday.format(now).replace('-feira', '')}, ${dayAndMonth.format(now)}`}</h1>
         <div className="mt-5">{all('HomeAction')}</div>
       </Sky>
+      <TourInvite />
       <div className="mt-4">{all('Home')}</div>
       {cards.length > 0 && (
         <section aria-label="Seus cartões" className="mt-9">

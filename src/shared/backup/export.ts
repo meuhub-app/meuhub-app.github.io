@@ -62,6 +62,17 @@ export async function downloadBackup() {
   return name
 }
 
+/** Manda o arquivo para outro app (Drive, e-mail...). Só existe onde o navegador aceita compartilhar ZIP. */
+export function canShareBackup() {
+  return navigator.canShare?.({ files: [new File([''], 'backup.zip', { type: 'application/zip' })] }) ?? false
+}
+export async function shareBackup() {
+  const { name, bytes } = await createBackup()
+  await navigator.share({ files: [new File([bytes], name, { type: 'application/zip' })] })
+  await markBackupDone()
+  return name
+}
+
 export async function markBackupDone() {
   await db.device.put({ key: 'lastBackupAt', value: new Date().toISOString() })
 }

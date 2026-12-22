@@ -4,7 +4,7 @@ import { db } from '../../shared/db/db.ts'
 import { createItem, listItems } from '../../shared/db/items.ts'
 import { samples } from '../../shared/db/samples.ts'
 import { makeIcs } from '../../shared/ics.ts'
-import { formatHours, formatLiters, lastNights, markMedicine, markStep, medicineEvents, sleepMinutes } from './health.ts'
+import { formatHours, formatLiters, lastNights, markMedicine, markStep, medicineEvents, reminders, sleepMinutes } from './health.ts'
 
 beforeEach(() => db.items.clear())
 const day = '2027-03-09'
@@ -37,6 +37,13 @@ test('remédio e rotina: marcar duas vezes não duplica, e desmarcar tira', asyn
   expect((await listItems('routineLog'))[0]).toMatchObject({ day, done: [step], parentId: routine.id })
   await markStep(routine.id, day, [])
   expect(await listItems('routineLog')).toEqual([])
+})
+
+test('remédio já tomado não avisa mais', async () => {
+  const { id } = await createItem('medicine', { ...samples.medicine, times: ['08:00', '20:00'] })
+  await markMedicine(id, day, '08:00', true)
+  expect((await reminders(day)).map(({ time }) => time)).toEqual(['20:00'])
+  expect(await reminders('2027-03-10')).toHaveLength(2)
 })
 
 test('remédios viram avisos diários na hora certa', async () => {

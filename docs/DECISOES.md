@@ -105,3 +105,9 @@ Escolhido pelo usuário em 22/12/2026, entre três desenhos feitos a partir das 
 - **Cápsula do tempo não é cofre:** o app esconde o texto até o dia, mas quem abrir o arquivo do backup consegue ler. A tela diz isso.
 - **Lugares visitados é uma lista, e não um mapa desenhado:** o mapa precisaria de uma biblioteca e de baixar mapas. O botão abre o OpenStreetMap com o nome do lugar.
 - **Juntar PDFs precisa de uma biblioteca** (`pdf-lib`): o formato é complicado demais para escrever do zero com segurança. Espera o OK do usuário.
+- **Clima pelo Open-Meteo**, que o SPEC pede: grátis para uso pessoal e sem chave. A cidade entra no backup; a última previsão fica só no aparelho. A resposta é conferida antes de aparecer.
+- **Aulas não viram aviso:** são muitas por dia. Avisam eventos, provas, tarefas e consultas com hora, 10 minutos antes, e remédios, na hora, até marcar que tomou.
+- **No horário de silêncio o aviso aparece só dentro do app.** A permissão é pedida só quando a pessoa liga os avisos.
+- **O PIN fica embaralhado e só neste aparelho, fora do backup.** Esqueceu: depois de 5 minutos dá para tirar, sem apagar nada. É pouco tempo de propósito, porque o PIN só esconde; quem tem o aparelho na mão já consegue ler os dados de outro jeito.
+- **A cidade do estudo não é guardada:** é calculada das horas registradas, e nunca encolhe com o tempo.
+- **Os módulos são carregados antes da consulta dos avisos.** Esperar um `import` dentro da consulta ao vivo do banco faz ela parar de acompanhar mudanças.

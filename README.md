@@ -41,6 +41,12 @@ Extensão é um programinha que roda dentro do navegador. Esta só recebe o text
 
 A extensão não aparece no aplicativo do WhatsApp ou do Teams para Windows, só nas versões abertas no navegador.
 
+## Clima
+A previsão vem do Open-Meteo, grátis e sem conta. Só o nome que você procura e a posição da cidade escolhida são enviados. É a única parte do app que consulta outro site.
+
+## Avisos e PIN
+Em Configurações. Os avisos só funcionam com o app aberto; para tocar com ele fechado, baixe o arquivo do calendário na Agenda ou em Saúde. O PIN esconde a tela, mas não criptografa os dados.
+
 ## Celular e PC
 Celular e PC têm dados separados. Para levar de um para o outro, use Backup: exporte em um e mescle no outro.
 

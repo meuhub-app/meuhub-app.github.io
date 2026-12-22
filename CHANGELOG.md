@@ -1,5 +1,14 @@
 # Mudanças
 
+## Pacote 8, parte 1: clima, avisos e ajustes (22/12/2026)
+- **Clima** da cidade que você escolher, com a previsão de 7 dias. Sem internet, mostra a última que chegou e o horário dela.
+- **Avisos** de compromissos e remédios enquanto o app está aberto, com horário de silêncio. Você liga em Configurações.
+- **Bloqueio por PIN:** esconde a tela ao abrir e depois de 5 minutos fora. Não criptografa. Se esquecer, dá para tirar o PIN sem perder dados.
+- **Sua cidade:** no Foco, cada hora de estudo ergue um prédio.
+- Tour de quatro telas para quem abre o app pela primeira vez.
+- Configurações: ordem do menu e dia em que a semana começa.
+- Backup: "Enviar para outro app", nos aparelhos que aceitam.
+
 ## Pacote 7: projetos e vida (22/12/2026)
 - **Projetos:** quadro com colunas editáveis, etapas, versões, bugs, ideias, código com botão de copiar, links, cores e fotos. As tarefas do quadro são as mesmas da tela Tarefas. Modelo "Jogo no Roblox", com mecânicas, itens, mapas e preços em Robux.
 - **Dinheiro:** gastos e entradas, contas que se repetem, limites com aviso em 80% e 100%, gráficos, objetivos e desejos. No botão "+", "gastei 12,50 lanche" já vira um gasto. É só anotação: não paga nem liga em banco.

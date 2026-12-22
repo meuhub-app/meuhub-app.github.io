@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** pacotes de funções novas, com imagens novas (o usuário pediu todos em 22/12/2026) · **Último concluído:** Pacote 7 · **Atualizado em:** 22/12/2026
+**Agora:** pacotes de funções novas, com imagens novas (o usuário pediu todos em 22/12/2026) · **Último concluído:** Pacote 8, parte 1 (o que não precisa de conta) · **Atualizado em:** 22/12/2026
 
 ## Pacotes (a ordem está no fim da seção 10 do SPEC)
 - [x] 1. WhatsApp, Teams, extensão, pets, busca e imagens novas
@@ -10,7 +10,9 @@
 - [x] 5. Estudo
 - [x] 6. Hábitos e saúde
 - [x] 7. Dinheiro, lazer, pessoas, casa, projetos e lembranças
-- [ ] 8. Conexão entre aparelhos, notificações e IA
+- [x] 8a. Clima, avisos com o app aberto, PIN, tour, cidade do estudo, ordem do menu, início da semana e enviar o backup
+- [ ] 8b. Sincronizar celular e PC, e avisos com o app fechado (precisa de uma conta em um servidor: ver "Decidir antes da fase")
+- [ ] 8c. Assistente de IA (tem custo; precisa do 8b)
 
 **Não testado no Pacote 1** (depende das contas e aparelhos do usuário): abrir o WhatsApp de verdade, compartilhar no Android, a extensão instalada no Chrome ou Edge.
 **Não testado no Pacote 2:** gravar áudio com um microfone de verdade e tirar foto pela câmera do celular.
@@ -19,6 +21,10 @@
 **Não testado no Pacote 5:** ouvir o som do fim do foco (o painel de testes não tem som).
 
 **Não testado no Pacote 7:** arrastar os cartões do quadro com o mouse (mover pela lista do cartão foi testado, e o desfazer também), e baixar o arquivo de aniversários para um celular.
+
+**Não testado no Pacote 8a:** a notificação do sistema (o navegador do painel de testes bloqueia; o aviso dentro do app foi testado), o toque nela, enviar o backup para outro app, e trancar depois de 5 minutos fora.
+
+**Conferido em 22/12/2026, em todas as telas (67):** 768 e 1440 px, e tema escuro em 1440 px, sem texto cortado, botão pequeno, contraste baixo nem erro no console. Com 5.000 tarefas, Início, Tarefas, Agenda e Busca abrem em menos de meio segundo neste PC.
 
 ## Fase 1 (aprovada pelo usuário em 22/12/2026)
 - [x] 1. Projeto e documentos
@@ -65,7 +71,7 @@
 ## Decidir antes da fase
 - **Fase 3:** faltas precisam de início, fim e feriados do período; essa entidade não está no SPEC.
 - **Fase 4:** o que vem depois de "Fácil" em cartão novo; "Difícil" com intervalo de 1 dia fica preso em 1 dia.
-- **Fase 6:** idade mínima e limites atuais do Supabase.
+- **Fase 6 (Supabase, lido em 22/12/2026 em supabase.com/terms, /privacy e /pricing):** não é para menores de 13 anos. Os termos dizem que o serviço é principalmente para uso profissional, e quem abre a conta declara não ser consumidor. Plano grátis: banco de 500 MB, 1 GB de arquivos, 5 GB de tráfego por mês, 2 projetos, **pausa depois de 1 semana sem uso** e sem backup automático. A página de preços não diz se pede cartão; os termos permitem que peçam. Falta o usuário decidir. A biblioteca `@supabase/supabase-js` também precisa de OK.
 
 ## Problemas conhecidos
 Nenhum.

@@ -1,7 +1,7 @@
 import { plusDays } from '../../shared/dates.ts'
 import { eraseItem, listItems, putItem, updateItem, type Item } from '../../shared/db/items.ts'
 import { derivedId } from '../../shared/ids.ts'
-import type { CalendarItem } from '../../shared/module.ts'
+import type { CalendarItem, Reminder } from '../../shared/module.ts'
 
 export const healthDefaults = { waterGoal: 2000 }
 export const SETTINGS_KEY = 'health'
@@ -35,6 +35,14 @@ export function medicineEvents(medicines: Item<'medicine'>[], today: string) {
   return medicines
     .filter(({ active }) => active)
     .flatMap(({ id, name, dose, times }) => times.map((time) => ({ id: `${id} ${time.replace(':', '')}`, day: today, time, title: [name, dose].filter(Boolean).join(', '), label: 'Remédio', repeats: 'daily' as const })))
+}
+
+/** Vale até o fim do dia, ou até marcar que tomou. */
+export async function reminders(day: string): Promise<Reminder[]> {
+  const [medicines, logs] = await Promise.all([listItems('medicine'), listItems('medicineLog')])
+  return medicineEvents(medicines, day)
+    .filter(({ id, time }) => !logs.some((log) => log.day === day && log.time === time && id.startsWith(log.parentId!)))
+    .map(({ id, time, title, label }) => ({ id, time, title, label, to: '/saude?aba=cuidados', before: 0, after: 1440 }))
 }
 
 export function lastNights(nights: Item<'sleep'>[], today: string, amount: number) {

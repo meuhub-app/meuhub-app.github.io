@@ -5,6 +5,7 @@ import { readPreference, savePreference } from '../shared/preference.ts'
 import { BackupNotice } from './BackupNotice.tsx'
 import { appLinks } from './links.ts'
 import { modules } from './modules.ts'
+import { RemindersNotice } from './RemindersNotice.tsx'
 import { useModules } from './useModules.ts'
 import { UpdateNotice } from './UpdateNotice.tsx'
 
@@ -93,6 +94,7 @@ export function Layout() {
         <div className="screen screen-wide grid gap-3 [&:has(.notice)]:pt-5">
           <UpdateNotice />
           <BackupNotice />
+          <RemindersNotice modules={active} />
         </div>
         {/* As telas de adicionar mostram também o que os outros módulos criam. */}
         <Outlet context={active} />

@@ -1,8 +1,8 @@
 # Progresso
 
-**Fase atual:** 1 (Base) · **Último passo concluído:** 10, falta o usuário aprovar · **Atualizado em:** 22/12/2026
+**Fase atual:** 2a (Tarefas, adicionar rápido e Início), esperando o OK do plano · **Último passo concluído:** 10 da Fase 1 · **Atualizado em:** 22/12/2026
 
-## Fase 1
+## Fase 1 (aprovada pelo usuário em 22/12/2026)
 - [x] 1. Projeto e documentos
 - [x] 2. Publicação em https://meuhub-app.github.io/ (falta o usuário abrir no celular)
 - [x] 3. Proposta visual (aprovada)
@@ -14,7 +14,7 @@
 - [x] 9. Importar backup (mesclar, substituir, voltar atrás)
 - [x] 10. Revisão final
 
-**Para fechar a fase, o usuário precisa:** instalar no celular, criar uma tarefa em modo avião, excluir e desfazer, exportar o backup e importá-lo no PC. Só depois de aprovar ele começa a guardar dados reais.
+**A partir de agora pode haver dados reais no site publicado.** Toda mudança no banco precisa de migração testada. O usuário aprovou sem dizer se testou no celular.
 
 ## Falta responder
 - Qual é o celular (Android ou iPhone) e o navegador do PC. O app cobre os dois, mas a orientação de instalar muda.

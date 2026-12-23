@@ -1,4 +1,4 @@
-import { Pencil, RotateCcw } from 'lucide-react'
+import { Pencil, RotateCcw } from '../../shared/icons.tsx'
 import { formatDay } from '../../shared/dates.ts'
 import { updateItem, useItems, type Item } from '../../shared/db/items.ts'
 import { plural } from '../../shared/text.ts'

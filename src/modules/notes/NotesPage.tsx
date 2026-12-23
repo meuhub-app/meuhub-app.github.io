@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, FolderPen, Plus, Star } from 'lucide-react'
+import { ChevronLeft, ChevronRight, FolderPen, Plus, Star } from '../../shared/icons.tsx'
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { formatDay, plusDays, useToday } from '../../shared/dates.ts'

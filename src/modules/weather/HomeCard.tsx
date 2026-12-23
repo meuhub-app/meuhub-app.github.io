@@ -1,4 +1,4 @@
-import { CloudSun } from 'lucide-react'
+import { CloudSun } from '../../shared/icons.tsx'
 import { useToday } from '../../shared/dates.ts'
 import { HomeCard } from '../../shared/HomeCard.tsx'
 import { formatNumber } from '../../shared/money.ts'

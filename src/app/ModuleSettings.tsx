@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp } from 'lucide-react'
+import { ArrowDown, ArrowUp } from '../shared/icons.tsx'
 import { saveStoredList, useStoredList } from '../shared/preference.ts'
 import { IconButton } from '../shared/ui.tsx'
 import { MODULES_OFF, MODULES_ORDER, useOrderedModules } from './useModules.ts'

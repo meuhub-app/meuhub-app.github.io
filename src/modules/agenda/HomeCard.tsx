@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { CalendarDays } from 'lucide-react'
+import { CalendarDays } from '../../shared/icons.tsx'
 import { formatDay, plusDays, useClock } from '../../shared/dates.ts'
 import { HomeCard } from '../../shared/HomeCard.tsx'
 import { calendar } from './events.ts'

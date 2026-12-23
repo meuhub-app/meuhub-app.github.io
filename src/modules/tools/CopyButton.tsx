@@ -1,4 +1,4 @@
-import { Check, Copy } from 'lucide-react'
+import { Check, Copy } from '../../shared/icons.tsx'
 import { useState } from 'react'
 
 export function CopyButton({ text, label = 'Copiar' }: { text: string; label?: string }) {

@@ -1,4 +1,4 @@
-import { Copy, MessageCircle, Share2 } from 'lucide-react'
+import { Copy, MessageCircle, Share2 } from './icons.tsx'
 import { useState } from 'react'
 
 /** Manda um texto para uma conversa. O app só prepara: quem escolhe a pessoa e envia é você. */

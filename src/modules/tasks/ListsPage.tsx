@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Trash2 } from 'lucide-react'
+import { Trash2 } from '../../shared/icons.tsx'
 import { useState, type FormEvent } from 'react'
 import type { List } from '../../shared/db/db.ts'
 import { Screen } from '../../shared/Screen.tsx'

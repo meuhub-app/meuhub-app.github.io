@@ -1,4 +1,4 @@
-import { Clapperboard } from 'lucide-react'
+import { Clapperboard } from '../../shared/icons.tsx'
 import { useItems } from '../../shared/db/items.ts'
 import { HomeCard } from '../../shared/HomeCard.tsx'
 import { plural } from '../../shared/text.ts'

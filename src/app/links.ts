@@ -1,4 +1,4 @@
-import { Archive, Search, SlidersHorizontal, Trash2 } from 'lucide-react'
+import { Archive, Search, SlidersHorizontal, Trash2 } from '../shared/icons.tsx'
 
 /** Telas que não são de um módulo: ficam no fim do menu lateral e em Mais. */
 export const appLinks = [

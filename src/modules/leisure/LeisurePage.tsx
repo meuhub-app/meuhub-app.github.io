@@ -1,4 +1,4 @@
-import { BookOpen, Dices, Film, Gamepad2, Plus, Sparkles, Star, Tv, type LucideIcon } from 'lucide-react'
+import { BookOpen, Dices, Film, Gamepad2, Plus, Sparkles, Star, Tv, type Icon as IconType } from '../../shared/icons.tsx'
 import { useState } from 'react'
 import { Dialogs, type Forms } from '../../shared/Dialogs.tsx'
 import { updateItem, useItems } from '../../shared/db/items.ts'
@@ -11,7 +11,7 @@ import { useSave } from '../../shared/useSave.ts'
 import { useUndo } from '../../shared/useUndo.tsx'
 import { advance, candidates, genresOf, pick, progressText, statuses, types, units, type Filters, type Media } from './leisure.ts'
 
-const icons: Record<Media['type'], LucideIcon> = { movie: Film, series: Tv, anime: Sparkles, book: BookOpen, game: Gamepad2 }
+const icons: Record<Media['type'], IconType> = { movie: Film, series: Tv, anime: Sparkles, book: BookOpen, game: Gamepad2 }
 const filters = { all: 'Tudo', movie: 'Filmes', series: 'Séries', anime: 'Animes', book: 'Livros', game: 'Jogos' }
 
 export function Component() {

@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react'
+import { Trash2 } from '../../shared/icons.tsx'
 import { useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
 import { backgrounds, colorNames, type Color } from '../../shared/colors.ts'

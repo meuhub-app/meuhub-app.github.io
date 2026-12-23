@@ -1,4 +1,4 @@
-import { Package } from 'lucide-react'
+import { Package } from '../../shared/icons.tsx'
 import { useState } from 'react'
 import { formatDay } from '../../shared/dates.ts'
 import type { Item } from '../../shared/db/items.ts'

@@ -1,4 +1,4 @@
-import { NotebookPen } from 'lucide-react'
+import { NotebookPen } from '../../shared/icons.tsx'
 import { lazy } from 'react'
 import type { AppModule } from '../../shared/module.ts'
 

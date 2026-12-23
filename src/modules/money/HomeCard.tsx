@@ -1,4 +1,4 @@
-import { Wallet } from 'lucide-react'
+import { Wallet } from '../../shared/icons.tsx'
 import { useToday } from '../../shared/dates.ts'
 import { useItems } from '../../shared/db/items.ts'
 import { HomeCard } from '../../shared/HomeCard.tsx'

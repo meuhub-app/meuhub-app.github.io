@@ -1,4 +1,4 @@
-import { Layers } from 'lucide-react'
+import { Layers } from '../../shared/icons.tsx'
 import { Link } from 'react-router'
 import { backgrounds } from '../../shared/colors.ts'
 import { useToday } from '../../shared/dates.ts'

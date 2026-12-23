@@ -1,4 +1,4 @@
-import { Pencil, Play } from 'lucide-react'
+import { Pencil, Play } from '../../shared/icons.tsx'
 import { Link, useParams } from 'react-router'
 import { Dialogs } from '../../shared/Dialogs.tsx'
 import { useItem, useItems } from '../../shared/db/items.ts'

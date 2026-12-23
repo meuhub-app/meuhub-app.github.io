@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp } from 'lucide-react'
+import { ArrowDown, ArrowUp } from '../shared/icons.tsx'
 import { useState } from 'react'
 import { backgrounds } from '../shared/colors.ts'
 import { saveStoredList, useStoredList } from '../shared/preference.ts'

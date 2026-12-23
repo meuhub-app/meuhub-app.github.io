@@ -1,4 +1,4 @@
-import { CalendarX, FileText, NotebookText, Pencil } from 'lucide-react'
+import { CalendarX, FileText, NotebookText, Pencil } from '../../shared/icons.tsx'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { formatDay, useToday } from '../../shared/dates.ts'

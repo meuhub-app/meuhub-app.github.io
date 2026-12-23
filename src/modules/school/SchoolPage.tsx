@@ -1,4 +1,4 @@
-import { Backpack, FileText, NotebookText } from 'lucide-react'
+import { Backpack, FileText, NotebookText } from '../../shared/icons.tsx'
 import { Link } from 'react-router'
 import { backgrounds } from '../../shared/colors.ts'
 import { formatDay, useToday } from '../../shared/dates.ts'

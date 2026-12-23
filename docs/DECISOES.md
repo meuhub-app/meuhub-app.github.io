@@ -112,3 +112,6 @@ Escolhido pelo usuário em 22/12/2026, entre três desenhos feitos a partir das 
 - **A cidade do estudo não é guardada:** é calculada das horas registradas, e nunca encolhe com o tempo.
 - **Os módulos são carregados antes da consulta dos avisos.** Esperar um `import` dentro da consulta ao vivo do banco faz ela parar de acompanhar mudanças.
 - **Trancar esconde o app, sem fechar a tela:** o que estava sendo digitado continua lá depois do PIN.
+- **As imagens enviadas entram em WebP, no tamanho em que aparecem.** Os originais (25 MB) ficam com o usuário, fora do Git: o app baixa tudo para funcionar sem internet, e esse peso atrapalharia no celular.
+- **Os 111 ícones moram em `src/shared/icons.tsx`** e a biblioteca `lucide-react` saiu do projeto.
+- **A caixinha vazia usa só a forma da imagem:** a cor vem do tema, porque o traço escuro sumiria no tema escuro.

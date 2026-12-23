@@ -1,4 +1,4 @@
-import { ListChecks } from 'lucide-react'
+import { ListChecks } from '../../shared/icons.tsx'
 import { lazy } from 'react'
 import type { AppModule } from '../../shared/module.ts'
 

@@ -1,4 +1,4 @@
-import { Check as Tick, Copy } from 'lucide-react'
+import { Check as Tick, Copy } from './icons.tsx'
 import { useState } from 'react'
 import { highlight } from './highlight.ts'
 

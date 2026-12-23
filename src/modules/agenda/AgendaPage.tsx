@@ -1,5 +1,5 @@
 import { endOfMonth, endOfWeek, parseISO, startOfMonth, startOfWeek } from 'date-fns'
-import { CalendarArrowDown, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
+import { CalendarArrowDown, ChevronLeft, ChevronRight, Plus } from '../../shared/icons.tsx'
 import { useRef, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { backgrounds } from '../../shared/colors.ts'

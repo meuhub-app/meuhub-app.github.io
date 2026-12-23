@@ -1,4 +1,4 @@
-import { Download, ImageUp } from 'lucide-react'
+import { Download, ImageUp } from '../../shared/icons.tsx'
 import { useEffect, useRef, useState } from 'react'
 import { shrinkImage } from '../../shared/attachments.ts'
 import { Field } from '../../shared/Field.tsx'

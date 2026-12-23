@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight } from '../shared/icons.tsx'
 import { Link } from 'react-router'
 import { Art } from '../shared/Art.tsx'
 import { backgrounds } from '../shared/colors.ts'

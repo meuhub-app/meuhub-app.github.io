@@ -1,4 +1,4 @@
-import { ArrowUpDown } from 'lucide-react'
+import { ArrowUpDown } from '../../shared/icons.tsx'
 import { useState } from 'react'
 import { Field } from '../../shared/Field.tsx'
 import { formatNumber } from '../../shared/money.ts'

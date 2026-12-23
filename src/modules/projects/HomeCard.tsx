@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { FolderKanban } from 'lucide-react'
+import { FolderKanban } from '../../shared/icons.tsx'
 import { db } from '../../shared/db/db.ts'
 import { useItems } from '../../shared/db/items.ts'
 import { HomeCard } from '../../shared/HomeCard.tsx'

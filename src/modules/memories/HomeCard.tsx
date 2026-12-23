@@ -1,4 +1,4 @@
-import { Hourglass } from 'lucide-react'
+import { Hourglass } from '../../shared/icons.tsx'
 import { formatDay, useToday } from '../../shared/dates.ts'
 import { useItems } from '../../shared/db/items.ts'
 import { HomeCard } from '../../shared/HomeCard.tsx'

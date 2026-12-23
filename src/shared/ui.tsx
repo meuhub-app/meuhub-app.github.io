@@ -1,4 +1,4 @@
-import { ChevronRight, Plus, type LucideIcon } from 'lucide-react'
+import { ChevronRight, Plus, type Icon as IconType } from './icons.tsx'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { backgrounds, type Color } from './colors.ts'
@@ -12,7 +12,7 @@ export function Section({ title, onAdd, addLabel = 'Adicionar', action, children
         {action}
         {onAdd && (
           <button type="button" onClick={onAdd} aria-label={`${addLabel}: ${title}`} className="button shrink-0 px-4">
-            <Plus size={20} strokeWidth={2.5} aria-hidden />
+            <Plus size={20} aria-hidden />
             {addLabel}
           </button>
         )}
@@ -33,7 +33,7 @@ export function Rows({ label, children }: { label: string; children: ReactNode }
 interface RowProps {
   title: string
   color?: Color
-  icon?: LucideIcon
+  icon?: IconType
   /** No lugar do ícone: uma caixa de marcar, por exemplo. */
   lead?: ReactNode
   meta?: ReactNode
@@ -85,7 +85,7 @@ export function Check({ checked, onChange, label }: { checked: boolean; onChange
   )
 }
 
-export function IconButton({ label, icon: Icon, onClick, disabled }: { label: string; icon: LucideIcon; onClick: () => void; disabled?: boolean }) {
+export function IconButton({ label, icon: Icon, onClick, disabled }: { label: string; icon: IconType; onClick: () => void; disabled?: boolean }) {
   return (
     <button
       type="button"

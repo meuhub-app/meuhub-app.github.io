@@ -1,4 +1,4 @@
-import { CloudSun } from 'lucide-react'
+import { CloudSun } from '../../shared/icons.tsx'
 import { lazy } from 'react'
 import type { AppModule } from '../../shared/module.ts'
 

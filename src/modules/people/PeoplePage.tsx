@@ -1,4 +1,4 @@
-import { CalendarArrowDown, Gift, HandCoins, Minus, Pencil, Plus, UserRound } from 'lucide-react'
+import { CalendarArrowDown, Gift, HandCoins, Minus, Pencil, Plus, UserRound } from '../../shared/icons.tsx'
 import { formatDay, useToday } from '../../shared/dates.ts'
 import { Dialogs } from '../../shared/Dialogs.tsx'
 import { updateItem, useItems, type Item } from '../../shared/db/items.ts'

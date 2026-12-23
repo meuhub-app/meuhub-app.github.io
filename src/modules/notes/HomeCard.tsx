@@ -1,4 +1,4 @@
-import { NotebookPen } from 'lucide-react'
+import { NotebookPen } from '../../shared/icons.tsx'
 import { useItems } from '../../shared/db/items.ts'
 import { useToday } from '../../shared/dates.ts'
 import { HomeCard } from '../../shared/HomeCard.tsx'

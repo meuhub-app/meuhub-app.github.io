@@ -1,4 +1,4 @@
-import { GraduationCap } from 'lucide-react'
+import { GraduationCap } from '../../shared/icons.tsx'
 import { useClock, useToday } from '../../shared/dates.ts'
 import { useItems } from '../../shared/db/items.ts'
 import { HomeCard } from '../../shared/HomeCard.tsx'

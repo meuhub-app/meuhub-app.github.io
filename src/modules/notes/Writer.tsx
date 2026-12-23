@@ -1,4 +1,4 @@
-import { Bold, Code2, Heading2, Link2, List, ListChecks, Table2 } from 'lucide-react'
+import { Bold, Code2, Heading2, Link2, List, ListChecks, Table2 } from '../../shared/icons.tsx'
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { plain } from '../../shared/text.ts'
 import { linkName } from './notes.ts'

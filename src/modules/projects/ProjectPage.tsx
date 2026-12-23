@@ -1,4 +1,4 @@
-import { Pencil } from 'lucide-react'
+import { Pencil } from '../../shared/icons.tsx'
 import { Link, useParams } from 'react-router'
 import { useToday } from '../../shared/dates.ts'
 import { Dialogs } from '../../shared/Dialogs.tsx'

@@ -1,4 +1,4 @@
-import { CalendarArrowDown, Pill, Stethoscope } from 'lucide-react'
+import { CalendarArrowDown, Pill, Stethoscope } from '../../shared/icons.tsx'
 import { formatDay } from '../../shared/dates.ts'
 import { useItems } from '../../shared/db/items.ts'
 import { downloadIcs } from '../../shared/ics.ts'

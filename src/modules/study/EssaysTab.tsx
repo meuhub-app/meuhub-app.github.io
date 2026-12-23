@@ -1,4 +1,4 @@
-import { PenLine } from 'lucide-react'
+import { PenLine } from '../../shared/icons.tsx'
 import { formatDay, useToday } from '../../shared/dates.ts'
 import { useItems } from '../../shared/db/items.ts'
 import { Bars, Empty, Row, Rows, Section, Stat, Stats } from '../../shared/ui.tsx'

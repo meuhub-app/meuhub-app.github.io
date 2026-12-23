@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { X } from '../../shared/icons.tsx'
 import type { ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { backgrounds, type Color } from '../../shared/colors.ts'

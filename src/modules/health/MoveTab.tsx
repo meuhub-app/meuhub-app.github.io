@@ -1,4 +1,4 @@
-import { Dumbbell, Play, Square } from 'lucide-react'
+import { Dumbbell, Play, Square } from '../../shared/icons.tsx'
 import { useEffect, useState } from 'react'
 import { formatDay, plusDays, weekOf } from '../../shared/dates.ts'
 import { createItem, useItems } from '../../shared/db/items.ts'

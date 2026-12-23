@@ -1,4 +1,4 @@
-import { LockKeyhole, Map as MapIcon, MapPin, Trash2 } from 'lucide-react'
+import { LockKeyhole, Map as MapIcon, MapPin, Trash2 } from '../../shared/icons.tsx'
 import { parseISO } from 'date-fns'
 import { DialogAttachments } from '../../shared/Attachments.tsx'
 import { useFileUrl } from '../../shared/attachments.ts'

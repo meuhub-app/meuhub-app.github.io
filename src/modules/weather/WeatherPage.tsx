@@ -1,4 +1,4 @@
-import { Cloud, CloudRain, MapPin, Search, Sun } from 'lucide-react'
+import { Cloud, CloudRain, MapPin, Search, Sun } from '../../shared/icons.tsx'
 import { useState, type FormEvent } from 'react'
 import { dayOf, formatDay, useToday } from '../../shared/dates.ts'
 import { saveSettings } from '../../shared/db/settings.ts'

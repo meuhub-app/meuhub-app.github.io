@@ -1,4 +1,4 @@
-import { Layers } from 'lucide-react'
+import { Layers } from '../../shared/icons.tsx'
 import { useState } from 'react'
 import { updateItem, useItems } from '../../shared/db/items.ts'
 import { Check, Empty, IconButton, Pills, Row, Rows, Section } from '../../shared/ui.tsx'

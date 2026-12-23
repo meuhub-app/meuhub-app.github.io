@@ -1,4 +1,4 @@
-import { Wrench } from 'lucide-react'
+import { Wrench } from '../../shared/icons.tsx'
 import type { AppModule } from '../../shared/module.ts'
 
 export const toolsModule: AppModule = {

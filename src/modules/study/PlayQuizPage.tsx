@@ -1,4 +1,4 @@
-import { Check, X } from 'lucide-react'
+import { Check, X } from '../../shared/icons.tsx'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { createItems, listItems, useItem, type Item } from '../../shared/db/items.ts'

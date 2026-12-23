@@ -1,4 +1,4 @@
-import { Repeat, Tv } from 'lucide-react'
+import { Repeat, Tv } from '../../shared/icons.tsx'
 import { formatDay } from '../../shared/dates.ts'
 import type { Item } from '../../shared/db/items.ts'
 import { formatMoney } from '../../shared/money.ts'

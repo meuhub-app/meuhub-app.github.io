@@ -1,4 +1,4 @@
-import { GraduationCap } from 'lucide-react'
+import { GraduationCap } from '../../shared/icons.tsx'
 import { lazy } from 'react'
 import type { AppModule } from '../../shared/module.ts'
 

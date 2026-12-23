@@ -1,4 +1,4 @@
-import { Bug, Lightbulb, Map, Package, Pencil, Zap } from 'lucide-react'
+import { Bug, Lightbulb, Map, Package, Pencil, Zap } from '../../shared/icons.tsx'
 import { Code } from '../../shared/Code.tsx'
 import { updateItem, useItems } from '../../shared/db/items.ts'
 import { plural } from '../../shared/text.ts'

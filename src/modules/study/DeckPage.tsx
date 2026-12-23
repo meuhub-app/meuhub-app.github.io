@@ -1,4 +1,4 @@
-import { FileUp, Layers, Pencil } from 'lucide-react'
+import { FileUp, Layers, Pencil } from '../../shared/icons.tsx'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { useToday } from '../../shared/dates.ts'

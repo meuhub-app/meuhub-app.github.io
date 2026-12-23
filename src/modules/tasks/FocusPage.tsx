@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { X } from 'lucide-react'
+import { X } from '../../shared/icons.tsx'
 import { useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router'
 import { useToday } from '../../shared/dates.ts'

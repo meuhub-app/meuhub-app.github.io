@@ -1,4 +1,4 @@
-import { Plus, X } from 'lucide-react'
+import { Plus, X } from '../../shared/icons.tsx'
 import { useState } from 'react'
 
 export function TimesField({ times, onChange }: { times: string[]; onChange: (times: string[]) => void }) {

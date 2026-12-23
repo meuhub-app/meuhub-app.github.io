@@ -1,4 +1,4 @@
-import { Check as Tick } from 'lucide-react'
+import { Check as Tick } from '../../shared/icons.tsx'
 import { formatDay } from '../../shared/dates.ts'
 import type { Item } from '../../shared/db/items.ts'
 import { Empty, Row, Rows, Section } from '../../shared/ui.tsx'

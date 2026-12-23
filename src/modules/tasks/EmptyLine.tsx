@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { Plus } from '../../shared/icons.tsx'
 import { Link } from 'react-router'
 import './tasks.css'
 
@@ -8,7 +8,7 @@ export function EmptyLine({ search = '', children }: { search?: string; children
     <div className="mt-4">
       <Link to={{ pathname: '/tarefas/nova', search }} className="flex min-h-14 items-center gap-3.5 rounded-2xl text-lg font-semibold">
         <span className="grid size-11.5 shrink-0 place-items-center rounded-full bg-fill text-on-bright">
-          <Plus size={24} strokeWidth={2.75} aria-hidden />
+          <Plus size={24} aria-hidden />
         </span>
         {children}
       </Link>

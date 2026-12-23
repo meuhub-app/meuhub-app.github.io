@@ -1,4 +1,4 @@
-import { LockKeyhole } from 'lucide-react'
+import { LockKeyhole } from '../shared/icons.tsx'
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { askReset, AWAY_LIMIT, cancelReset, checkPin, hasPin, removePin, resetTime } from './pin.ts'
 

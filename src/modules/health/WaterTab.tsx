@@ -1,4 +1,4 @@
-import { Moon, Plus, Undo2 } from 'lucide-react'
+import { Moon, Plus, Undo2 } from '../../shared/icons.tsx'
 import { AutoForm } from '../../shared/Dialogs.tsx'
 import { formatDay } from '../../shared/dates.ts'
 import { createItem, useItems, type Item } from '../../shared/db/items.ts'

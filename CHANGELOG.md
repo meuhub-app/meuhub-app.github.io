@@ -1,5 +1,9 @@
 # Mudanças
 
+## Imagens novas em todo o app (22/12/2026)
+- As 167 imagens foram trocadas pelas que o usuário enviou: capas, céus, pets, cidade, moeda, bolinhas das tarefas, ícones e o ícone do app.
+- As imagens somam cerca de 1,5 MB (eram 25 MB no pacote enviado) e continuam funcionando sem internet.
+
 ## Pacote 8, parte 1: clima, avisos e ajustes (22/12/2026)
 - **Clima** da cidade que você escolher, com a previsão de 7 dias. Sem internet, mostra a última que chegou e o horário dela.
 - **Avisos** de compromissos e remédios enquanto o app está aberto, com horário de silêncio. Você liga em Configurações.

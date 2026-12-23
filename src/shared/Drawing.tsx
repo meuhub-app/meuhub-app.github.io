@@ -1,4 +1,4 @@
-import { Eraser, Undo2 } from 'lucide-react'
+import { Eraser, Undo2 } from './icons.tsx'
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { canvasBlob } from './attachments.ts'
 

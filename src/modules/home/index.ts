@@ -1,4 +1,4 @@
-import { HousePlug } from 'lucide-react'
+import { HousePlug } from '../../shared/icons.tsx'
 import { lazy } from 'react'
 import type { AppModule } from '../../shared/module.ts'
 

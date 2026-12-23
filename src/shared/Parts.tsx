@@ -1,4 +1,4 @@
-import { Plus, X } from 'lucide-react'
+import { Plus, X } from './icons.tsx'
 import { useState } from 'react'
 import type { Subtask } from './db/db.ts'
 

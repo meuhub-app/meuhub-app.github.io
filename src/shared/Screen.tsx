@@ -1,4 +1,4 @@
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft } from './icons.tsx'
 import type { ReactNode, Ref } from 'react'
 import { Link } from 'react-router'
 import { Art } from './Art.tsx'

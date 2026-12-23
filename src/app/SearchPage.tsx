@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Star } from 'lucide-react'
+import { Star } from '../shared/icons.tsx'
 import { useDeferredValue, useMemo } from 'react'
 import { useSearchParams } from 'react-router'
 import { Screen } from '../shared/Screen.tsx'

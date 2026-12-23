@@ -1,11 +1,11 @@
-import { Calculator, CaseSensitive, Coins, Dices, ImageDown, KeyRound, QrCode, Ruler, Shuffle, type LucideIcon } from 'lucide-react'
+import { Calculator, CaseSensitive, Coins, Dices, ImageDown, KeyRound, QrCode, Ruler, Shuffle, type Icon as IconType } from '../../shared/icons.tsx'
 import { lazy, type ComponentType } from 'react'
 import type { Color } from '../../shared/colors.ts'
 
 interface Tool {
   name: string
   about: string
-  icon: LucideIcon
+  icon: IconType
   color: Color
   View: ComponentType
 }

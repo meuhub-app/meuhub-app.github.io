@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react'
+import { Download } from '../../shared/icons.tsx'
 import { useMemo, useState } from 'react'
 import { Field } from '../../shared/Field.tsx'
 import { qrCode } from './qr.ts'

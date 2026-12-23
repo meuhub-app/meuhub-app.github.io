@@ -1,4 +1,4 @@
-import type { LucideIcon } from 'lucide-react'
+import type { Icon as IconType } from './icons.tsx'
 import type { ComponentType } from 'react'
 import type { RouteObject } from 'react-router'
 import type { Color } from './colors.ts'
@@ -9,7 +9,7 @@ export interface AppModule {
   name: string
   /** Para que serve, em poucas palavras. */
   about: string
-  icon: LucideIcon
+  icon: IconType
   color: Color
   /** Ilustração de src/shared/art. */
   art: string

@@ -1,4 +1,4 @@
-import { Pencil } from 'lucide-react'
+import { Pencil } from '../../shared/icons.tsx'
 import { useItems } from '../../shared/db/items.ts'
 import { Empty, IconButton, Meter, Section } from '../../shared/ui.tsx'
 import { useClock } from '../../shared/dates.ts'

@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react'
+import { Trash2 } from '../../shared/icons.tsx'
 import { memo, type ReactNode } from 'react'
 import type { Task } from '../../shared/db/db.ts'
 import { taskColor } from './color.ts'

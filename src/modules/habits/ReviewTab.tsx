@@ -1,5 +1,5 @@
 import { endOfMonth, endOfYear, parseISO, startOfMonth, startOfYear } from 'date-fns'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from '../../shared/icons.tsx'
 import { useState } from 'react'
 import { dayOf } from '../../shared/dates.ts'
 import { useItems } from '../../shared/db/items.ts'

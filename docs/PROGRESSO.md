@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** pacotes de funções novas, com imagens novas (o usuário pediu todos em 22/12/2026) · **Último concluído:** Pacote 8, parte 1 (o que não precisa de conta) · **Atualizado em:** 22/12/2026
+**Agora:** pacotes de funções novas, com imagens novas (o usuário pediu todos em 22/12/2026) · **Último concluído:** troca das 167 imagens pelas enviadas pelo usuário · **Atualizado em:** 22/12/2026
 
 ## Pacotes (a ordem está no fim da seção 10 do SPEC)
 - [x] 1. WhatsApp, Teams, extensão, pets, busca e imagens novas
@@ -25,6 +25,8 @@
 **Não testado no Pacote 8a:** a notificação do sistema (o navegador do painel de testes bloqueia; o aviso dentro do app foi testado), o toque nela, e enviar o backup para outro app. Trancar depois de 5 minutos fora foi testado simulando o relógio.
 
 **Conferido em 22/12/2026, em todas as telas (67):** 768 e 1440 px, e tema escuro em 1440 px, sem texto cortado, botão pequeno, contraste baixo nem erro no console. Com 5.000 tarefas, Início, Tarefas, Agenda e Busca abrem em menos de meio segundo neste PC.
+
+**Imagens novas, conferidas em 22/12/2026:** 65 telas em 390 e 768 px no claro e em 1440 px no escuro, sem erro; atualizar da versão anterior e abrir sem internet também testados. Não testado: celular de verdade e o ícone na tela inicial.
 
 **Atualização e modo sem internet, testados em 22/12/2026 com a versão pronta** (`npm run preview`; o painel do Claude não instala o service worker em sites de fora): Pacote 7 com dados, "Atualizar" para a versão nova sem perder nada, e o app abrindo com o servidor desligado.
 

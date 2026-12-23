@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Bell } from 'lucide-react'
+import { Bell } from '../shared/icons.tsx'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useClock } from '../shared/dates.ts'

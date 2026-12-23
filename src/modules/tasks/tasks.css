@@ -56,22 +56,15 @@
 }
 .capsule::before {
   content: '';
-  width: 1.125rem;
-  height: 1.125rem;
-  border: 2.5px solid var(--color-on-bright);
-  border-radius: 50%;
+  width: 2.875rem;
+  height: 2.875rem;
+  background: url('./art/tarefa-pendente.webp') center / contain;
 }
 .capsule:hover::before {
-  background: rgb(26 29 46 / 25%);
+  opacity: 0.65;
 }
 .capsule:checked::before {
-  width: 0.625rem;
-  height: 1.0625rem;
-  margin-top: -0.25rem;
-  border-width: 0 3px 3px 0;
-  border-radius: 0;
-  background: none;
-  rotate: 45deg;
+  background-image: url('./art/tarefa-feita.webp');
 }
 
 /* A linha do dia passa por trás das cápsulas, com uma folga em volta de cada uma. */
@@ -117,10 +110,7 @@
 
 /* Atrasadas: só o contorno, para não competir com o dia de hoje. */
 .late .capsule:not(:checked)::before {
-  width: 1.75rem;
-  height: 1.75rem;
-  border-width: 3px;
-  border-color: var(--color-danger);
+  background-image: url('./art/tarefa-atrasada.webp');
 }
 .late .capsule:not(:checked) {
   background: none;

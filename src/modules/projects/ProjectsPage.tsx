@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Gamepad2 } from 'lucide-react'
+import { Gamepad2 } from '../../shared/icons.tsx'
 import { Link } from 'react-router'
 import { backgrounds } from '../../shared/colors.ts'
 import { Dialogs } from '../../shared/Dialogs.tsx'

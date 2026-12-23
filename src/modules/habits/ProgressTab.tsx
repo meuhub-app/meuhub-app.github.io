@@ -1,4 +1,4 @@
-import { Check, Medal, Target } from 'lucide-react'
+import { Check, Medal, Target } from '../../shared/icons.tsx'
 import { useEffect } from 'react'
 import { formatDay, plusDays } from '../../shared/dates.ts'
 import { saveSettings, useSettings } from '../../shared/db/settings.ts'
@@ -106,7 +106,7 @@ function GoalRow({ goal: { title, value, goal }, icon: Icon, since, today }: { g
       title={title}
       lead={
         <span className={`grid size-10.5 shrink-0 place-items-center rounded-full ${complete ? 'bg-done text-on-bright' : 'bg-raised text-muted'}`}>
-          {complete ? <Check size={20} strokeWidth={3} aria-hidden /> : <Icon size={20} aria-hidden />}
+          {complete ? <Check size={20} aria-hidden /> : <Icon size={20} aria-hidden />}
         </span>
       }
       meta={complete ? since && today ? `Ganha ${formatDay(since, today)}` : 'Feita' : <Meter value={value} max={goal} color="amber" label={`${shown} de ${goal}`} />}

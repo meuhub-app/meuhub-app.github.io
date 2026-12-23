@@ -1,4 +1,4 @@
-import { Brain } from 'lucide-react'
+import { Brain } from '../../shared/icons.tsx'
 import { useEffect } from 'react'
 import { useClock, useToday, weekOf } from '../../shared/dates.ts'
 import { useItems } from '../../shared/db/items.ts'

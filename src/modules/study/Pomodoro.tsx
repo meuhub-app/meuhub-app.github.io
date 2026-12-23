@@ -1,4 +1,4 @@
-import { Pause, Play, SkipForward, SlidersHorizontal, Square } from 'lucide-react'
+import { Pause, Play, SkipForward, SlidersHorizontal, Square } from '../../shared/icons.tsx'
 import { useEffect, useRef, useState } from 'react'
 import { AutoForm } from '../../shared/Dialogs.tsx'
 import { saveSettings } from '../../shared/db/settings.ts'

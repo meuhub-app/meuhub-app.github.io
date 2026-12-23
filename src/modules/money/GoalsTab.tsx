@@ -1,4 +1,4 @@
-import { ExternalLink, Pencil } from 'lucide-react'
+import { ExternalLink, Pencil } from '../../shared/icons.tsx'
 import { useState, type FormEvent } from 'react'
 import { formatDay } from '../../shared/dates.ts'
 import { updateItem, useItems, type Item } from '../../shared/db/items.ts'

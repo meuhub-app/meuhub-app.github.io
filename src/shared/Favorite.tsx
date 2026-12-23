@@ -1,4 +1,4 @@
-import { Star } from 'lucide-react'
+import { Star } from './icons.tsx'
 
 export function Favorite({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
   return (

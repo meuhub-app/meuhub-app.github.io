@@ -1,4 +1,4 @@
-import { ChevronRight, Flame } from 'lucide-react'
+import { ChevronRight, Flame } from '../../shared/icons.tsx'
 import { backgrounds } from '../../shared/colors.ts'
 import { plusDays, weekOf } from '../../shared/dates.ts'
 import { Empty, Section } from '../../shared/ui.tsx'

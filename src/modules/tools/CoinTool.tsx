@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import headsUp from './art/moeda-cara.webp'
+import tails from './art/moeda-coroa.webp'
+import ready from './art/moeda-jogar.webp'
 import { randomInt } from './random.ts'
 
 export default function CoinTool() {
@@ -11,11 +14,9 @@ export default function CoinTool() {
         type="button"
         aria-label="Jogar a moeda"
         onClick={() => setFlips([randomInt(2) === 1, ...flips])}
-        className="on-bright rounded-full"
+        className="rounded-full"
       >
-        <span key={flips.length} className="pop grid size-44 place-items-center rounded-full border-10 border-[#ffd27f] bg-amber text-3xl font-extrabold tracking-[-0.03em]">
-          {flips.length === 0 ? 'Jogar' : last ? 'Cara' : 'Coroa'}
-        </span>
+        <img key={flips.length} src={flips.length === 0 ? ready : last ? headsUp : tails} alt="" draggable={false} className="pop size-44" />
       </button>
       <p role="status" className="text-xl font-bold">
         {flips.length === 0 ? 'Toque na moeda' : last ? 'Deu cara' : 'Deu coroa'}

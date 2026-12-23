@@ -1,8 +1,10 @@
 import { plural } from '../../shared/text.ts'
 import { cityFloors, PLOTS } from './city.ts'
 
-const paints = ['#ff7a6b', '#a58cff', '#ffb52e', '#ff7db4', '#fff', '#5b8dff']
+const files = import.meta.glob<string>('./art/*.webp', { eager: true, query: '?url', import: 'default' })
 const WIDTH = 15
+/** Onde a rua começa no desenho do fundo. */
+const GROUND = 99
 
 /** Cidade que cresce com as horas de estudo. */
 export function City({ minutes }: { minutes: number }) {
@@ -16,24 +18,11 @@ export function City({ minutes }: { minutes: number }) {
         </p>
       </div>
       <svg viewBox={`0 0 ${PLOTS * WIDTH} 112`} aria-hidden className="mt-2 block w-full">
-        <circle cx="318" cy="24" r="13" fill="#ffb52e" />
-        <path d="M46 34h40a9 9 0 0 0-5-17 14 14 0 0 0-26-2 10 10 0 0 0-9 19zM196 26h30a7 7 0 0 0-4-13 10 10 0 0 0-19-1 7 7 0 0 0-7 14z" fill="#fff" opacity=".75" />
-        <path d="M0 104q60-16 120-6t130-4 110 6v12H0z" fill="#2cc592" />
+        <image href={files['./art/cidade-fundo.webp']} width="360" height="112" />
         {cityFloors(hours).map((floors, plot) => {
-          const x = plot * WIDTH + 1
-          const top = 102 - floors * 9 - 3
-          return floors === 0 ? (
-            <path key={plot} d={`M${x + 6.5} 104v-6`} stroke="#148a63" strokeWidth="2.5" strokeLinecap="round" />
-          ) : (
-            <g key={plot}>
-              <rect x={x} y={top} width={WIDTH - 2} height={106 - top} rx="2" fill={paints[(plot * 5) % paints.length]} />
-              {Array.from({ length: floors }, (_, floor) => (
-                <path key={floor} d={`M${x + 3} ${top + 5 + floor * 9}h2.5m3 0h2.5`} stroke="#1a1d2e" strokeWidth="4" opacity=".8" />
-              ))}
-            </g>
-          )
+          const height = floors === 0 ? WIDTH - 2 : 7 + floors * 9
+          return <image key={plot} href={files[`./art/${floors === 0 ? 'cidade-terreno' : `predio-${floors}`}.webp`]} x={plot * WIDTH + 1} y={GROUND - height} width={WIDTH - 2} height={height} />
         })}
-        <path d="M0 106h360v6H0z" fill="#1a1d2e" />
       </svg>
     </section>
   )

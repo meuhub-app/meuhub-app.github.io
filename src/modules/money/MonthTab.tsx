@@ -1,4 +1,4 @@
-import { ArrowDownLeft, ArrowUpRight, ChevronLeft, ChevronRight, TriangleAlert } from 'lucide-react'
+import { ArrowDownLeft, ArrowUpRight, ChevronLeft, ChevronRight, TriangleAlert } from '../../shared/icons.tsx'
 import { parseISO } from 'date-fns'
 import { formatDay } from '../../shared/dates.ts'
 import type { Item } from '../../shared/db/items.ts'

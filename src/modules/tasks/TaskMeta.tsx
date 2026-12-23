@@ -1,4 +1,4 @@
-import { Flag, ListChecks, Repeat2, Star } from 'lucide-react'
+import { Flag, ListChecks, Repeat2, Star } from '../../shared/icons.tsx'
 import type { Task } from '../../shared/db/db.ts'
 import { repeatText } from '../../shared/repeat.ts'
 import { dueText } from './views.ts'

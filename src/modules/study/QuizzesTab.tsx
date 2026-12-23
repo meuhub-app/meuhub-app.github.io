@@ -1,4 +1,4 @@
-import { CircleHelp } from 'lucide-react'
+import { CircleHelp } from '../../shared/icons.tsx'
 import { colorOf } from '../../shared/colors.ts'
 import { useItems } from '../../shared/db/items.ts'
 import { plural } from '../../shared/text.ts'

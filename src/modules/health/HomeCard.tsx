@@ -1,4 +1,4 @@
-import { HeartPulse } from 'lucide-react'
+import { HeartPulse } from '../../shared/icons.tsx'
 import { useToday } from '../../shared/dates.ts'
 import { useItems } from '../../shared/db/items.ts'
 import { useSettings } from '../../shared/db/settings.ts'

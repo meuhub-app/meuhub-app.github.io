@@ -1,4 +1,4 @@
-import { Delete } from 'lucide-react'
+import { Delete } from '../../shared/icons.tsx'
 import { useRef, useState, type FormEvent } from 'react'
 import { formatNumber } from '../../shared/money.ts'
 import { Pills } from '../../shared/ui.tsx'

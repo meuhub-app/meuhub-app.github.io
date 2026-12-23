@@ -1,4 +1,4 @@
-import { Flame } from 'lucide-react'
+import { Flame } from '../../shared/icons.tsx'
 import { lazy } from 'react'
 import type { AppModule } from '../../shared/module.ts'
 

@@ -10,7 +10,7 @@ export default defineConfig({
     VitePWA({
       // Versão nova espera o toque em "Atualizar"; nunca recarrega sozinha.
       registerType: 'prompt',
-      workbox: { globPatterns: ['**/*.{html,js,css,woff2,svg,png}'], globIgnores: ['receber.js'], importScripts: ['receber.js'] },
+      workbox: { globPatterns: ['**/*.{html,js,css,woff2,svg,png,webp}'], globIgnores: ['receber.js'], importScripts: ['receber.js'] },
       manifest: {
         id: '/',
         name: 'Meu Hub',

@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Check } from 'lucide-react'
+import { Check } from '../../shared/icons.tsx'
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { formatDay, plusDays, useToday } from '../../shared/dates.ts'
@@ -125,7 +125,7 @@ export function Component() {
             <span
               className={`grid size-9 place-items-center rounded-full font-bold ${i < position ? 'bg-done text-on-bright' : i === position ? 'bg-fill text-on-bright' : 'bg-raised text-muted'}`}
             >
-              {i < position ? <Check size={20} strokeWidth={3} /> : i + 1}
+              {i < position ? <Check size={20} /> : i + 1}
             </span>
           </Fragment>
         ))}

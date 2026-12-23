@@ -1,4 +1,4 @@
-import { ExternalLink, Plus, X } from 'lucide-react'
+import { ExternalLink, Plus, X } from '../../shared/icons.tsx'
 import { useState } from 'react'
 import { DialogAttachments } from '../../shared/Attachments.tsx'
 import { updateItem } from '../../shared/db/items.ts'

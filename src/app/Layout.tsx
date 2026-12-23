@@ -1,4 +1,4 @@
-import { Ellipsis, House, PanelLeft, Plus, type LucideIcon } from 'lucide-react'
+import { Ellipsis, House, PanelLeft, Plus, type Icon as IconType } from '../shared/icons.tsx'
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router'
 import { readPreference, savePreference } from '../shared/preference.ts'
@@ -111,7 +111,7 @@ export function Layout() {
           aria-label="Adicionar"
           className="button size-14.5 justify-self-center rounded-[1.375rem] bg-fill p-0 text-on-bright"
         >
-          <Plus size={28} strokeWidth={2.75} aria-hidden />
+          <Plus size={28} aria-hidden />
         </Link>
         {second && <BottomLink to={second.path} label={second.name} icon={second.icon} current={pathname.startsWith(second.path)} />}
         <BottomLink
@@ -125,7 +125,7 @@ export function Layout() {
   )
 }
 
-function BottomLink({ to, label, icon: Icon, current }: { to: string; label: string; icon: LucideIcon; current: boolean }) {
+function BottomLink({ to, label, icon: Icon, current }: { to: string; label: string; icon: IconType; current: boolean }) {
   return (
     <Link
       to={to}

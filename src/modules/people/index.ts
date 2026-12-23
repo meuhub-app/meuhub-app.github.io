@@ -1,4 +1,4 @@
-import { Users } from 'lucide-react'
+import { Users } from '../../shared/icons.tsx'
 import { lazy } from 'react'
 import type { AppModule } from '../../shared/module.ts'
 

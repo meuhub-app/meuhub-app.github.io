@@ -1,4 +1,4 @@
-import { Camera, Download, Mic, Pencil, Square, Trash2 } from 'lucide-react'
+import { Camera, Download, Mic, Pencil, Square, Trash2 } from './icons.tsx'
 import { useEffect, useRef, useState } from 'react'
 import { attach, shrinkImage, useFileUrl } from './attachments.ts'
 import { useItems, type Item } from './db/items.ts'

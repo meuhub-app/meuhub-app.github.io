@@ -1,4 +1,4 @@
-import { RefreshCw } from 'lucide-react'
+import { RefreshCw } from '../../shared/icons.tsx'
 import { useState } from 'react'
 import { CopyButton } from './CopyButton.tsx'
 import { makePassword, type PasswordSet } from './random.ts'

@@ -1,5 +1,5 @@
 import { parseISO } from 'date-fns'
-import { SlidersHorizontal } from 'lucide-react'
+import { SlidersHorizontal } from '../shared/icons.tsx'
 import { Suspense, type ComponentType } from 'react'
 import { Link } from 'react-router'
 import { useClock } from '../shared/dates.ts'

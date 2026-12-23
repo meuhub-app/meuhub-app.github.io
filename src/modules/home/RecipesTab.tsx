@@ -1,4 +1,4 @@
-import { ChevronDown, ExternalLink, Pencil } from 'lucide-react'
+import { ChevronDown, ExternalLink, Pencil } from '../../shared/icons.tsx'
 import { useItems } from '../../shared/db/items.ts'
 import { plural, safeLink } from '../../shared/text.ts'
 import { Empty, Section } from '../../shared/ui.tsx'

@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Star } from 'lucide-react'
+import { Star } from '../../shared/icons.tsx'
 import { Link } from 'react-router'
 import type { Task } from '../../shared/db/db.ts'
 import { shortDay, useToday } from '../../shared/dates.ts'

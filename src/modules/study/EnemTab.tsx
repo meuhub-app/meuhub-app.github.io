@@ -1,4 +1,4 @@
-import { ClipboardCheck } from 'lucide-react'
+import { ClipboardCheck } from '../../shared/icons.tsx'
 import { formatDay, useToday } from '../../shared/dates.ts'
 import { updateItem, useItems } from '../../shared/db/items.ts'
 import { Bars, Check, Meter, Row, Rows, Section } from '../../shared/ui.tsx'
